@@ -48,6 +48,7 @@
 | n19 | 은퇴 시기 | 국민연금, 늦게 받으면 얼마나 더 받을까? | deferred-national-pension |
 | n30 | 은퇴 시기 | 월 100·200·300만 원 저축하면 몇 살에 은퇴할 수 있을까? | monthly-saving-retire-age |
 | n32 | 은퇴 시기 | 노후 준비, 몇 살부터 무엇을 해야 할까? | when-to-start-retirement-planning |
+| n33 | 은퇴 시기 | 40대 퇴사 후 현실: 건강보험, 국민연금, 실업급여 체크리스트 | after-quitting-40s |
 | n22 | 은퇴 자금 | 퇴직금, 언제 어떻게 받아야 세금이 줄까? | severance-pay-tax |
 | n26 | 은퇴 자금 | 희망퇴직 위로금, 세금은 얼마이고 실업급여는 받을 수 있을까? | voluntary-retirement-package |
 | n3 | 은퇴 자금 | 은퇴 생활비, 한 달에 얼마면 될까 | retirement-living-cost |
@@ -62,6 +63,7 @@
 | n28 | 은퇴 자금 | 30대 순자산 평균·중위값, 나는 어디쯤일까? | net-worth-30s |
 | n29 | 은퇴 자금 | 10억 있으면 은퇴할 수 있을까? | retire-with-1-billion |
 | n31 | 은퇴 자금 | 파이어족 건강보험료, 조기은퇴하면 한 달에 얼마 낼까? | fire-health-insurance |
+| n34 | 은퇴 자금 | 맞벌이 부부 노후 준비, 연금 두 개면 얼마나 될까? | dual-income-retirement |
 | n2 | 은퇴 후 삶 | 원하는 노후와 실제 노후, 얼마나 다를까 | retirement-wish-vs-reality |
 | n7 | 은퇴 후 삶 | 은퇴하면 하루를 어떻게 보낼까? | life-after-retirement |
 | n12 | 은퇴 후 삶 | 50대 이후, 사람들은 어떤 자격증에 도전할까? | certificates-after-50 |
@@ -69,6 +71,8 @@
 | n15 | 은퇴 후 삶 | 부모의 노후, 이제는 누가 책임질까? | parents-retirement |
 | n16 | 은퇴 후 삶 | 은퇴하면 외로워질까? | loneliness-after-retirement |
 | n17 | 은퇴 후 삶 | 은퇴 후 창업, 해도 될까? | starting-business-after-retirement |
+| n35 | 은퇴 후 삶 | 은퇴 후에도 계속 벌려면: 40대가 지금 준비할 수 있는 것 | work-after-retirement |
+| n36 | 은퇴 후 삶 | 노후 준비 안 된 부모님, 자녀는 무엇을 해야 할까? | parents-without-retirement-savings |
 | n18 | 은퇴 후 건강 | 아프며 사는 시간은 얼마나 될까? | healthy-life-expectancy |
 | n20 | 은퇴 후 건강 | 치매, 얼마나 걱정해야 할까? | dementia-after-retirement |
 | n21 | 은퇴 후 건강 | 우리는 운동을 얼마나 하고 있을까? | exercise-before-retirement |
