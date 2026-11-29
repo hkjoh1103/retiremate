@@ -46,6 +46,8 @@
 | n6 | 은퇴 시기 | 몇 살까지 쓸 돈을 준비해야 할까? | how-long-to-plan-for |
 | n10 | 은퇴 시기 | 연금 받기 전 12년, 무엇으로 버틸까? | income-gap-before-pension |
 | n19 | 은퇴 시기 | 국민연금, 늦게 받으면 얼마나 더 받을까? | deferred-national-pension |
+| n30 | 은퇴 시기 | 월 100·200·300만 원 저축하면 몇 살에 은퇴할 수 있을까? | monthly-saving-retire-age |
+| n32 | 은퇴 시기 | 노후 준비, 몇 살부터 무엇을 해야 할까? | when-to-start-retirement-planning |
 | n22 | 은퇴 자금 | 퇴직금, 언제 어떻게 받아야 세금이 줄까? | severance-pay-tax |
 | n26 | 은퇴 자금 | 희망퇴직 위로금, 세금은 얼마이고 실업급여는 받을 수 있을까? | voluntary-retirement-package |
 | n3 | 은퇴 자금 | 은퇴 생활비, 한 달에 얼마면 될까 | retirement-living-cost |
@@ -58,6 +60,8 @@
 | n25 | 은퇴 자금 | 연금저축·IRP, 한 달에 얼마씩 넣어야 할까? | pension-savings-irp-how-much |
 | n27 | 은퇴 자금 | 40대 순자산 평균·중위값, 우리 집은 몇 등일까? | net-worth-40s |
 | n28 | 은퇴 자금 | 30대 순자산 평균·중위값, 나는 어디쯤일까? | net-worth-30s |
+| n29 | 은퇴 자금 | 10억 있으면 은퇴할 수 있을까? | retire-with-1-billion |
+| n31 | 은퇴 자금 | 파이어족 건강보험료, 조기은퇴하면 한 달에 얼마 낼까? | fire-health-insurance |
 | n2 | 은퇴 후 삶 | 원하는 노후와 실제 노후, 얼마나 다를까 | retirement-wish-vs-reality |
 | n7 | 은퇴 후 삶 | 은퇴하면 하루를 어떻게 보낼까? | life-after-retirement |
 | n12 | 은퇴 후 삶 | 50대 이후, 사람들은 어떤 자격증에 도전할까? | certificates-after-50 |
