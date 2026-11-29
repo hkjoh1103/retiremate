@@ -45,6 +45,9 @@ def inline(text):
     out = html.escape(text, quote=True)
     out = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)',
                  lambda m: f'<a href="{m.group(2)}" target="_blank" rel="noreferrer">{m.group(1)}</a>', out)
+    # 사이트 안 다른 글로 가는 링크: [제목](/blog/slug/) → 같은 창에서 열어요
+    out = re.sub(r'\[([^\]]+)\]\((/blog/[a-z0-9-]+/)\)',
+                 lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', out)
     out = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', out)
     return out
 
