@@ -26,22 +26,23 @@
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-ELJY2YTP03');</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=202611301131">
 </head>
 <body>
 <div class="flex min-h-screen flex-col">
   <header class="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
     <div class="mx-auto flex h-14 max-w-[1200px] items-center gap-8 px-5">
       <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
-      <nav class="hidden h-full items-center gap-6 sm:flex">
-        <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/">계산기</a>
-        <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/" data-status="active" aria-current="page">블로그</a>
+      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
+      <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/" data-status="active" aria-current="page">블로그</a><!--/DNAV-->
       </nav>
       <button class="ml-auto sm:hidden" aria-label="메뉴" id="menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
     </div>
     <nav id="mobile-nav" class="border-t border-border px-5 py-2 sm:hidden" hidden>
-      <a class="block py-3 text-base text-muted-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/">계산기</a>
-      <a class="block py-3 text-base text-muted-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/" data-status="active" aria-current="page">블로그</a>
+      <!--MNAV--><button type="button" class="rc-m1" data-acc aria-expanded="false" aria-controls="mnav-calc">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="rc-m2" id="mnav-calc" hidden><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
+      <a class="rc-m1" href="/blog/" aria-current="page">블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><!--/MNAV-->
     </nav>
   </header>
   <main class="flex-1" id="content">
@@ -93,7 +94,7 @@
   </footer>
 </div>
 
-<script src="/site.js"></script>
+<script src="/site.js?v=202611301131"></script>
 <script>
 document.getElementById('share').addEventListener('click', async () => {
   const url = location.href, title = document.querySelector('h1').textContent;

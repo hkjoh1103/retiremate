@@ -120,9 +120,15 @@ function initMenu() {
     mnav.hidden = !mnav.hidden;
     btn.innerHTML = mnav.hidden ? ICON.menu('h-5 w-5') : ICON.x('h-5 w-5');
   });
+  // 모바일 메뉴의 상위 메뉴(계산기) 접고 펴기
+  mnav.querySelectorAll('[data-acc]').forEach((b) => b.addEventListener('click', () => {
+    const open = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', open);
+    document.getElementById(b.getAttribute('aria-controls')).hidden = !open;
+  }));
 }
 /* ---------- 측정 (구글 애널리틱스 이벤트) ----------
-   calculate          계산기에서 계산하기 (index.html)
+   calculate          계산기에서 계산하기 (calc: retire / peer / goal / monthly / severance / nhis)
    post_to_calculator 글 본문의 계산기 버튼
    open_post          계산기·블로그·글에서 다른 글로 이동 (from: calculator / blog_list / post)
    share              글 공유하기 (post_template.html) */
@@ -133,9 +139,32 @@ function initTracking() {
     const a = e.target.closest('main a[href]');
     if (!a) return;
     const href = a.getAttribute('href'), here = location.pathname;
-    const from = here === '/' ? 'calculator' : slugOf(here) ? 'post' : 'blog_list';
+    const from = here === '/' || here.startsWith('/calculator/') ? 'calculator' : slugOf(here) ? 'post' : 'blog_list';
     if (slugOf(here) && (href === '/' || href.startsWith('/?'))) track('post_to_calculator', { post_slug: slugOf(here) });
     else if (slugOf(href)) track('open_post', { post_slug: slugOf(href), from });
   });
 }
-if (typeof document !== 'undefined') { initMenu(); initTracking(); }
+/* ---------- 계산기 설명 옆 ? 말풍선 ----------
+   [data-how] 버튼을 누르면 #howpop(계산 방법·출처)이 열려요. 바깥을 누르거나 Esc, ×로 닫혀요. */
+function initHowPop() {
+  const btn = document.querySelector('[data-how]'), pop = document.getElementById('howpop');
+  if (!btn || !pop) return;
+  const set = (open) => { pop.hidden = !open; btn.setAttribute('aria-expanded', open); };
+  btn.addEventListener('click', (ev) => { ev.stopPropagation(); set(pop.hidden); });
+  pop.querySelector('[data-how-close]')?.addEventListener('click', () => { set(false); btn.focus(); });
+  document.addEventListener('click', (ev) => { if (!pop.hidden && !pop.contains(ev.target)) set(false); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && !pop.hidden) { set(false); btn.focus(); } });
+}
+/* ---------- 입력칸 옆 ? 안내 ----------
+   [data-tip="key"] 버튼을 누르면 #tip-key 안내(숫자와 출처)가 펼쳐져요. 한 번에 하나만 열려요. */
+function initTips() {
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('[data-tip]');
+    if (!b) return;
+    ev.preventDefault();
+    const box = document.getElementById('tip-' + b.dataset.tip), open = box.hidden;
+    document.querySelectorAll('[data-tip]').forEach((x) => { x.setAttribute('aria-expanded', false); document.getElementById('tip-' + x.dataset.tip).hidden = true; });
+    box.hidden = !open; b.setAttribute('aria-expanded', open);
+  });
+}
+if (typeof document !== 'undefined') { initMenu(); initTracking(); initHowPop(); initTips(); }

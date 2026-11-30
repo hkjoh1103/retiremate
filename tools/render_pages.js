@@ -9,10 +9,23 @@ const SITE = 'https://retire-mates.com';
 const ctx = { URLSearchParams };
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ROOT, 'posts.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'site.js'), 'utf8')
-  + '\nthis.POSTS = POSTS; this.PostPage = PostPage; this.esc = esc;', ctx);
-const { POSTS, PostPage, esc } = ctx;
+  + '\n' + fs.readFileSync(path.join(ROOT, 'calcs.js'), 'utf8')
+  + '\nthis.POSTS = POSTS; this.PostPage = PostPage; this.PostCard = PostCard; this.getPost = getPost; this.esc = esc;', ctx);
+const { POSTS, PostPage, PostCard, getPost, esc, RemateCalc } = ctx;
 
-const tpl = fs.readFileSync(path.join(__dirname, 'post_template.html'), 'utf8').replace(/^<!--.*?-->\n/, '');
+// 헤더 메뉴: <!--DNAV-->(PC)와 <!--MNAV-->(모바일 ☰) 자리를 calcs.js 목록으로 채워요
+// 배포마다 CSS·JS 주소 끝에 버전(?v=빌드 시각)을 붙여서, 방문자 브라우저가 옛 파일을 쓰지 않게 해요
+const STAMP = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
+const bust = (html) => html.replace(/(\/(?:style\.css|site\.js|calcs\.js|posts\.js))(?:\?v=\d+)?"/g, `$1?v=${STAMP}"`);
+const fillNav = (html, active, file) => {
+  for (const [mark, fn] of [['DNAV', 'HeaderNav'], ['MNAV', 'MobileNav']]) {
+    const re = new RegExp(`<!--${mark}-->[\\s\\S]*?<!--/${mark}-->`);
+    if (!re.test(html)) throw new Error(`${file}에 <!--${mark}--> 자리가 없어요`);
+    html = html.replace(re, () => `<!--${mark}-->${ctx.RemateCalc[fn](active)}<!--/${mark}-->`);
+  }
+  return bust(html);
+};
+const tpl = fillNav(fs.readFileSync(path.join(__dirname, 'post_template.html'), 'utf8').replace(/^<!--.*?-->\n/, ''), 'blog', 'post_template.html');
 const iso = (d) => d.replace(/\./g, '-');
 const abs = (p) => SITE + p;
 
@@ -58,11 +71,49 @@ for (const p of POSTS) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
+// 계산기 페이지: calculator/{key}/index.html (은퇴 계산기는 / 의 index.html 그대로)
+const calcTpl = fs.readFileSync(path.join(__dirname, 'calc_template.html'), 'utf8').replace(/^<!--.*?-->\n/, '');
+const calcPages = RemateCalc.CALC_LIST.filter((c) => c.path !== '/');
+const card = (slug, opts) => { const p = getPost(slug); if (!p) throw new Error('계산기에 걸린 글이 없어요: ' + slug); return PostCard(p, opts); };
+for (const c of calcPages) {
+  const url = SITE + c.path, image = abs(c.image);
+  const ld = [
+    { '@context': 'https://schema.org', '@type': 'WebApplication', name: `리메이트 ${c.tab} 계산기`, url, applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Web', inLanguage: 'ko-KR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, description: c.seoDesc },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '리메이트 계산기', item: SITE + '/' },
+      { '@type': 'ListItem', position: 2, name: c.tab, item: url } ] },
+  ];
+  const meta = [
+    `<meta name="description" content="${esc(c.seoDesc)}">`,
+    `<link rel="canonical" href="${url}">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="리메이트 ReMate">`,
+    `<meta property="og:locale" content="ko_KR">`,
+    `<meta property="og:title" content="${esc(c.seoTitle)}">`,
+    `<meta property="og:description" content="${esc(c.seoDesc)}">`,
+    `<meta property="og:url" content="${url}">`,
+    `<meta property="og:image" content="${image}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
+  ].join('\n');
+  const html = calcTpl.replace('{{TITLE}}', () => esc(c.seoTitle)).replace('{{META}}', () => meta)
+    .replace('{{MAIN}}', () => RemateCalc.CalcMain(c.key, card)).replace('{{KEY}}', () => c.key);
+  const page = fillNav(html, c.key, c.path);
+  const dir = path.join(ROOT, c.path);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), page);
+}
+// 손으로 쓴 페이지들의 헤더 메뉴도 같은 목록으로 맞춰요
+fs.writeFileSync(path.join(ROOT, 'index.html'), fillNav(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), 'retire', 'index.html')
+  .replace(/<!--OTHERS-->[\s\S]*?<!--\/OTHERS-->/, () => `<!--OTHERS-->${RemateCalc.OtherCalcs('retire')}<!--/OTHERS-->`));
+for (const [f, a] of [['blog/index.html', 'blog'], ['404.html', '']]) fs.writeFileSync(path.join(ROOT, f), fillNav(fs.readFileSync(path.join(ROOT, f), 'utf8'), a, f));
+
 // sitemap.xml
 const today = new Date().toISOString().slice(0, 10);
 const latest = POSTS.map((p) => iso(p.date)).sort().pop() || today;
-const urls = [[SITE + '/', today], [SITE + '/blog/', latest], ...POSTS.map((p) => [`${SITE}/blog/${p.slug}/`, iso(p.date)])];
+const urls = [[SITE + '/', today], ...calcPages.map((c) => [SITE + c.path, today]), [SITE + '/blog/', latest], ...POSTS.map((p) => [`${SITE}/blog/${p.slug}/`, iso(p.date)])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 
-console.log(`글 페이지 ${POSTS.length}개 → blog/{slug}/index.html, sitemap.xml 주소 ${urls.length}개`);
+console.log(`글 페이지 ${POSTS.length}개 → blog/{slug}/index.html, 계산기 ${calcPages.length}개 → calculator/{key}/index.html, sitemap.xml 주소 ${urls.length}개`);

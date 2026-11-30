@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>건강보험 피부양자 조건 계산기 — 퇴직 후 소득·재산 기준 확인 | 리메이트</title>
+<meta name="description" content="퇴직 후 1년 소득, 이자·배당, 재산세 과세표준을 넣으면 건강보험 피부양자 조건(소득 2천만 원, 재산 과표 5억 4천만 원)을 넘는지 확인해요.">
+<link rel="canonical" href="https://retire-mates.com/calculator/nhis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="리메이트 ReMate">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="건강보험 피부양자 조건 계산기 — 퇴직 후 소득·재산 기준 확인 | 리메이트">
+<meta property="og:description" content="퇴직 후 1년 소득, 이자·배당, 재산세 과세표준을 넣으면 건강보험 피부양자 조건(소득 2천만 원, 재산 과표 5억 4천만 원)을 넘는지 확인해요.">
+<meta property="og:url" content="https://retire-mates.com/calculator/nhis/">
+<meta property="og:image" content="https://retire-mates.com/assets/thumbs/health-insurance-after-retirement.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebApplication","name":"리메이트 건보료 피부양자 계산기","url":"https://retire-mates.com/calculator/nhis/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko-KR","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"퇴직 후 1년 소득, 이자·배당, 재산세 과세표준을 넣으면 건강보험 피부양자 조건(소득 2천만 원, 재산 과표 5억 4천만 원)을 넘는지 확인해요."},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"리메이트 계산기","item":"https://retire-mates.com/"},{"@type":"ListItem","position":2,"name":"건보료 피부양자","item":"https://retire-mates.com/calculator/nhis/"}]}]</script>
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<!-- 구글 애널리틱스 (기존 사이트와 같은 측정 ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELJY2YTP03"></script>
+<script>/* 내 방문 빼기: ?notrack=1 로 한 번 열면 이 기기·브라우저는 집계 안 함, ?notrack=0 으로 해제 */(function(){var k='remate_notrack',q=location.search;try{if(/[?&]notrack=1/.test(q)){localStorage.setItem(k,'1');alert('이 기기에서는 이제 리메이트 방문이 애널리틱스에 집계되지 않아요.');}if(/[?&]notrack=0/.test(q)){localStorage.removeItem(k);alert('이 기기의 방문도 다시 집계돼요.');}if(localStorage.getItem(k))window['ga-disable-G-ELJY2YTP03']=true;}catch(e){}})();</script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-ELJY2YTP03');</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/style.css?v=202611301131">
+</head>
+<body>
+<div class="flex min-h-screen flex-col">
+  <header class="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-[1200px] items-center gap-8 px-5">
+      <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
+      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/" data-status="active" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/" aria-current="page"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
+      <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/">블로그</a><!--/DNAV-->
+      </nav>
+      <button class="ml-auto sm:hidden" aria-label="메뉴" id="menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    </div>
+    <nav id="mobile-nav" class="border-t border-border px-5 py-2 sm:hidden" hidden>
+      <!--MNAV--><button type="button" class="rc-m1" data-acc aria-expanded="true" aria-controls="mnav-calc">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="rc-m2" id="mnav-calc"><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/" aria-current="page">건보료 피부양자</a></div>
+      <a class="rc-m1" href="/blog/">블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><!--/MNAV-->
+    </nav>
+  </header>
+  <main class="flex-1" id="content"><div class="rc-page mx-auto max-w-[1200px] px-5">
+      <div class="pt-8 sm:pt-12">
+        <h1 class="text-2xl font-bold sm:text-3xl">퇴직 후 건보료, 가족 밑으로 들어갈 수 있을까?</h1>
+        <div class="rc-howwrap mt-3"><p class="text-sm text-muted-foreground">소득과 재산을 넣으면 건강보험 피부양자 조건을 넘는지 확인해요 · 2026년 피부양자 기준<button type="button" class="rc-q" data-how aria-expanded="false" aria-controls="howpop" aria-label="이 계산기는 이렇게 계산해요"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></p>
+          <div class="rc-pop" id="howpop" role="dialog" aria-label="이 계산기는 이렇게 계산해요" hidden><button type="button" class="rc-pop-x" data-how-close aria-label="닫기">×</button><p class="rc-pop-h">이 계산기는 이렇게 계산해요</p><p>가족이 직장 건강보험에 가입돼 있으면, 소득과 재산이 기준 이하일 때 그 가족의 피부양자가 돼서 보험료를 따로 내지 않아요. 기준을 넘으면 지역가입자가 돼요.</p>
+      <p>소득은 1년 합계 2,000만 원 이하여야 해요. 국민연금 같은 공적연금, 근로·임대 소득이 들어가고, 이자·배당은 1,000만 원을 넘을 때만 전부 들어가요. 재산은 재산세 과세표준 5억 4천만 원 이하, 또는 9억 원 이하이면서 소득 1,000만 원 이하여야 해요.</p>
+      <p>사업소득은 없어야 해요. 다만 사업자등록이 없고 1년 500만 원 이하면 없는 것으로 봐요. 주택 임대소득은 금액과 상관없이 있으면 안 돼요. 결혼했다면 부부 둘 다 소득 조건을 맞춰야 해요.</p><p>배우자, 부모, 자녀(사위·며느리 포함) 같은 부양 관계도 맞아야 해요. 형제자매 밑으로 들어가려면 재산 과표 1억 8천만 원 이하이고, 미혼이면서 65세 이상·30세 미만·장애인 등이어야 해요.</p><p>국민연금 월 약 167만 원은 1년 2,000만 원을 12로 나눈 값이에요(리메이트 계산). 정확한 판정은 국민건강보험공단(1577-1000)이나 공단 모의계산으로 확인해 주세요.</p><p class="rc-src">자료: 국민건강보험법 시행규칙 [별표 1의2] 피부양자 자격의 인정기준 중 소득 및 재산요건 (2025.4.23 개정), 국민건강보험공단 정책센터 안내 · <a class="rc-link" href="https://www.nhis.or.kr/nhis/policy/wbhada07400m01.do" target="_blank" rel="noreferrer">원문 보기</a></p><p class="rc-src">계산은 참고용이에요. 실제와 다를 수 있고, 특정 상품이나 선택을 추천하지 않아요.</p></div></div>
+      </div>
+      <div id="shared"></div>
+      <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <form id="calc" class="space-y-7" novalidate><section class="border-t-2 border-foreground pt-3"><h2 class="mb-3 text-sm font-bold">소득</h2><button type="button" id="reset" class="rc-reset" aria-label="입력값을 처음 값으로" title="처음 값으로"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>처음 값으로</button><div class="space-y-5"><div class="min-w-0">
+      <label for="ni" class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">퇴직 후 1년 소득 <small>국민연금 등 공적연금, 근로·기타 소득</small></label>
+      <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input id="ni" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="1500" data-default="1500"><span class="shrink-0 text-sm">만원</span></div>
+      <p class="rc-read" data-for="ni"></p>
+      
+      <p class="rc-hint">IRP·연금저축에서 받는 돈은 넣지 않아요. 사업자등록 없이 번 사업소득(500만 원 이하)이 있으면 여기에 더해요.</p>
+    </div><div class="min-w-0">
+      <label for="nb" class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">1년 이자·배당</label>
+      <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input id="nb" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="300" data-default="300"><span class="shrink-0 text-sm">만원</span></div>
+      <p class="rc-read" data-for="nb"></p>
+      
+      <p class="rc-hint">1,000만 원 이하면 소득에 넣지 않고, 넘으면 전부 넣어요.</p>
+    </div><div class="min-w-0"><p class="mb-1.5 text-xs text-muted-foreground" id="nbiz-label">사업·임대 소득</p>
+      <div class="rc-chips" role="group" aria-labelledby="nbiz-label" data-chips="nbiz" data-default="0"><button type="button" class="rc-chip" data-i="0" aria-pressed="true">없어요</button><button type="button" class="rc-chip" data-i="1" aria-pressed="false">사업자등록 없이 연 500만 원 이하</button><button type="button" class="rc-chip" data-i="2" aria-pressed="false">사업자등록 있음 · 500만 원 초과 · 주택임대소득</button></div></div><div class="min-w-0">
+      <label for="nsp" class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">배우자 1년 소득 <small>결혼했다면 · 안 넣어도 돼요</small></label>
+      <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input id="nsp" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="" data-default=""><span class="shrink-0 text-sm">만원</span></div>
+      <p class="rc-read" data-for="nsp"></p>
+      
+      <p class="rc-hint">결혼했다면 배우자도 소득 조건(2,000만 원 이하)을 맞춰야 해요. 배우자 밑으로 들어간다면 넣지 않아요.</p>
+    </div></div></section><section class="border-t-2 border-foreground pt-3"><h2 class="mb-3 text-sm font-bold">재산과 가족</h2><div class="space-y-5"><div class="min-w-0">
+      <label for="np" class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">재산세 과세표준</label>
+      <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input id="np" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="40000" data-default="40000"><span class="shrink-0 text-sm">만원</span></div>
+      <p class="rc-read" data-for="np"></p>
+      
+      <p class="rc-hint">재산세 고지서의 과세표준 합계예요. 집값(시세)보다 훨씬 낮아요.</p>
+    </div><div class="min-w-0"><p class="mb-1.5 text-xs text-muted-foreground" id="nf-label">누구의 직장 건강보험 밑으로 들어가나요?</p>
+      <div class="rc-chips" role="group" aria-labelledby="nf-label" data-chips="nf" data-default="1"><button type="button" class="rc-chip" data-i="0" aria-pressed="false">배우자</button><button type="button" class="rc-chip" data-i="1" aria-pressed="true">자녀</button><button type="button" class="rc-chip" data-i="2" aria-pressed="false">형제자매</button><button type="button" class="rc-chip" data-i="3" aria-pressed="false">없어요</button></div></div></div></section>
+        </form>
+        <div id="result" aria-live="polite"></div>
+      </div>
+      <section class="mt-14">
+        <h2 class="text-xl font-bold sm:text-2xl">입력이 막막하다면, 먼저 읽어보세요</h2>
+        <p class="mt-1 text-sm text-muted-foreground">숫자를 넣기 전에 참고할 글이에요</p>
+        <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4"><a href="/blog/health-insurance-after-retirement/"><div class="group"><div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-placeholder"><span class="absolute inset-0 grid place-items-center px-2 text-center font-bold text-muted-foreground text-xl">36개월</span><img src="/assets/thumbs/health-insurance-after-retirement.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"></div><p class="mt-3 font-semibold leading-snug">은퇴하면 건강보험료는 어떻게 바뀔까?</p><p class="mt-1 text-sm text-muted-foreground">피부양자·임의계속가입 참고</p></div></a><a href="/blog/fire-health-insurance/"><div class="group"><div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-placeholder"><span class="absolute inset-0 grid place-items-center px-2 text-center font-bold text-muted-foreground text-xl">월 22만 원</span><img src="/assets/thumbs/fire-health-insurance.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"></div><p class="mt-3 font-semibold leading-snug">파이어족 건강보험료, 조기은퇴하면 한 달에 얼마 낼까?</p><p class="mt-1 text-sm text-muted-foreground">지역가입자 보험료 참고</p></div></a><a href="/blog/after-quitting-40s/"><div class="group"><div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-placeholder"><span class="absolute inset-0 grid place-items-center px-2 text-center font-bold text-muted-foreground text-xl">240일</span><img src="/assets/thumbs/after-quitting-40s.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"></div><p class="mt-3 font-semibold leading-snug">40대 퇴사 후 현실: 건강보험, 국민연금, 실업급여 체크리스트</p><p class="mt-1 text-sm text-muted-foreground">퇴사 후 체크리스트</p></div></a></div>
+      </section>
+      <section class="mt-14 border-t border-border pt-10">
+        <h2 class="text-xl font-bold sm:text-2xl">이 결과, 같이 읽어볼까요?</h2>
+        <p class="mt-1 text-sm text-muted-foreground">계산 결과와 함께 읽으면 좋은 글이에요</p>
+        <div class="rc-rows mt-4 grid gap-x-8"><a href="/blog/health-insurance-after-retirement/"><div class="flex items-center gap-4 border-b border-border py-3"><div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-placeholder"><span class="absolute inset-0 grid place-items-center px-2 text-center font-bold text-muted-foreground text-[11px]">36개월</span><img src="/assets/thumbs/health-insurance-after-retirement.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover"></div><div class="min-w-0"><p class="truncate font-semibold">은퇴하면 건강보험료는 어떻게 바뀔까?</p><p class="text-xs text-muted-foreground">은퇴 자금</p></div></div></a><a href="/blog/fire-health-insurance/"><div class="flex items-center gap-4 border-b border-border py-3"><div class="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-placeholder"><span class="absolute inset-0 grid place-items-center px-2 text-center font-bold text-muted-foreground text-[11px]">월 22만 원</span><img src="/assets/thumbs/fire-health-insurance.jpg" alt="" loading="lazy" width="1280" height="720" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover"></div><div class="min-w-0"><p class="truncate font-semibold">파이어족 건강보험료, 조기은퇴하면 한 달에 얼마 낼까?</p><p class="text-xs text-muted-foreground">은퇴 자금</p></div></div></a></div>
+        <div class="mt-8 flex justify-center"><a class="inline-flex w-full max-w-xs items-center justify-center gap-1 rounded-lg border border-border bg-card py-3 text-sm" href="/blog/">블로그 글 더 보기 →</a></div>
+      </section>
+      <section class="mt-14 border-t border-border pt-10"><h2 class="text-xl font-bold sm:text-2xl">다른 계산기도 써보세요</h2>
+      <div class="rc-others mt-5"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a></div></section>
+    </div></main>
+  <footer class="mt-20 bg-surface">
+    <div class="mx-auto grid max-w-[1200px] gap-5 px-5 py-10 sm:grid-cols-[1fr_auto]">
+      <div class="space-y-2 text-sm text-muted-foreground">
+        <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
+        <p>은퇴, 같이 이야기해요.</p>
+        <p><b class="text-foreground">문의</b> choibg0417@gmail.com</p>
+        <p class="text-xs">© 2026 ReMate · retire-mates.com</p>
+      </div>
+      <div class="flex gap-2 self-start">
+        <a href="https://www.instagram.com/uxunboxing/" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">인스타그램<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="https://www.threads.com/@uxunboxing" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">쓰레드<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="https://blog.naver.com/uxunboxing" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">네이버 블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="/posts.js?v=202611301131"></script>
+<script src="/site.js?v=202611301131"></script>
+<script src="/calcs.js?v=202611301131"></script>
+<script>RemateCalc.init('nhis');</script>
+</body>
+</html>
