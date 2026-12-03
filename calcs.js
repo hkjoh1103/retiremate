@@ -6,10 +6,10 @@
    - 금액은 모두 만원 단위로 계산합니다. */
 (function (G) {
   const CALC_LIST = [
-    { key: 'peer', path: '/calculator/peer/', basis: '2025년 가계금융복지조사 기준', try: '또래 자산 비교 계산기 써보기', tab: '또래 자산 비교', desc: '우리 집 자산, 또래와 비교하면 어디쯤일까',
+    { key: 'peer', path: '/calculator/peer/', basis: '2026년 가계금융복지조사 기준', try: '또래 자산 비교 계산기 써보기', tab: '또래 자산 비교', desc: '우리 집 자산, 또래와 비교하면 어디쯤일까',
       h1: '내 자산, 또래 사이에서 어디쯤일까?', lead: '또래 가구의 가운데(중앙값)·평균과 우리 집 순자산을 비교해요',
       seoTitle: '또래 자산 비교 계산기 — 나이별 순자산 평균·중앙값과 우리 집 비교 | 리메이트',
-      seoDesc: '나이대와 순자산을 넣으면 2025년 가계금융복지조사의 나이대별 중앙값·평균과 비교해 보여줘요. 전체 가구에서 상위 몇 % 구간인지도 확인할 수 있어요.',
+      seoDesc: '나이대와 순자산을 넣으면 2026년 가계금융복지조사의 나이대별 중앙값·평균과 비교해 보여줘요. 전체 가구에서 상위 몇 % 구간인지도 확인할 수 있어요.',
       image: '/assets/thumbs/net-worth-40s.jpg' },
     { key: 'goal', path: '/calculator/goal/', try: '목표 금액 모으기 계산기 써보기', tab: '목표 금액 모으기', desc: '목표 금액, 언제 모을 수 있을까',
       h1: '1억, 언제 모을 수 있을까?', lead: '목표 금액까지 걸리는 시간과, 기간 안에 모으려면 매달 얼마가 필요한지 계산해요',
@@ -100,7 +100,8 @@
   // 결과 공유하기: 문장 + (q가 있으면 결과를 담은 링크) / 링크 복사: 페이지 주소만
   // 결과 아래 버튼: 이미지로 저장(img가 있을 때) + 링크 복사.
   // 링크 복사는 q가 있으면 결과를 담은 링크(받은 사람에게 결과 한 장 화면), 없으면 페이지 주소만 복사해요.
-  // 링크 복사: 지금 입력값을 담은 링크(?…&s=1). 받은 사람은 같은 결과 화면을 봐요
+  // 링크 복사: 지금 입력값을 담은 링크(?…&s=1). 받은 사람은 같은 결과 화면을 봐요.
+  // 또래 비교는 금액 없이 나이대·구간만 담아요(DEF.peer.shareQuery)
   const shareRow = (text, q, img) => `<div class="rc-share">${img ? `<button type="button" data-save-img="${e(img)}">이미지로 저장</button>` : ''}<button type="button" data-share="">링크 복사</button></div>`;
 
   /* ---------- 결과 부품 (은퇴 계산기와 같은 틀: 디자인 시스템 5. 결과 요약 상자 · 제안 목록) ---------- */
@@ -126,10 +127,10 @@
   const DEF = {};
 
   // ===== 1. 또래 비교 =====
-  // 나이대별 순자산 평균·중앙값 (만원): 2025년 가계금융복지조사 보도자료 통계표 8 순자산의 분포 (61쪽), 2025년 3월 말 기준
-  const PEER_AGE = [['29세 이하', 10796, 5000], ['30대', 25060, 15585], ['40대', 48389, 28384], ['50대', 55161, 31685], ['60세 이상', 53591, 25000]];
+  // 나이대별 순자산 평균·중앙값 (만원): 2026년 가계금융복지조사 보도자료 통계표 8 순자산의 분포 (61쪽), 2026년 3월 말 기준
+  const PEER_AGE = [['29세 이하', 8417, 4600], ['30대', 26785, 15460], ['40대', 52020, 29686], ['50대', 58848, 32320], ['60세 이상', 55833, 25570]];
   // 전체 가구 순자산 분위 경계값 (만원): 같은 보도자료 통계표 12 (66쪽). 위에서 10% = P90, 20% = P80 … 90% = P10
-  const PEER_NAT = [[10, 110020], [20, 69380], [30, 46180], [40, 33050], [50, 23860], [60, 16472], [70, 10296], [80, 5108], [90, 1210]];
+  const PEER_NAT = [[10, 119500], [20, 71600], [30, 47900], [40, 33868], [50, 24256], [60, 16595], [70, 10598], [80, 5333], [90, 1280]];
   const NET_ITEMS = [['nb_home', '사는 집 <small>시세</small>'], ['nb_cash', '예금·적금'], ['nb_inv', '투자 <small>주식·펀드·연금계좌 등</small>'], ['nb_dep', '전월세 보증금 <small>내가 맡긴 돈</small>'], ['nb_etc', '기타 <small>자동차, 다른 부동산 등</small>']];
   // 금액 줄: 0원부터 왼쪽→오른쪽, 우리 집(위)·가운데·평균(아래) 위치. 모두 정확한 금액이에요
   const peerLine = (net, med, avg) => {
@@ -142,20 +143,25 @@
       <span class="rc-line-tick" style="left:${at(avg)}%"><i></i><b>평균 ${eok(avg)}</b></span></div>
       <p class="rc-line-sum">가운데보다 <b class="${net >= med ? 'text-enough' : 'text-short'}">${won(Math.abs(net - med))} ${net >= med ? '많고' : '적고'}</b>, 평균보다 <b class="${net >= avg ? 'text-enough' : 'text-short'}">${won(Math.abs(net - avg))} ${net >= avg ? '많아요' : '적어요'}</b></p>`;
   };
-  const PEER_ZONE = ['가운데보다 아래예요', '가운데보다 위예요', '평균보다도 위예요'];
-  // 공유용 금액 줄(친구 금액은 모름): 같은 줄·눈금에 친구가 있는 구간만 칠해요
+  // 공유 화면: 순자산 금액은 링크에 담지 않고 구간(0 가운데 아래 · 1 가운데~평균 · 2 평균 위)만 보여줘요
+  const peerZone = (net, med, avg) => (net < med ? 0 : net < avg ? 1 : 2);
+  const PEER_ZONE = ['가운데 아래', '가운데~평균', '평균 위'];
+  // 결과 화면과 같은 줄에 점 대신 구간을 칠해요. 눈금은 금액과 상관없이 늘 같아요
   const peerLineZone = (zone, med, avg) => {
     const max = avg * 1.35, at = (x) => x / max * 100, edges = [0, at(med), at(avg), 100];
     const lo = edges[zone], hi = edges[zone + 1], tone = zone ? 'ok' : 'short', eok = (x) => `${(x / 10000).toFixed(1)}억`;
-    return `<div class="rc-line" role="img" aria-label="가운데 ${won(med)}, 평균 ${won(avg)}, ${PEER_ZONE[zone]}">
-      <span class="rc-line-me ${tone}" style="left:${(lo + hi) / 2}%"><b>친구는 이 사이</b></span>
+    const more = (over, yes, no) => `<b class="${over ? 'text-enough' : 'text-short'}">${over ? yes : no}</b>`;
+    return `<div class="rc-line" role="img" aria-label="우리 집 ${PEER_ZONE[zone]}, 가운데 ${won(med)}, 평균 ${won(avg)}">
+      <span class="rc-line-me ${tone}" style="left:${(lo + hi) / 2}%"><b>우리 집</b></span>
       <div class="rc-line-bar"></div><div class="rc-line-seg ${tone}" style="left:${lo}%;width:${hi - lo}%"></div>
       <span class="rc-line-tick" style="left:${at(med)}%"><i></i><b>가운데 ${eok(med)}</b></span>
-      <span class="rc-line-tick" style="left:${at(avg)}%"><i></i><b>평균 ${eok(avg)}</b></span></div>`;
+      <span class="rc-line-tick" style="left:${at(avg)}%"><i></i><b>평균 ${eok(avg)}</b></span></div>
+      <p class="rc-line-sum">가운데보다 ${more(zone > 0, '많고', '적고')}, 평균보다 ${more(zone > 1, '많아요', '적어요')}</p>`;
   };
-  // 공유용(금액 없음): 세 구간 중 우리 집 구간만 칠하기
-  const peerZones = (zone) => `<div class="rc-zones">${['가운데 아래', '가운데~평균', '평균 위'].map((t, i) =>
-    `<span class="${i === zone ? (zone ? 'on ok' : 'on short') : ''}">${t}</span>`).join('')}</div>`;
+  // 결과 화면과 공유 화면이 같이 쓰는 글
+  const peerMedianNote = (an) => UI.note(`가운데(중앙값)는 ${an} 가구를 한 줄로 세웠을 때 한가운데 집이에요. 평균은 재산이 아주 많은 집 때문에 높게 나와서, 내 위치는 가운데와 비교하는 게 더 정확해요.`);
+  const PEER_NOTES = () => UI.note('혼자 산다면: 또래 숫자에는 2인 이상 가구가 함께 들어 있어서 실제보다 뒤로 나올 수 있어요. 나이를 가리지 않은 1인 가구 전체의 중앙값은 8,100만 원이에요(2인 가구는 2억 9,100만 원).')
+    + UI.note('숫자 출처: 국가데이터처·한국은행·금융감독원, 2026년 가계금융복지조사 (2026년 3월 말 기준), 통계표 8·12');
 
   DEF.peer = {
     form: () => section('기본 정보', chips('pa', '가구주 나이', PEER_AGE.map((a) => a[0]), 2)
@@ -170,7 +176,7 @@
       if (!Number.isFinite(net)) return { html: '<p class="rc-k">순자산을 넣어 주세요.</p>' };
       const ai = v.chip('pa'), [an, avg, med] = PEER_AGE[ai];
       // 모두 발표된 숫자(중앙값·평균)와 넣은 금액만 써요. 순위 추정은 하지 않아요.
-      const zone = net < med ? 0 : net < avg ? 1 : 2; // 0 가운데 아래 · 1 가운데~평균 · 2 평균 위
+      const zone = peerZone(net, med, avg);
       const cuts = PEER_NAT.map((x) => x[1]); // 전체 가구 경계값(원문 그대로): 위에서 10%, 20% … 90% 지점
       const rows = []; let myTier = '';
       for (let r = 0; r <= 9; r++) {
@@ -183,20 +189,33 @@
         result: ['below_median', 'median_to_mean', 'above_mean'][zone],
         html: `${UI.title(zone ? `또래 가운데보다 ${won(net - med)} 많아요 😊` : `또래 가운데까지 ${won(med - net)} 남았어요 🙂`)}
           ${UI.boxes(UI.main(`${an} 또래와<br>비교하면`, won(net), '우리 집 순자산', peerLine(net, med, avg)))}
-          ${UI.note(`가운데(중앙값)는 ${an} 가구를 한 줄로 세웠을 때 한가운데 집이에요. 평균은 재산이 아주 많은 집 때문에 높게 나와서, 내 위치는 가운데와 비교하는 게 더 정확해요.`)}
+          ${peerMedianNote(an)}
           ${UI.note(`전체 가구(모든 나이)로 보면 우리 집은 <b class="${net >= cuts[4] ? 'text-enough' : 'text-short'}">${myTier}</b> 구간이에요.`)}
           <details class="rc-more"><summary>전체 가구에서 상위 10%는 얼마부터일까?</summary><div class="rc-tiers${net >= cuts[4] ? '' : ' is-short'}">${rows.join('')}</div>
           <p class="rc-src mt-2 text-muted-foreground">모든 나이를 합친 전체 가구 기준이에요. 정부가 발표한 순자산 분위 경계값 그대로예요(통계표 12).</p></details>
-          ${UI.note('혼자 산다면: 또래 숫자에는 2인 이상 가구가 함께 들어 있어서 실제보다 뒤로 나올 수 있어요. 나이를 가리지 않은 1인 가구 전체의 중앙값은 7,400만 원이에요(2인 가구는 2억 7,630만 원).')}
-          ${UI.note('숫자 출처: 국가데이터처·한국은행·금융감독원, 2025년 가계금융복지조사 (2025년 3월 말 기준), 통계표 8·12')}
+          ${PEER_NOTES()}
           ${next('retire', '이 자산으로 몇 살에 은퇴할 수 있을까')}
-          ${shareRow('', { share: `${ai}-${zone}` }, JSON.stringify({ kind: 'peer', tag: '또래 자산 비교', title: zone ? `또래 가운데보다 ${won(net - med)} 많아요` : `또래 가운데까지 ${won(med - net)} 남았어요`, an, net, med, avg, tier: myTier, natMed: cuts[4], file: `remate-${an}-또래비교`}))}`,
+          ${shareRow('', null, JSON.stringify({ kind: 'peer', tag: '또래 자산 비교', title: zone ? `또래 가운데보다 ${won(net - med)} 많아요` : `또래 가운데까지 ${won(med - net)} 남았어요`, an, net, med, avg, tier: myTier, natMed: cuts[4], file: `remate-${an}-또래비교`}))}`,
       };
     },
-    how: `<p>우리 집 순자산(자산 − 부채, 집 포함)을 2025년 가계금융복지조사의 나이대별 중앙값·평균과 비교해요. 중앙값과 평균은 발표된 숫자 그대로예요.</p>
+    // 공유 링크에는 나이대와 구간만 담아요 (순자산·항목별 금액은 담지 않아요)
+    shareQuery: (v) => { const ai = v.chip('pa'), [, avg, med] = PEER_AGE[ai]; return { pa: ai, pz: peerZone(v.num('pnet'), med, avg) }; },
+    // 공유받은 화면. 나이대·구간이 올바르지 않으면 null → 그냥 계산기를 보여줘요
+    sharedView(params) {
+      const pa = params.get('pa'), pz = params.get('pz');
+      if (!/^[0-4]$/.test(pa) || !/^[0-2]$/.test(pz)) return null;
+      const zone = Number(pz), [an, avg, med] = PEER_AGE[Number(pa)];
+      return `${UI.title(['또래 가운데보다 아래예요 🙂', '또래 가운데보다 위예요 😊', '또래 평균보다 위예요 😊'][zone])}
+          ${UI.boxes(UI.main(`${an} 또래와<br>비교하면`, PEER_ZONE[zone], '우리 집 순자산', peerLineZone(zone, med, avg)))}
+          ${peerMedianNote(an)}
+          ${PEER_NOTES()}`;
+    },
+    // 예전 공유 링크(?pnet=금액&s=1)를 열면 애널리틱스가 주소를 읽기 전에 금액을 지우고 구간으로 바꿔요. 페이지 맨 위에 들어가요
+    head: () => `<script>/* 공유 링크 주소에서 순자산 금액 지우기 */(function(){try{var p=new URLSearchParams(location.search);if(p.get('s')!=='1')return;var A=${JSON.stringify(PEER_AGE.map(([, avg, med]) => [med, avg]))},n=p.get('pnet'),a=A[p.get('pa')],hit=false;Array.from(p.keys()).forEach(function(k){if(k==='pnet'||k.indexOf('nb_')===0){p.delete(k);hit=true;}});if(!hit)return;if(!p.has('pz')&&a&&n!==null&&n.trim()!==''&&isFinite(Number(n))){n=Math.max(0,Number(n));p.set('pz',n<a[0]?0:n<a[1]?1:2);}history.replaceState(null,'',location.pathname+'?'+p+location.hash);}catch(e){}})();</script>`,
+    how: `<p>우리 집 순자산(자산 − 부채, 집 포함)을 2026년 가계금융복지조사의 나이대별 중앙값·평균과 비교해요. 중앙값과 평균은 발표된 숫자 그대로예요.</p>
       <p>아래 "전체 가구에서 상위 10%는 얼마부터일까?"는 모든 나이를 합친 전체 가구의 분위 경계값이에요. 나이대별 순위표는 발표되지 않아서 나이대 안의 순위는 보여주지 않아요. 통계가 가구 기준이라 혼자 사는 분은 실제보다 뒤로 나올 수 있어요. 60세 이상에는 70대 이후 가구도 함께 들어가요.</p>`,
-    sources: '국가데이터처·한국은행·금융감독원 「2025년 가계금융복지조사 결과」 보도자료 (2025.12.4 발표, 2025년 3월 말 기준) — 나이대별 평균·중앙값: 통계표 8 순자산의 분포 (61쪽), 전체 가구 분위 경계값: 통계표 12 (66쪽)',
-    sourceUrl: 'https://mods.go.kr/board.es?mid=a10301040300&act=view&bid=215&list_no=439535',
+    sources: '국가데이터처·한국은행·금융감독원 「2026년 가계금융복지조사 결과」 보도자료 (2026.12.3 발표, 2026년 3월 말 기준) — 나이대별 평균·중앙값: 통계표 8 순자산의 분포 (61쪽), 전체 가구 분위 경계값: 통계표 12 (66쪽)',
+    sourceUrl: 'https://mods.go.kr/board.es?mid=a10301010000&bid=215&act=view&list_no=448199',
     guide: [['net-worth-by-age', '순자산 구하는 법'], ['net-worth-40s', '40대 순자산 참고'], ['net-worth-30s', '30대 순자산 참고']],
     related: ['net-worth-by-age', 'retire-with-1-billion'],
   };
@@ -476,7 +495,7 @@
       text('전체 가구(모든 나이)로 보면', 90, 940, 30, 400, C.mute, 'left');
       g.font = `400 30px ${F}`; const pre = g.measureText('전체 가구(모든 나이)로 보면 ').width;
       text(`${tier} 구간`, 90 + pre, 940, 30, 700, net >= sp.natMed ? ok : sh, 'left');
-      text('2025년 가계금융복지조사 기준 · 국가데이터처·한국은행·금융감독원', 90, 990, 24, 400, C.mute, 'left');
+      text('2026년 가계금융복지조사 기준 · 국가데이터처·한국은행·금융감독원', 90, 990, 24, 400, C.mute, 'left');
       text('우리 집은 어디쯤일까?', W / 2, 1150, 52, 800, C.ink);
       text('retire-mates.com', W / 2, 1215, 34, 400, C.mute);
       const blob = await new Promise((ok2) => cv.toBlob(ok2, 'image/png'));
@@ -574,7 +593,9 @@
     });
 
     // 공유받은 링크(?…&s=1)로 들어왔는지. 입력값은 위에서 이미 채웠어요
-    const isShared = params.get('s') === '1';
+    let isShared = params.get('s') === '1';
+    const linkShared = isShared, sharedHtml = isShared && d.sharedView ? d.sharedView(params) : null;
+    if (d.sharedView && !sharedHtml) isShared = false; // 잘못된 공유 링크면 그냥 계산기
     if (params.has('gyrs')) ST.goalYears = Number(params.get('gyrs')) || ST.goalYears;
     if (params.has('myrs')) ST.monYears = Number(params.get('myrs')) || ST.monYears;
     const v = {
@@ -595,7 +616,7 @@
 
     // 측정: 처음 만져본 뒤 2초 지나 한 번만 보냄 (입력할 때마다 보내지 않게)
     let sent = false, timer = null, last = null;
-    const from = params.get('from') || (isShared ? 'shared' : [...params.keys()].some((k) => k !== 'notrack') ? 'post_link' : 'direct');
+    const from = params.get('from') || (linkShared ? 'shared' : [...params.keys()].some((k) => k !== 'notrack') ? 'post_link' : 'direct');
     const touched = () => { if (sent) return; clearTimeout(timer); timer = setTimeout(() => { sent = true; if (typeof track === 'function') track('calculate', { calc: key, from, result: last?.result || '' }); }, 2000); };
 
     // 항목별 순자산 (또래 비교)
@@ -649,8 +670,11 @@
       }
       const b = ev.target.closest('[data-share]'); if (!b) return;
       const q = new URLSearchParams();
-      inputs.forEach((el) => { if (el.value !== '' && !el.closest('[hidden]')) q.set(el.id, el.value); });
-      form.querySelectorAll('[data-chips]').forEach((g) => q.set(g.dataset.chips, v.chip(g.dataset.chips)));
+      if (d.shareQuery) Object.entries(d.shareQuery(v)).forEach(([k, x]) => q.set(k, x));
+      else {
+        inputs.forEach((el) => { if (el.value !== '' && !el.closest('[hidden]')) q.set(el.id, el.value); });
+        form.querySelectorAll('[data-chips]').forEach((g) => q.set(g.dataset.chips, v.chip(g.dataset.chips)));
+      }
       if (key === 'goal') q.set('gyrs', ST.goalYears);
       if (key === 'monthly') q.set('myrs', ST.monYears);
       q.set('s', '1');
@@ -667,7 +691,7 @@
     // 공유받은 화면: 헤더·푸터 없이 보낸 사람의 결과 화면 그대로 한 장. '나도 해보기'를 누르면 계산기가 열려요
     if (isShared) {
       const page = $('shared').closest('.rc-page');
-      $('shared').innerHTML = `<div class="rc-shared-view"><p class="rc-k mb-3">리메이트 ${e(byKey(key).tab)} 결과</p>${last.html}
+      $('shared').innerHTML = `<div class="rc-shared-view"><p class="rc-k mb-3">리메이트 ${e(byKey(key).tab)} 결과</p>${sharedHtml || last.html}
         <button type="button" class="rc-next w-full" data-try>${e(byKey(key).try)} →</button><a class="rc-other" href="/">다른 계산기 보기</a></div>`;
       $('shared').querySelectorAll('.rc-share, #result .rc-next, .rc-leadrow .rc-chips, .rc-shared-view > .rc-next:not([data-try])').forEach((x) => x.remove());
       $('shared').querySelectorAll('.rc-shared-view a.rc-next').forEach((x) => x.remove());
@@ -681,5 +705,5 @@
     }
   }
 
-  G.RemateCalc = { CALC_LIST, HeaderNav, MobileNav, OtherCalcs, CalcMain, init, won, cardImage, severanceTax };
+  G.RemateCalc = { CALC_LIST, HeaderNav, MobileNav, OtherCalcs, CalcMain, headFor: (key) => (DEF[key].head ? DEF[key].head() : ''), init, won, cardImage, severanceTax };
 })(typeof window !== 'undefined' ? window : globalThis);

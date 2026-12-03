@@ -96,7 +96,8 @@ for (const c of calcPages) {
     `<meta property="og:image" content="${image}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`,
-  ].join('\n');
+    RemateCalc.headFor(c.key),
+  ].filter(Boolean).join('\n');
   const html = calcTpl.replace('{{TITLE}}', () => esc(c.seoTitle)).replace('{{META}}', () => meta)
     .replace('{{MAIN}}', () => RemateCalc.CalcMain(c.key, card)).replace('{{KEY}}', () => c.key);
   const page = fillNav(html, c.key, c.path);
