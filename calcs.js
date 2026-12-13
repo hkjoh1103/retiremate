@@ -11,6 +11,11 @@
       seoTitle: '또래 자산 비교 계산기 — 나이별 순자산 평균·중앙값과 우리 집 비교 | 리메이트',
       seoDesc: '나이대와 순자산을 넣으면 2026년 가계금융복지조사의 나이대별 중앙값·평균과 비교해 보여줘요. 전체 가구에서 상위 몇 % 구간인지도 확인할 수 있어요.',
       image: '/assets/thumbs/net-worth-40s.jpg' },
+    { key: 'netpay', path: '/calculator/netpay/', basis: '2025~2027년 요율 기준', try: '실수령액 계산기 써보기', tab: '연봉 실수령액', desc: '올해 월급, 통장에 얼마 들어올까',
+      h1: '연봉 그대로인데, 왜 월급이 줄었지?', lead: '직장인·프리랜서·부업까지, 일하는 방식별로 한 달 실수령액을 연도별로 비교해요',
+      seoTitle: '연봉 실수령액 계산기 2026 — 직장인·프리랜서·부업 연도별 비교 | 리메이트',
+      seoDesc: '연봉을 넣으면 2025·2026·2027년 4대보험 요율로 한 달 실수령액을 계산해요. 프리랜서 3.3%, 직장인 부업, 공무원, 일용직, 연금 생활자까지 비교할 수 있어요.',
+      image: '/assets/thumbs/income-gap-before-pension.jpg' },
     { key: 'goal', path: '/calculator/goal/', try: '목표 금액 모으기 계산기 써보기', tab: '목표 금액 모으기', desc: '목표 금액, 언제 모을 수 있을까',
       h1: '1억, 언제 모을 수 있을까?', lead: '목표 금액까지 걸리는 시간과, 기간 안에 모으려면 매달 얼마가 필요한지 계산해요',
       seoTitle: '목표 금액 모으기 계산기 — 1억 모으기, 목돈 모으기 몇 년 걸릴까? | 리메이트',
@@ -82,7 +87,7 @@
       <label for="${id}" class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">${label}</label>
       <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input id="${id}" type="number" step="any" min="0" inputmode="decimal" autocomplete="off" class="${INPUT_CLS}" value="${value}" data-default="${value}"><span class="shrink-0 text-sm">${unit}</span></div>
       ${unit === '만원' ? `<p class="rc-read" data-for="${id}"></p>` : ''}
-      ${quick ? `<div class="rc-quick" data-for="${id}">${quick.map(([v, t]) => `<button type="button" data-set="${v}">${t}</button>`).join('')}</div>` : ''}
+      ${quick ? `<div class="rc-quick" data-for="${id}">${quick.map(([v, t, a]) => `<button type="button" data-${a ? 'add' : 'set'}="${v}">${t}</button>`).join('')}</div>` : ''}
       ${hint ? `<p class="rc-hint">${hint}</p>` : ''}
     </div>`;
   }
@@ -387,6 +392,195 @@
     related: ['severance-pay-tax', 'voluntary-retirement-package'],
   };
 
+  // ===== 8. 연봉 실수령액 (시안) =====
+  // 요율: 국민연금 2025 9% → 2026 9.5% → 2027 10% (연금개혁법), 건강보험 7.09% → 7.19% → 7.19% (2027 동결, 건정심 2026.9.8),
+  // 장기요양 건보료의 12.95% → 13.14% → 13.90% (장기요양위원회 2026.10.30), 고용보험 근로자 0.9%
+  // 국민연금 기준소득월액 상한: 2025.7~ 637만, 2026.7~ 659만 (2027은 발표 전이라 659만)
+  // 세법: 근로소득공제·기본세율·근로소득세액공제(한도 포함)·자녀세액공제(25/55/+40만)·연금소득공제 — 국세청 안내
+  const NP_R = {
+    2025: { npsE: .045, npsT: .09, hiE: .03545, hiT: .0709, ltc: .1295, cap: 637e4 },
+    2026: { npsE: .0475, npsT: .095, hiE: .03595, hiT: .0719, ltc: .1314, cap: 659e4 },
+    2027: { npsE: .05, npsT: .10, hiE: .03595, hiT: .0719, ltc: .1390, cap: 659e4 },
+  };
+  const NP_YEARS = [2025, 2026, 2027];
+  const NP_TYPES = ['직장인', '공무원·교사', '직장 + 부업', '프리랜서 3.3%', '개인사업자', '일용직', '연금 받는 은퇴자'];
+  const NP_KEYS = ['E', 'G', 'N', 'F', 'B', 'D', 'P'];
+  const NP_INTRO = {
+    E: '4대보험 절반은 회사가 내고, 나머지 절반과 세금을 월급에서 떼요.',
+    G: '국민연금 대신 공무원연금(사립 교사는 사학연금)에 9%를 내요. 고용보험은 없어요.',
+    N: '월급에 부업 소득이 더해지면 둘을 합쳐서 세금을 매겨요. 그래서 부업에 붙는 세율이 생각보다 높아요.',
+    F: '거래처가 3.3%를 떼고 줘요. 국민연금·건강보험은 전부 내가 내고, 5월에 세금을 정산해요.',
+    B: '번 돈에서 쓴 돈을 빼고 세금을 매겨요. 국민연금·건강보험은 전부 내가 내요.',
+    D: '하루 15만 원까지는 세금이 없어요. 일당에서 떼고 끝나서 5월 신고가 필요 없어요.',
+    P: '연금에도 세금과 건강보험료가 붙어요. 국민연금과 연금저축은 매기는 방식이 달라요.',
+  };
+  const M = 1e4;
+  const npTax = (b) => { if (b <= 0) return 0; const T = [[1400, .06, 0], [5000, .15, 126], [8800, .24, 576], [15000, .35, 1544], [30000, .38, 1994], [50000, .40, 2594], [100000, .42, 3594], [Infinity, .45, 6594]];
+    const [, r, q] = T.find(([l]) => b <= l * M); return Math.max(b * r - q * M, 0); };
+  const npEarnDed = (g) => Math.min(g <= 500 * M ? g * .7 : g <= 1500 * M ? 350 * M + (g - 500 * M) * .4 : g <= 4500 * M ? 750 * M + (g - 1500 * M) * .15 : g <= 1e8 ? 1200 * M + (g - 4500 * M) * .05 : 1475 * M + (g - 1e8) * .02, 2000 * M);
+  const npWtcLim = (g) => g <= 3300 * M ? 74 * M : g <= 7000 * M ? Math.max(74 * M - (g - 3300 * M) * .008, 66 * M) : g <= 12000 * M ? Math.max(66 * M - (g - 7000 * M) / 2, 50 * M) : Math.max(50 * M - (g - 12000 * M) / 2, 20 * M);
+  const npWtc = (t, g) => Math.min(t <= 130 * M ? t * .55 : 71.5 * M + (t - 130 * M) * .3, npWtcLim(g));
+  const npChild = (k) => (k <= 0 ? 0 : k === 1 ? 25 * M : k === 2 ? 55 * M : 55 * M + (k - 2) * 40 * M);
+  const npPenDed = (p) => Math.min(p <= 350 * M ? p : p <= 700 * M ? 350 * M + (p - 350 * M) * .4 : p <= 1400 * M ? 490 * M + (p - 700 * M) * .2 : 630 * M + (p - 1400 * M) * .1, 900 * M);
+  const npExp = (rev, std) => (std ? rev * .174 : Math.min(rev, 4000 * M) * .641 + Math.max(rev - 4000 * M, 0) * .497);
+  // 근로자: 건강·고용보험료 공제(특별소득공제)와 표준세액공제 13만 원은 함께 못 받아서, 세금이 적은 쪽
+  function npLaborTax(tot, labor, tp, baseDed, insY, kid) {
+    const f = (d, std) => { const c = npTax(Math.max(tot - d, 0)); return Math.max(c - (tot > 0 ? npWtc(c * labor / tot, tp) : 0) - npChild(kid) - std, 0); };
+    return Math.min(f(baseDed + insY, 0), f(baseDed, 13 * M));
+  }
+  function npCore(y, salary, ntM, fam, kid, gov) {
+    const r = NP_R[y], gross = salary / 12, tm = Math.max(gross - ntM, 0);
+    const pen = gov ? tm * .09 : Math.min(tm, r.cap) * r.npsE, hi = tm * r.hiE, ltc = hi * r.ltc, ei = gov ? 0 : tm * .009;
+    const tp = tm * 12, inc = tp - npEarnDed(tp), baseDed = 150 * M * fam + pen * 12, insY = (hi + ltc + ei) * 12;
+    const dec = npLaborTax(inc, inc, tp, baseDed, insY, kid), tx = dec * 1.1 / 12;
+    return { gross, pen, hi, ltc, ei, tp, inc, baseDed, insY, dec, tx, net: gross - pen - hi - ltc - ei - tx };
+  }
+  const npPct = (v) => +(v * 100).toFixed(3) + '%';
+  // 유형별 한 달 결과: net, items [이름, 설명, 한 달 금액(빼는 돈은 양수)], top [이름, 한 달 금액] (맨 위 더하는 줄)
+  function npCalc(t, y, a) {
+    const r = NP_R[y];
+    if (t === 'E' || t === 'G') {
+      const g = t === 'G', c = npCore(y, a.sal, a.nt, a.fam, a.kid, g);
+      return { net: c.net, gross: c.gross, c, items: [[g ? '공무원·사학연금' : '국민연금', g ? '9% · 나라(학교)도 같은 만큼 내요' : `${npPct(r.npsE)} · 회사도 같은 만큼 내요`, c.pen], ['건강보험', npPct(r.hiE), c.hi],
+        ['장기요양보험', `건강보험료의 ${npPct(r.ltc)}`, c.ltc], ...(g ? [] : [['고용보험', '0.9%', c.ei]]), ['소득세 + 지방소득세', '1년 세금 ÷ 12', c.tx]] };
+    }
+    if (t === 'N') {
+      const c = npCore(y, a.sal, a.nt, a.fam, a.kid, false), S = a.side, other = a.sideK === 1;
+      const sInc = other ? S * .4 : Math.max(S - npExp(S, a.std), 0), pre = S * (other ? .088 : .033), sep = other && sInc <= 300 * M;
+      const extra = sep ? pre : Math.max(npLaborTax(c.inc + sInc, c.inc, c.tp, c.baseDed, c.insY, a.kid) * 1.1 - c.dec * 1.1, 0);
+      const hiAdd = Math.max(sInc - 2000 * M, 0) * r.hiT * (1 + r.ltc);
+      const sideNet = S - extra - hiAdd;
+      return { net: c.net + sideNet / 12, gross: c.gross + S / 12, n: { S, sInc, pre, extra, sep, hiAdd, sideNet, other },
+        items: [['회사 4대보험', '국민연금·건강·장기요양·고용', c.pen + c.hi + c.ltc + c.ei], ['회사 월급 세금', '1년 세금 ÷ 12', c.tx],
+          ['부업 때문에 늘어난 세금', sep ? '8.8% 떼고 끝 (분리과세)' : '월급과 합쳐서 계산 · 1년 ÷ 12', extra / 12], ['부업 건강보험료', '부업 소득 2,000만 원 넘는 만큼', hiAdd / 12]] };
+    }
+    if (t === 'F' || t === 'B') {
+      const rev = t === 'F' ? a.rev : a.sales, ex = t === 'F' ? npExp(rev, a.std) : Math.min(a.cost, rev), biz = Math.max(rev - ex, 0), mi = biz / 12;
+      const nps = Math.min(mi, r.cap) * r.npsT, hi = mi * r.hiT, ltc = hi * r.ltc;
+      const tY = Math.max(npTax(Math.max(biz - 150 * M * a.fam - nps * 12, 0)) - npChild(a.kid) - 7 * M, 0) * 1.1;
+      return { net: biz / 12 - nps - hi - ltc - tY / 12 + (t === 'F' ? ex / 12 : 0), gross: t === 'F' ? rev / 12 : biz / 12,
+        f: { ex, biz, pre: rev * .033, tY, settle: rev * .033 - tY },
+        items: [['국민연금 (지역)', `${npPct(r.npsT)} 전부 내가 내요`, nps], ['건강보험 (지역, 소득분)', `${npPct(r.hiT)} 전부 내가 내요`, hi],
+          ['장기요양보험', `건강보험료의 ${npPct(r.ltc)}`, ltc], [t === 'F' ? '소득세 + 지방소득세' : '종합소득세 + 지방소득세', t === 'F' ? '1년 세금 ÷ 12 (3.3%로 미리 낸 돈 포함)' : '5월에 내는 1년 세금 ÷ 12', tY / 12]] };
+    }
+    if (t === 'D') {
+      const m = a.daily * a.days, ins = a.days >= 8; let td = Math.max(a.daily - 15 * M, 0) * .027; if (td < 1000) td = 0;
+      const nps = ins ? Math.min(m, r.cap) * r.npsE : 0, hi = ins ? m * r.hiE : 0, ltc = hi * r.ltc, ei = m * .009, tx = td * 1.1 * a.days;
+      return { net: m - nps - hi - ltc - ei - tx, gross: m, d: { td, ins },
+        items: [['국민연금', ins ? npPct(r.npsE) : '월 8일 미만이라 없어요', nps], ['건강보험', ins ? npPct(r.hiE) : '월 8일 미만이라 없어요', hi], ['장기요양보험', ins ? `건강보험료의 ${npPct(r.ltc)}` : '', ltc],
+          ['고용보험', '0.9%', ei], ['소득세 + 지방소득세', td ? '(일당 − 15만) × 2.97% × 일한 날' : '일당이 낮아서 0원', tx]] };
+    }
+    // P: 연금 받는 은퇴자
+    const pubY = a.pub * 12, privY = a.priv * 12;
+    const pubT = pubY > 0 ? Math.max(npTax(Math.max(pubY - npPenDed(pubY) - 150 * M * a.fam, 0)) - npChild(a.kid) - 7 * M, 0) * 1.1 : 0;
+    const rate = privY > 1500 * M ? .165 : [.055, .044, .033][a.age], privT = privY * rate;
+    const lose = a.dep && pubY > 2000 * M, dep = a.dep && !lose, hiY = dep ? 0 : pubY * .5 * r.hiT, ltcY = hiY * r.ltc;
+    return { net: (pubY + privY - pubT - privT - hiY - ltcY) / 12, gross: (pubY + privY) / 12, p: { lose, privY, dep },
+      items: [['국민연금 세금', '연금소득공제 뒤 1년 세금 ÷ 12', pubT / 12], ['연금저축·IRP 세금', privY > 1500 * M ? '1년 1,500만 원 넘어서 16.5%' : `${npPct(rate)} (나이별)`, privT / 12],
+        ['건강보험', dep ? '피부양자라 0원' : `국민연금의 50%에 ${npPct(r.hiT)}`, hiY / 12], ['장기요양보험', dep ? '' : `건강보험료의 ${npPct(r.ltc)}`, ltcY / 12]] };
+  }
+  const npWon = (v) => (Math.round(v / 10) * 10).toLocaleString('ko-KR') + '원';
+  const npMan = (v) => won(v / M);
+  const npDelta = (d) => (Math.abs(d) < 5 ? '같아요' : `${Math.abs(Math.round(d / 10) * 10).toLocaleString('ko-KR')}원 ${d < 0 ? '줄었어요' : '늘었어요'}`);
+  const NP_WHY = {
+    E: { 2026: '국민연금 4.5→4.75%, 건강보험 3.545→3.595%, 장기요양 12.95→13.14%로 올랐어요', 2027: '국민연금 4.75→5%, 장기요양 13.14→13.90%로 올라요 (건강보험은 동결)' },
+    G: { 2026: '건강보험 3.545→3.595%, 장기요양 12.95→13.14%로 올랐어요 (연금 기여금 9%는 그대로)', 2027: '장기요양 13.14→13.90%로 올라요 (건강보험 동결, 기여금 그대로)' },
+    F: { 2026: '국민연금 9→9.5%, 건강보험 7.09→7.19%, 장기요양 12.95→13.14%로 올랐어요', 2027: '국민연금 9.5→10%, 장기요양 13.14→13.90%로 올라요 (건강보험은 동결)' },
+    D: { 2026: '월 8일 이상이면 국민연금·건강보험 인상분이 붙어요', 2027: '월 8일 이상이면 국민연금 4.75→5% 인상분이 붙어요' },
+    P: { 2026: '세금은 그대로예요. 지역가입자면 건강보험·장기요양 인상분이 붙어요', 2027: '건강보험 동결, 지역가입자면 장기요양 13.14→13.90% 인상분이 붙어요' },
+  };
+  NP_WHY.N = NP_WHY.E; NP_WHY.B = NP_WHY.F;
+  ST.npYear = 2026;
+  const NP_ADD_Y = [[100, '+100만', 1], [500, '+500만', 1], [1000, '+1000만', 1], [10000, '+1억', 1]];
+  const NP_ADD_M = [[10, '+10만', 1], [50, '+50만', 1], [100, '+100만', 1]];
+  const npWrap = (types, html) => `<div data-np="${types}">${html}</div>`;
+  DEF.netpay = {
+    form: () => section('일하는 방식', chips('nty', '어떻게 벌고 있나요?', NP_TYPES, 0) + '<p class="rc-hint" id="np-intro"></p>')
+      + section('버는 돈',
+        npWrap('E G N', field('nsal', '연봉 <small>세전 · 성과급 빼고</small>', { value: 5000, quick: NP_ADD_Y }))
+        + npWrap('E G N', field('nnt', '비과세 수당 <small>한 달 · 식대 등</small>', { value: 20, hint: '식대는 한 달 20만 원까지 세금을 안 매겨요. 공무원 정액급식비는 16만 원이에요.' }))
+        + npWrap('N', chips('nsk', '부업 종류', ['꾸준히 하는 외주 (3.3%)', '어쩌다 한 번 강연·원고 (8.8%)'], 0))
+        + npWrap('N', field('nside', '부업 1년 수입 <small>세금 떼기 전</small>', { value: 1200, quick: NP_ADD_Y }))
+        + npWrap('F', field('nrev', '1년 수입 <small>3.3% 떼기 전</small>', { value: 5000, quick: NP_ADD_Y }))
+        + npWrap('F N', chips('nexp', '경비 처리', ['단순경비율 (처음 1~2년)', '기준경비율 (그 이후)'], 0) + '<p class="rc-hint">작년 수입이 3,600만 원 미만이거나 처음 시작한 해면 단순경비율(수입의 64.1%를 경비로)을 써요. 넘으면 보통 기준경비율(17.4%)로 바뀌어요.</p>')
+        + npWrap('B', field('nsales', '1년 매출 <small>부가세 빼고</small>', { value: 8000, quick: NP_ADD_Y }))
+        + npWrap('B', field('ncost', '1년 비용 <small>재료비·임대료·인건비 등</small>', { value: 4000, quick: NP_ADD_Y }))
+        + npWrap('D', field('ndaily', '일당', { value: 20, quick: [[1, '+1만', 1], [5, '+5만', 1], [10, '+10만', 1]] }))
+        + npWrap('D', field('ndays', '한 달 일한 날', { unit: '일', value: 10, hint: '같은 곳에서 한 달 이상, 월 8일 이상 일하면 국민연금·건강보험에 가입해요.' }))
+        + npWrap('P', field('npub', '국민·공무원연금 <small>한 달</small>', { value: 100, quick: NP_ADD_M }))
+        + npWrap('P', field('npriv', '연금저축·IRP <small>한 달</small>', { value: 50, quick: NP_ADD_M }))
+        + npWrap('P', chips('nage', '나이', ['69세 이하', '70~79세', '80세 이상'], 0))
+        + npWrap('P', chips('ndep', '건강보험', ['가족 회사 건보에 올라가 있어요', '내가 따로 내요 (지역가입자)'], 0)))
+      + npWrap('E G N F B P', section('가족',
+        field('nfam', '공제 대상 가족 <small>나 포함</small>', { unit: '명', value: 1 })
+        + field('nkid', '8세 이상 자녀', { unit: '명', value: 0, hint: '자녀 1명이면 세금에서 1년 25만 원, 2명이면 55만 원을 빼줘요.' }))),
+    calc(v) {
+      const t = NP_KEYS[v.chip('nty')], n = (id) => (v.num(id) || 0) * M;
+      const a = { sal: n('nsal'), nt: n('nnt'), side: n('nside'), sideK: v.chip('nsk'), rev: n('nrev'), std: v.chip('nexp') === 1, sales: n('nsales'), cost: n('ncost'),
+        daily: n('ndaily'), days: Math.min(31, Math.max(0, Math.round(v.num('ndays') || 0))), pub: n('npub'), priv: n('npriv'), age: v.chip('nage'), dep: v.chip('ndep') === 0,
+        fam: Math.max(1, Math.round(v.num('nfam') || 1)), kid: Math.round(v.num('nkid') || 0) };
+      const Y = ST.npYear, res = {}; NP_YEARS.forEach((y) => { res[y] = npCalc(t, y, a); });
+      const cur = res[Y], prev = res[Y - 1], out = cur.items.reduce((s, x) => s + x[2], 0);
+      if (t === 'B' && a.sales > 0 && a.cost >= a.sales) return { html: '<p class="rc-k">비용이 매출보다 많아서 남는 돈이 없어요. 남는 돈이 없으면 소득세도 없어요.</p>' };
+      if (t === 'D' && a.daily > 0 && !a.days) return { html: '<p class="rc-k">한 달에 일한 날을 넣어 주세요.</p>' };
+      if (!(cur.gross > 0)) return { html: `<p class="rc-k">${t === 'P' ? '받는 연금을 넣어 주세요.' : '버는 돈을 넣어 주세요.'}</p>` };
+      const max = Math.max(...NP_YEARS.map((y) => res[y].net));
+      const bars = `<div class="mt-4 space-y-2">${NP_YEARS.map((y) => `<div class="rc-row${y === Y ? ' me' : ''}"><span>${y}년${y === 2027 ? '*' : ''}</span><div class="rc-track"><div class="rc-fill" style="width:${Math.max(4, res[y].net / max * 100)}%"></div></div><span class="num">${npMan(res[y].net)}</span></div>`).join('')}</div>`;
+      const diff = (k) => (prev ? cur.items[k][2] - prev.items[k][2] : 0);
+      const rows = cur.items.map((it, k) => UI.row(it[0], it[1], it[2] ? '−' + npWon(it[2]) : '0원', prev && Math.abs(diff(k)) >= 5 ? `${Y - 1}년보다 ${diff(k) > 0 ? '+' : '−'}${npWon(Math.abs(diff(k)))}` : '', ''));
+      let extra = '';
+      if (t === 'F') { const f = cur.f, back = f.settle >= 0;
+        extra = UI.row(`📮 5월에 ${back ? '돌려받을' : '더 낼'} 돈`, `미리 뗀 3.3% ${npMan(f.pre)} − 실제 세금 ${npMan(f.tY)}`, `${back ? '+' : '−'}${npMan(Math.abs(f.settle))}`, '1년에', `경비로 빼준 돈 ${npMan(f.ex)} → 세금 매기는 소득 ${npMan(f.biz)}`); }
+      if (t === 'N') { const x = cur.n, keep = x.S > 0 ? Math.round(x.sideNet / x.S * 100) : 0, st = x.pre - x.extra;
+        extra = (x.S > 0 ? UI.row('💼 부업으로 100만 원 벌면', '세금·건보료 빼고 실제로 남는 돈', `${keep}만 원`, '', '부업 세금은 월급 위에 얹혀서 계산돼요. 월급이 높을수록 부업 세율도 높아져요') : '')
+          + (x.sep ? '' : UI.row(`📮 5월에 ${st >= 0 ? '돌려받을' : '더 낼'} 돈`, `부업에서 미리 뗀 ${x.other ? '8.8%' : '3.3%'} ${npMan(x.pre)} − 늘어난 세금 ${npMan(x.extra)}`, `${st >= 0 ? '+' : '−'}${npMan(Math.abs(st))}`, '1년에', '')); }
+      const warn = [];
+      if (t === 'N' && cur.n.hiAdd > 0) warn.push('경비 뺀 부업 소득이 1년 2,000만 원을 넘어서, 넘는 만큼 건강보험료가 따로 붙어요. 회사와 나누지 않고 전부 내가 내요.');
+      if (t === 'F' && !a.std && a.rev >= 7500 * M) warn.push('그해 수입이 7,500만 원 이상이면 단순경비율을 쓸 수 없어요.');
+      if (t === 'P' && cur.p.lose) warn.push('국민연금 같은 공적연금이 1년 2,000만 원을 넘으면 가족 건강보험에 못 올라가요. 그래서 지역가입자로 계산했어요.');
+      if (t === 'P' && cur.p.privY > 1500 * M) warn.push('연금저축·IRP를 1년 1,500만 원 넘게 받으면 16.5%로 따로 내거나 다른 소득과 합쳐 내야 해요(여기선 16.5%로 계산). 1,500만 원 아래로 나눠 받으면 3.3~5.5%로 줄어요.');
+      if (t === 'D') warn.push('일당이 약 18만 7천 원 이하면 하루 세금이 1,000원이 안 돼서 아예 안 떼요.');
+      let cmp = '';
+      if (t === 'E' || t === 'F') {
+        const amt = t === 'E' ? a.sal : a.rev, e = npCore(Y, amt, t === 'E' ? a.nt : 20 * M, a.fam, a.kid, false);
+        const f1 = npCalc('F', Y, { ...a, rev: amt, std: false }), f2 = npCalc('F', Y, { ...a, rev: amt, std: true });
+        cmp = `${UI.lead(`1년에 ${npMan(amt)}, 일하는 방식만 바꾸면`)}${UI.list([
+          UI.row('🏢 직장인 · 월급만', '', npMan(e.net), '한 달', ''),
+          UI.row('🏢 직장인 · 퇴직금까지', '1년에 월급 한 달 치를 나눠 더함 (세전)', npMan(e.net + amt / 144), '한 달', ''),
+          amt >= 7500 * M ? UI.row('💻 프리랜서 · 처음 1~2년', '1년 수입이 7,500만 원 이상이면 단순경비율을 못 써요', '해당 없음', '', '') : UI.row('💻 프리랜서 · 처음 1~2년', '단순경비율', npMan(f1.net), '한 달', ''),
+          UI.row('💻 프리랜서 · 그 이후', '기준경비율', npMan(f2.net), '한 달', '수입이 늘면 경비로 쳐주는 비율이 확 줄어요')])}
+          ${UI.note('직장인은 4대보험 절반을 회사가 내 주고, 실업급여와 유급 연차가 있어요. 프리랜서는 전부 스스로 감당해요.')}`;
+      }
+      return {
+        result: `${t}_${Y}`,
+        html: `${UI.title(`${Y}년, 한 달에 ${npMan(cur.net)} 들어와요`)}
+          ${UI.boxes(UI.main(`한 달<br>실수령액`, npWon(cur.net), prev ? (Math.abs(cur.net - prev.net) < 5 ? `${Y - 1}년과 같아요` : `${Y - 1}년보다 ${npDelta(cur.net - prev.net)}`) : '', bars + '<p class="mt-3 text-xs text-muted-foreground">* 2027년은 지금까지 발표된 요율로 계산했어요</p>'),
+            UI.soft('short', '한 달에<br>빠지는 돈', npWon(out), ''),
+            UI.soft('enough', '1년이면', npMan(cur.net * 12), ''))}
+          ${UI.lead('어디로 빠져나갈까', UI.chips('data-np-year', NP_YEARS, Y, '년'))}
+          <p class="rc-hint">${NP_WHY[t][Y] || `${Y}년 요율로 계산했어요`}</p>
+          ${UI.list([...rows, extra])}
+          ${warn.length ? UI.note(warn.join(' ')) : ''}
+          ${cmp}
+          ${next('retire', t === 'P' ? '이 연금으로 생활비가 충분할까' : `이 ${'EGN'.includes(t) ? '월급' : '돈'}으로 몇 살에 그만둘 수 있을까`)}
+          ${shareRow('', null, null)}`,
+      };
+    },
+    after(v, $) {
+      const t = NP_KEYS[v.chip('nty')];
+      document.querySelectorAll('[data-np]').forEach((el) => { el.hidden = !el.dataset.np.split(' ').includes(t); });
+      document.querySelectorAll('[data-np="F N"]').forEach((el) => { el.hidden = !(t === 'F' || (t === 'N' && v.chip('nsk') === 0)); });
+      const intro = $('np-intro'); if (intro) intro.textContent = NP_INTRO[t];
+    },
+    how: `<p>4대보험은 그해 요율로 계산해요. 국민연금 본인 부담은 2025년 4.5%, 2026년 4.75%, 2027년 5%로 해마다 올라요(연금개혁). 건강보험은 2026년 7.19%, 2027년 동결이고, 장기요양은 건강보험료의 13.14%(2026)·13.90%(2027)예요.</p>
+      <p>소득세는 매달 떼는 간이세액표가 아니라 1년 확정 세금(근로소득공제 → 인적공제 → 연금·보험료 공제 → 세율 → 근로소득세액공제·자녀세액공제)을 12로 나눴어요. 그래서 다른 계산기와 한 달 1~3만 원쯤 차이 날 수 있어요. 카드·의료비·연금저축 공제는 넣지 않았어요.</p>
+      <p>프리랜서·개인사업자는 국민연금·건강보험을 전부 내고, 건강보험은 소득분만 넣었어요(재산분 제외). 경비율은 업종코드 940909 기준이에요. 공무원 기여금은 기준소득월액 대신 월급으로 계산했어요. 국민연금 소득세는 전부 과세 대상이라고 보고 계산해서 실제보다 조금 많게 나올 수 있어요.</p>`,
+    sources: '국민연금공단·보건복지부 2026~2027 보험료율, 국세청 근로소득공제·기본세율·근로소득세액공제·자녀세액공제·연금소득공제 안내, 국세청 2025년 귀속 경비율 고시(제2026-14호, 940909 단순 64.1%·초과 49.7%·기준 17.4%), 소득세법 일용근로소득 원천징수',
+    sourceUrl: 'https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7875',
+    guide: [['income-gap-before-pension', '그만둔 뒤 소득 공백 참고'], ['pension-savings-irp-how-much', '연금저축 세액공제 참고'], ['severance-pay-tax', '퇴직금 세금 참고']],
+    related: ['health-insurance-after-retirement', 'work-after-retirement'],
+  };
+
   // ===== 7. 건보료 피부양자 =====
   const NHIS_REL = ['배우자', '자녀', '형제자매', '없어요'];
   const NHIS_PIBU = 'https://www.nhis.or.kr/nhis/minwon/retrievePibuChwidukPsblYn.do'; // 공단 모의계산: 피부양자 취득 가능 여부 조회
@@ -598,6 +792,7 @@
     if (d.sharedView && !sharedHtml) isShared = false; // 잘못된 공유 링크면 그냥 계산기
     if (params.has('gyrs')) ST.goalYears = Number(params.get('gyrs')) || ST.goalYears;
     if (params.has('myrs')) ST.monYears = Number(params.get('myrs')) || ST.monYears;
+    if (params.has('npy') && [2025, 2026, 2027].includes(Number(params.get('npy')))) ST.npYear = Number(params.get('npy'));
     const v = {
       num: (id) => { const el = $(id); return !el || el.value === '' ? NaN : Math.max(0, Number(el.value)); },
       chip: (id) => { const b = form.querySelector(`[data-chips="${id}"] [aria-pressed="true"]`); return b ? Number(b.dataset.i) : 0; },
@@ -641,15 +836,18 @@
       const chip = ev.target.closest('[data-chips] button');
       if (chip) { [...chip.parentElement.children].forEach((b) => b.setAttribute('aria-pressed', b === chip)); run(); touched(); return; }
       const q = ev.target.closest('.rc-quick button');
-      if (q) { $(q.parentElement.dataset.for).value = q.dataset.set; run(); touched(); }
+      if (q) { const el = $(q.parentElement.dataset.for); el.value = q.dataset.add ? (Number(el.value) || 0) + Number(q.dataset.add) : q.dataset.set; run(); touched(); }
     });
     form.addEventListener('submit', (ev) => ev.preventDefault());
     $('reset').addEventListener('click', () => {
+      if (key === 'netpay') ST.npYear = 2026;
       inputs.forEach((el) => { el.value = el.dataset.default; });
       form.querySelectorAll('[data-chips]').forEach((g) => [...g.children].forEach((b, j) => b.setAttribute('aria-pressed', j === Number(g.dataset.default))));
       run();
     });
     out.addEventListener('click', async (ev) => {
+      const npy = ev.target.closest('[data-np-year]');
+      if (npy) { ST.npYear = Number(npy.dataset.npYear); run(); return; }
       const my = ev.target.closest('[data-mon-years]');
       if (my) { ST.monYears = Number(my.dataset.monYears); run(); return; }
       const gy = ev.target.closest('[data-goal-years]');
@@ -677,6 +875,7 @@
       }
       if (key === 'goal') q.set('gyrs', ST.goalYears);
       if (key === 'monthly') q.set('myrs', ST.monYears);
+      if (key === 'netpay') q.set('npy', ST.npYear);
       q.set('s', '1');
       const url = `${location.origin}${location.pathname}?${q}`, text = b.dataset.share, label = b.textContent;
       if (typeof track === 'function') track('share', { calc: key, method: text && navigator.share ? 'native' : 'copy' });
