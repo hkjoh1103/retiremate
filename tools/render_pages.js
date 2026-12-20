@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* 글 페이지 미리 그리기: posts.js + site.js의 PostPage()로 글마다
-   blog/{slug}/index.html을 만들고, sitemap.xml도 새로 씁니다.
+   blog/{slug}/index.html을 만들고, sitemap.xml과 rss.xml도 새로 씁니다.
    직접 실행할 일은 없어요. tools/build_posts.py가 마지막에 불러요. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.resolve(__dirname, '..');
@@ -117,4 +117,20 @@ const urls = [[SITE + '/', today], ...calcPages.map((c) => [SITE + c.path, today
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 
-console.log(`글 페이지 ${POSTS.length}개 → blog/{slug}/index.html, 계산기 ${calcPages.length}개 → calculator/{key}/index.html, sitemap.xml 주소 ${urls.length}개`);
+// rss.xml: 네이버 서치어드바이저 등에 내는 새 글 목록 (최근 글부터)
+const rfc822 = (d) => new Date(`${iso(d)}T09:00:00+09:00`).toUTCString().replace('GMT', '+0000');
+const num = (p) => parseInt(String(p.id).replace(/\D/g, ''), 10) || 0;
+const feed = [...POSTS].sort((a, b) => iso(b.date).localeCompare(iso(a.date)) || num(b) - num(a));
+const cdata = (s) => String(s || '').replace(/]]>/g, ']]]]><![CDATA[>');
+fs.writeFileSync(path.join(ROOT, 'rss.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n'
+  + `  <title>리메이트 블로그</title>\n  <link>${SITE}/blog/</link>\n  <description>은퇴 준비를 숫자로 쉽게 풀어 드려요. 은퇴 나이, 은퇴 자금, 은퇴 후 삶과 건강 이야기.</description>\n`
+  + `  <language>ko</language>\n  <lastBuildDate>${new Date().toUTCString().replace('GMT', '+0000')}</lastBuildDate>\n`
+  + `  <atom:link href="${SITE}/rss.xml" rel="self" type="application/rss+xml"/>\n`
+  + feed.map((p) => {
+    const url = `${SITE}/blog/${p.slug}/`;
+    return `  <item>\n    <title><![CDATA[${cdata(p.title)}]]></title>\n    <link>${url}</link>\n    <guid isPermaLink="true">${url}</guid>\n`
+      + `    <description><![CDATA[${cdata(p.seoDescription || p.subtitle)}]]></description>\n    <category><![CDATA[${cdata(p.category)}]]></category>\n`
+      + `    <pubDate>${rfc822(p.date)}</pubDate>\n  </item>`;
+  }).join('\n') + '\n</channel>\n</rss>\n');
+
+console.log(`글 페이지 ${POSTS.length}개 → blog/{slug}/index.html, 계산기 ${calcPages.length}개 → calculator/{key}/index.html, sitemap.xml 주소 ${urls.length}개, rss.xml 글 ${feed.length}개`);
