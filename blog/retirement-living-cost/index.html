@@ -27,22 +27,22 @@
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-ELJY2YTP03');</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/style.css?v=202612200313">
+<link rel="stylesheet" href="/style.css?v=202612200515">
 </head>
 <body>
 <div class="flex min-h-screen flex-col">
   <header class="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
     <div class="mx-auto flex h-14 max-w-[1200px] items-center gap-8 px-5">
       <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
-      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
+      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/calculator/retire/" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/calculator/retire/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
       <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/" data-status="active" aria-current="page">블로그</a><!--/DNAV-->
       </nav>
       <button class="ml-auto sm:hidden" aria-label="메뉴" id="menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
     </div>
     <nav id="mobile-nav" class="border-t border-border px-5 py-2 sm:hidden" hidden>
       <!--MNAV--><button type="button" class="rc-m1" data-acc aria-expanded="false" aria-controls="mnav-calc">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="rc-m2" id="mnav-calc" hidden><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/netpay/">연봉 실수령액</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
+      <div class="rc-m2" id="mnav-calc" hidden><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/netpay/">연봉 실수령액</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/calculator/retire/">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
       <a class="rc-m1" href="/blog/" aria-current="page">블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><!--/MNAV-->
     </nav>
   </header>
@@ -60,7 +60,7 @@
         <tbody><tr class="border-b border-border"><td class="py-2 ">혼자</td><td class="py-2 num text-right">월 139만 2천 원</td><td class="py-2 num text-right">월 197만 6천 원</td></tr><tr class="border-b border-border"><td class="py-2 ">부부</td><td class="py-2 num text-right">월 216만 6천 원</td><td class="py-2 num text-right">월 298만 1천 원</td></tr></tbody></table></div><p>부부가 적정하게 살려면 한 달 298만 1천 원, 1년이면 약 3,577만 원이에요. 실제로 쓴 돈이 아니라, 응답한 사람들이 이 정도는 필요하다고 생각한 금액이에요.</p><h2 class="pt-4 text-lg font-bold">국민연금으로는 얼마나 채울 수 있을까?</h2><p>국민연금 노령연금을 받는 사람의 평균은 한 달 70만 427원이에요(2026년 1월). 혼자 사는 사람의 적정 생활비와 비교하면 한 달에 약 128만 원이 모자라요.</p><p>연금은 낸 기간에 따라 크게 달라요. 20년 이상 낸 사람은 평균 한 달 116만 7천 원을 받아요. 반대로 한 달 40만 원이 안 되는 사람도 약 269만 명이에요. 그래서 평균보다 내 연금이 얼마인지 아는 게 먼저예요.</p><h2 class="pt-4 text-lg font-bold">지금 해볼 수 있는 세 가지</h2><p>평균은 출발점일 뿐이에요. 내 생활비는 지금 쓰는 돈에서 시작하면 잡을 수 있어요.</p><ol class="list-decimal pl-5 space-y-1.5"><li><b>지금 한 달 지출 적어보기.</b> 카드 명세서와 통장 내역 한 달 치를 보면 돼요.</li><li><b>은퇴하면 줄어들 돈과 늘어날 돈 나눠보기.</b> 출퇴근비, 자녀 교육비, 대출 상환은 줄고, 의료비와 여가비는 늘 수 있어요.</li><li><b>내 국민연금 예상액 빼보기.</b> 국민연금공단 &#x27;내 연금 알아보기&#x27;에서 조회한 금액을 빼면, 모아둔 돈으로 채워야 할 몫이 보여요.</li></ol><div class="rounded-xl bg-short-soft p-4 text-sm"><p class="font-semibold">메이트 팁</p><p class="mt-1">내 생활비를 아직 모르겠다면, 계산기의 &quot;월 소비 금액&quot;에 혼자는 198만 원, 부부는 298만 원부터 넣어보세요. 그다음 내가 적은 생활비로 바꿔 넣으면 결과가 얼마나 달라지는지 보여요.</p></div><div class="rounded-2xl bg-primary p-5 text-primary-foreground">
       <p class="font-bold">내 숫자로 그려볼까요?</p>
       <p class="mt-1 text-sm opacity-70">글에서 본 숫자를 계산기에 바로 넣어봐요.</p>
-      <a href="/?focus=monthlySpend" class="mt-4 block rounded-lg bg-background py-3 text-center text-sm font-semibold text-foreground">내 생활비로 계산해보기 →</a>
+      <a href="/calculator/retire/?focus=monthlySpend" class="mt-4 block rounded-lg bg-background py-3 text-center text-sm font-semibold text-foreground">내 생활비로 계산해보기 →</a>
       
     </div></div>
     
@@ -89,7 +89,7 @@
   </footer>
 </div>
 
-<script src="/site.js?v=202612200313"></script>
+<script src="/site.js?v=202612200515"></script>
 <script>
 document.getElementById('share').addEventListener('click', async () => {
   const url = location.href, title = document.querySelector('h1').textContent;

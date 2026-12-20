@@ -27,22 +27,22 @@
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-ELJY2YTP03');</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/style.css?v=202612200313">
+<link rel="stylesheet" href="/style.css?v=202612200515">
 </head>
 <body>
 <div class="flex min-h-screen flex-col">
   <header class="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
     <div class="mx-auto flex h-14 max-w-[1200px] items-center gap-8 px-5">
       <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
-      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
+      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/calculator/retire/" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/calculator/retire/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
       <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/" data-status="active" aria-current="page">블로그</a><!--/DNAV-->
       </nav>
       <button class="ml-auto sm:hidden" aria-label="메뉴" id="menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
     </div>
     <nav id="mobile-nav" class="border-t border-border px-5 py-2 sm:hidden" hidden>
       <!--MNAV--><button type="button" class="rc-m1" data-acc aria-expanded="false" aria-controls="mnav-calc">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="rc-m2" id="mnav-calc" hidden><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/netpay/">연봉 실수령액</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
+      <div class="rc-m2" id="mnav-calc" hidden><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/netpay/">연봉 실수령액</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/calculator/retire/">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
       <a class="rc-m1" href="/blog/" aria-current="page">블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><!--/MNAV-->
     </nav>
   </header>
@@ -60,7 +60,7 @@
         <tbody><tr class="border-b border-border"><td class="py-2 ">19~29세</td><td class="py-2 num text-right">24.4%</td></tr><tr class="border-b border-border"><td class="py-2 ">30대</td><td class="py-2 num text-right">26.5%</td></tr><tr class="border-b border-border"><td class="py-2 ">40대</td><td class="py-2 num text-right">29.5%</td></tr><tr class="border-b border-border"><td class="py-2 ">50대</td><td class="py-2 num text-right">37.2%</td></tr><tr class="border-b border-border"><td class="py-2 ">60세 이상</td><td class="py-2 num text-right">39.4%</td></tr></tbody></table></div><p>나이가 많을수록 높아지고, 60세 이상이 가장 높아요. 지금 50대도 37.2%로 60세 이상과 크게 다르지 않아요.</p><h2 class="pt-4 text-lg font-bold">남성이 더 고립돼요</h2><p>성별로 보면 남성이 35.7%, 여성이 30.5%로 남성이 더 높아요.</p><p>60세 이상 중 낙심하거나 우울할 때 이야기할 상대가 없다는 사람은 27.7%로, 2년 전(26.9%)보다 늘었어요. 몸이 아플 때 집안일을 부탁할 상대가 없다는 사람은 28.0%로 2년 전(29.7%)보다 조금 줄었고요.</p><h2 class="pt-4 text-lg font-bold">그래서 관계도 미리 준비해야 해요</h2><p>은퇴 후 하루를 보면 이유가 보여요. 65세 이상이 사람을 직접 만나는 시간은 하루 31분이에요. 하버드 성인발달연구를 이끈 로버트 월딩어 교수는, 은퇴하면 직장에서 맺은 관계가 함께 사라지기 쉽고 가장 행복한 은퇴자는 직장 동료 대신 새로운 친구를 만든 사람들이었다고 말해요.</p><p>돈은 은퇴 직전에도 조금 더 모을 수 있지만, 관계는 하루아침에 생기지 않아요. 회사 다닐 때부터 회사 밖 관계를 만들어두는 게 좋아요.</p><h2 class="pt-4 text-lg font-bold">지금 해볼 수 있는 세 가지</h2><p>관계도 미리 준비하면 은퇴 후가 덜 외로워요.</p><ol class="list-decimal pl-5 space-y-1.5"><li><b>회사 밖에서 연락하는 사람 세어보기.</b> 회사와 상관없이 한 달에 한 번 이상 만나는 사람이 몇 명인지 적어봐요.</li><li><b>회사와 상관없는 모임 하나 시작하기.</b> 운동, 배움, 동네 모임처럼 은퇴 후에도 이어질 수 있는 곳이요.</li><li><b>힘들 때 연락할 사람 정해두기.</b> 아플 때, 우울할 때 연락할 수 있는 사람을 한 명씩 떠올려봐요.</li></ol><div class="rounded-xl bg-short-soft p-4 text-sm"><p class="font-semibold">메이트 팁</p><p class="mt-1">모임비, 수강료, 경조사비처럼 관계에 드는 돈도 은퇴 생활비예요. 계산기의 &quot;월 소비 금액&quot;에 관계 예산을 더해서 넣어보세요.</p></div><div class="rounded-2xl bg-primary p-5 text-primary-foreground">
       <p class="font-bold">내 숫자로 그려볼까요?</p>
       <p class="mt-1 text-sm opacity-70">글에서 본 숫자를 계산기에 바로 넣어봐요.</p>
-      <a href="/?focus=monthlySpend" class="mt-4 block rounded-lg bg-background py-3 text-center text-sm font-semibold text-foreground">관계 예산까지 넣어 계산해보기 →</a>
+      <a href="/calculator/retire/?focus=monthlySpend" class="mt-4 block rounded-lg bg-background py-3 text-center text-sm font-semibold text-foreground">관계 예산까지 넣어 계산해보기 →</a>
       
     </div></div>
     
@@ -89,7 +89,7 @@
   </footer>
 </div>
 
-<script src="/site.js?v=202612200313"></script>
+<script src="/site.js?v=202612200515"></script>
 <script>
 document.getElementById('share').addEventListener('click', async () => {
   const url = location.href, title = document.querySelector('h1').textContent;

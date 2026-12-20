@@ -71,9 +71,9 @@ for (const p of POSTS) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
 }
 
-// 계산기 페이지: calculator/{key}/index.html (은퇴 계산기는 / 의 index.html 그대로)
+// 계산기 페이지: calculator/{key}/index.html (은퇴 계산기는 손으로 쓴 calculator/retire/index.html 그대로)
 const calcTpl = fs.readFileSync(path.join(__dirname, 'calc_template.html'), 'utf8').replace(/^<!--.*?-->\n/, '');
-const calcPages = RemateCalc.CALC_LIST.filter((c) => c.path !== '/');
+const calcPages = RemateCalc.CALC_LIST.filter((c) => c.key !== 'retire');
 const card = (slug, opts) => { const p = getPost(slug); if (!p) throw new Error('계산기에 걸린 글이 없어요: ' + slug); return PostCard(p, opts); };
 for (const c of calcPages) {
   const url = SITE + c.path, image = abs(c.image);
@@ -81,7 +81,7 @@ for (const c of calcPages) {
     { '@context': 'https://schema.org', '@type': 'WebApplication', name: `리메이트 ${c.tab} 계산기`, url, applicationCategory: 'FinanceApplication',
       operatingSystem: 'Web', inLanguage: 'ko-KR', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, description: c.seoDesc },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: '리메이트 계산기', item: SITE + '/' },
+      { '@type': 'ListItem', position: 1, name: '리메이트 계산기', item: SITE + '/calculator/retire/' },
       { '@type': 'ListItem', position: 2, name: c.tab, item: url } ] },
   ];
   const meta = [
@@ -106,14 +106,16 @@ for (const c of calcPages) {
   fs.writeFileSync(path.join(dir, 'index.html'), page);
 }
 // 손으로 쓴 페이지들의 헤더 메뉴도 같은 목록으로 맞춰요
-fs.writeFileSync(path.join(ROOT, 'index.html'), fillNav(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), 'retire', 'index.html')
+// 홈(/index.html)은 자기 메뉴를 쓰는 손으로 쓴 페이지라 여기서 건드리지 않아요
+const RETIRE = 'calculator/retire/index.html';
+fs.writeFileSync(path.join(ROOT, RETIRE), fillNav(fs.readFileSync(path.join(ROOT, RETIRE), 'utf8'), 'retire', RETIRE)
   .replace(/<!--OTHERS-->[\s\S]*?<!--\/OTHERS-->/, () => `<!--OTHERS-->${RemateCalc.OtherCalcs('retire')}<!--/OTHERS-->`));
 for (const [f, a] of [['blog/index.html', 'blog'], ['404.html', '']]) fs.writeFileSync(path.join(ROOT, f), fillNav(fs.readFileSync(path.join(ROOT, f), 'utf8'), a, f));
 
 // sitemap.xml
 const today = new Date().toISOString().slice(0, 10);
 const latest = POSTS.map((p) => iso(p.date)).sort().pop() || today;
-const urls = [[SITE + '/', today], ...calcPages.map((c) => [SITE + c.path, today]), [SITE + '/blog/', latest], ...POSTS.map((p) => [`${SITE}/blog/${p.slug}/`, iso(p.date)])];
+const urls = [[SITE + '/', today], [SITE + '/test/', today], [SITE + '/calculator/retire/', today], ...calcPages.map((c) => [SITE + c.path, today]), [SITE + '/blog/', latest], ...POSTS.map((p) => [`${SITE}/blog/${p.slug}/`, iso(p.date)])];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
   + urls.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join('\n') + '\n</urlset>\n');
 

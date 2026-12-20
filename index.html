@@ -1,18 +1,24 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<!-- 예전 은퇴 계산기 주소(/?값…)는 새 주소로 넘겨요. 다른 스크립트보다 먼저 -->
+<script>(function(){var q=new URLSearchParams(location.search),k=['currentAge','retireAge','lifeExpectancy','monthlySaving','currentAssets','monthlySpend','returnRate','inflation','focus','from','pv','s','share'];
+if(k.some(function(x){return q.has(x)}))location.replace('/calculator/retire/'+location.search+location.hash);})();</script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>은퇴 계산기 — 내 노후 자금, 충분할까? | 리메이트 ReMate</title>
-<meta name="description" content="현재 나이, 자산, 저축, 생활비를 넣으면 기대 수명까지 돈이 충분한지 계산해요. 부족하면 은퇴 나이, 저축, 수익률을 얼마나 바꾸면 되는지도 보여줘요.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>은퇴하면 뭐 하지? 10개의 질문으로 알아보는 나의 은퇴 모습 | 리메이트 ReMate</title>
+<meta name="description" content="10개의 질문으로 내가 진짜 원하는 삶을 발견하고, 나의 은퇴 후 하루를 미리 만나보세요. 약 3분, 무료 은퇴 테스트.">
 <link rel="canonical" href="https://retire-mates.com/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="리메이트 ReMate">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="은퇴 계산기 — 내 노후 자금, 충분할까? | 리메이트">
-<meta property="og:description" content="현재 나이, 자산, 저축, 생활비를 넣으면 기대 수명까지 돈이 충분한지 계산해요. 부족하면 은퇴 나이, 저축, 수익률을 얼마나 바꾸면 되는지도 보여줘요.">
+<meta property="og:site_name" content="리메이트 ReMate">
+<meta property="og:title" content="은퇴하고 싶다. 그런데 은퇴하면 뭐 하지?">
+<meta property="og:description" content="10개의 질문으로 그려 보는 나의 은퇴 후 삶 · 리메이트">
 <meta property="og:url" content="https://retire-mates.com/">
-<meta property="og:image" content="https://retire-mates.com/assets/thumbs/retirement-age-53.jpg">
+<meta property="og:image" content="https://retire-mates.com/test/img/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="초록 문 옆에 적힌 나는 어떤 은퇴를 꿈꿀까?">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="naver-site-verification" content="92881503abcc0aa9f0c49045f5faf127df069038">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
@@ -23,478 +29,478 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ELJY2YTP03"></script>
 <script>/* 내 방문 빼기: ?notrack=1 로 한 번 열면 이 기기·브라우저는 집계 안 함, ?notrack=0 으로 해제 */(function(){var k='remate_notrack',q=location.search;try{if(/[?&]notrack=1/.test(q)){localStorage.setItem(k,'1');alert('이 기기에서는 이제 리메이트 방문이 애널리틱스에 집계되지 않아요.');}if(/[?&]notrack=0/.test(q)){localStorage.removeItem(k);alert('이 기기의 방문도 다시 집계돼요.');}if(localStorage.getItem(k))window['ga-disable-G-ELJY2YTP03']=true;}catch(e){}})();</script>
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-ELJY2YTP03');</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "리메이트 은퇴 계산기", "url": "https://retire-mates.com/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "현재 나이, 자산, 저축, 생활비를 넣으면 기대 수명까지 돈이 충분한지 계산해요. 부족하면 은퇴 나이, 저축, 수익률을 얼마나 바꾸면 되는지도 보여줘요."}</script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/style.css?v=202612200313">
+<style>
+@font-face{font-family:P;src:url(test/fonts/PretendardVariable.woff) format('woff');font-weight:45 920;font-display:swap}
+:root{--bg:#faf7f0;--paper:#f3eee3;--ink:#1f2a25;--sub:#66706b;--line:#e4ded0;--sage:#2f5d50;--sage2:#5f7f6b;--soft:#eaf2ee;--terra:#b0653d;--peach:#ffd2b0;--deep:#1f2a25;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:P,"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.7;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{margin:0;font-weight:760;letter-spacing:-.035em;line-height:1.25;text-wrap:balance}
+p{margin:0}
+.kick{font-size:13px;font-weight:650;letter-spacing:.04em;color:var(--sage2)}
+
+/* GNB */
+.gnb{position:sticky;top:0;z-index:30;background:rgb(250 247 240/.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+.gnb.lined{border-bottom-color:var(--line)}
+.gnb .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.logo img{height:19px;width:auto}
+.menu{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:560;color:#3d4842}
+.menu a:hover{color:var(--sage)}
+.menu .on{color:var(--sage)}
+.gcta{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:999px;background:var(--sage);color:#fff;font-size:14px;font-weight:650;white-space:nowrap;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .25s,transform .25s,background .2s}
+.gcta.show{opacity:1;transform:none;pointer-events:auto}
+
+/* 버튼 */
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 30px;border-radius:999px;background:var(--sage);color:#fff;font-size:17.5px;font-weight:700;letter-spacing:-.02em;transition:background .2s,transform .2s}
+.cta:hover{background:#264d42;transform:translateY(-1px)}
+.cta svg{width:18px;height:18px;transition:transform .2s}
+.cta:hover svg{transform:translateX(3px)}
+.meta{margin-top:14px;font-size:14px;color:var(--sub)}
+
+/* 히어로 공통 글 */
+.h-tx h1{font-size:clamp(34px,4.2vw,54px);line-height:1.22;margin-bottom:22px}
+.h-tx h1 em{font-style:normal;color:var(--sage)}
+.h-tx .lead{color:var(--sub);font-size:17.5px;line-height:1.75;margin-bottom:34px;max-width:27em}
+@keyframes fill{to{width:100%}}
+
+/* ---------- 섹션 공통 ---------- */
+.sec{padding-block:88px}
+.sh{max-width:640px;margin-bottom:40px}
+.sh h2{font-size:clamp(27px,3.1vw,38px);margin:12px 0 14px}
+.sh p{color:var(--sub);font-size:16.5px;line-height:1.75}
+.note{margin-top:22px;font-size:13px;color:#8a918c}
+
+/* 6. 마지막 */
+.last{padding-block:16px 96px}
+
+footer{border-top:1px solid var(--line);background:var(--paper)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-block:44px 52px;font-size:14px;color:var(--sub)}
+footer .logo img{height:18px}
+footer .slogan{margin-top:12px;font-size:15px;color:var(--ink);font-weight:560}
+footer .fnav{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 10px;color:#3d4842}
+footer .sns{display:flex;gap:8px;align-self:flex-start;flex-wrap:wrap}
+footer .sns a{height:36px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:#fff;display:inline-flex;align-items:center;font-size:13px;color:#3d4842}
+
+.dock{display:none}
+.up{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+.up.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.up{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:1000px){
+ .menu{gap:18px}
+}
+@media (max-width:720px){
+ body{font-size:15.5px}
+ .gnb .wrap{height:56px;gap:14px}
+ .menu{gap:14px;font-size:14px}
+ .menu .m-hide,.gcta{display:none}
+ .h-tx h1{font-size:30px;margin-bottom:14px}
+ .h-tx .lead{font-size:15.5px;margin-bottom:24px}
+ .h-tx .cta{width:100%;height:58px}
+ .meta{text-align:center}
+ .sec{padding-block:64px}
+ .sh{margin-bottom:28px}
+ .sh p{font-size:15.5px}
+ .last{padding-block:8px 64px}
+ footer .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+ .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(rgb(250 247 240/0),rgb(250 247 240/.96) 30%);transform:translateY(115%);transition:transform .3s ease;pointer-events:none}
+ .dock.show{transform:none;pointer-events:auto}
+ .dock .cta{width:100%;height:54px;font-size:16.5px;box-shadow:0 8px 24px -10px rgb(31 42 37/.45)}
+}
+
+.h-tx h1 em{font-style:normal;color:var(--sage)}
+/* ===== p1 꽉 찬 그림 ===== */
+.p1 .hero{color:#fff;display:flex;align-items:flex-end}
+.p1 .bg{position:absolute;inset:0}
+.p1 .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease}
+.p1 .bg img.on{opacity:1;animation:kb 8s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08) translate(0,0)}to{transform:scale(1.03) translate(-1%,1%)}}
+.p1 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgb(18 24 21/.72) 0%,rgb(18 24 21/.35) 48%,rgb(18 24 21/0) 75%),linear-gradient(rgb(18 24 21/.35),rgb(18 24 21/0) 25%,rgb(18 24 21/0) 60%,rgb(18 24 21/.5))}
+.p1 .wrap.in{position:relative;z-index:2;width:100%;padding-block:120px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:end}
+.p1 h1{font-size:clamp(38px,5vw,66px);text-shadow:0 2px 24px rgb(0 0 0/.25)}
+.p1 h1 em{color:var(--peach)}
+.p1 .lead{margin:20px 0 32px;font-size:18px;color:#ece6dc;max-width:26em}
+.p1 .now{justify-self:end;text-align:right;max-width:340px}
+.p1 .now small{display:block;font-size:13px;color:#e6dccd;letter-spacing:.02em}
+.p1 .now b{display:block;font-size:clamp(20px,2vw,26px);font-weight:720;letter-spacing:-.03em;line-height:1.35;margin-top:6px;min-height:2.7em;transition:opacity .7s ease,transform .7s ease}
+.p1 .now b.out{opacity:0;transform:translateY(8px)}
+.p1 .ticks{display:flex;gap:5px;justify-content:flex-end;margin-top:14px}
+.p1 .ticks i{width:18px;height:3px;border-radius:2px;background:rgb(255 255 255/.3);overflow:hidden;position:relative}
+.p1 .ticks i.on::after{content:"";position:absolute;inset:0;background:#fff;animation:tk 5.5s linear forwards;transform-origin:left}
+@keyframes tk{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:720px){
+ .p1 .shade{background:linear-gradient(rgb(18 24 21/.35),rgb(18 24 21/0) 22%,rgb(18 24 21/.25) 45%,rgb(18 24 21/.85))}
+ .p1 .wrap.in{grid-template-columns:minmax(0,1fr);padding-block:100px 28px;gap:22px}
+ .p1 h1{font-size:31px}.p1 .lead{font-size:15px;margin:12px 0 22px}
+ .p1 .now{justify-self:start;text-align:left;order:-1}.p1 .ticks{justify-content:flex-start}
+ .p1 .now b{min-height:0;font-size:19px}
+}
+
+/* 첫 화면: GNB 아래 꽉 찬 그림 */
+.p1 .hero{position:relative;overflow:hidden;min-height:calc(100svh - 102px);max-height:900px}
+.p1 .wrap.in{padding-block:96px 60px}
+.p1 h1 em{white-space:nowrap}
+.p1 .hero .cta{background:#fff;color:var(--ink)}
+.p1 .hero .meta{color:#e6dccd}
+@media (max-width:720px){.p1 .hero{min-height:calc(100svh - 94px)}.p1 .wrap.in{padding-block:40px 26px}.p1 h1 em{white-space:normal}}
+
+/* 2. 흐르는 모자이크 */
+.flowsec{padding-block:84px 88px;background:var(--paper);overflow:hidden}
+.flowsec .sh{margin-bottom:34px}
+.band{-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:flow 48s linear infinite}
+.band:hover .track{animation-play-state:paused}
+@keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tile{position:relative;flex:none;width:280px;aspect-ratio:4/5;border-radius:14px;overflow:hidden;margin:0;background:#ddd}
+.tile:nth-child(even){margin-top:36px}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile figcaption{position:absolute;inset:auto 0 0 0;padding:56px 18px 18px;background:linear-gradient(rgb(18 24 21/0),rgb(18 24 21/.72));color:#fff}
+.tile small{display:block;font-size:12px;color:#e6dccd;font-weight:600}
+.tile b{display:block;margin-top:4px;font-size:17px;font-weight:700;letter-spacing:-.03em;line-height:1.4}
+.flowsec .note{text-align:left}
+@media (max-width:720px){.flowsec{padding-block:60px 64px}.tile{width:200px}.tile b{font-size:15px}.tile:nth-child(even){margin-top:24px}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.band{overflow-x:auto}}
+.tapb{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgb(255 255 255/.5);background:rgb(255 255 255/.08);color:#fff;font:inherit;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);transition:background .3s,color .3s}
+.tapb.done{background:#fff;color:var(--ink);border-color:#fff}
+
+/* 5B 쌓이는 생활비 */
+.rb-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.rb-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 28px 22px;box-shadow:0 24px 48px -34px rgb(31 42 37/.35)}
+.rb-k{font-size:13.5px;font-weight:650;color:var(--sage)}
+.rb-line{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid #eee9de;font-size:15px;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;transition-delay:calc(var(--i)*.7s)}
+.rb-line b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{font-style:normal;font-size:11px;font-weight:650;padding:2px 7px;border-radius:999px;margin-left:4px}
+.tag.s{background:var(--soft);color:var(--sage)}.tag.a{background:#f7ead8;color:#9a6a2a}
+.rb-sum{display:flex;align-items:baseline;gap:4px;margin-top:18px;font-size:16px;font-weight:650;opacity:0;transition:opacity .5s 2.1s}
+.rb-sum .num{font-size:clamp(38px,4vw,52px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rb-next{display:flex;flex-direction:column;gap:6px;margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--bg);font-size:14px;color:#3d4842;opacity:0;transition:opacity .6s 3.2s}
+.rb-q{font-weight:700;color:var(--sage)}
+.rb-card .note{margin-top:12px}
+.readyB.play .rb-line,.readyB.play .rb-sum,.readyB.play .rb-next{opacity:1;transform:none}
+@media (max-width:900px){.rb-grid{grid-template-columns:minmax(0,1fr);gap:24px}.rb-card{padding:22px 18px 18px}}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+
+/* ===== v8 첫 화면 모바일: 바뀌는 결과 문구는 위로, 제목·버튼은 아래로 ===== */
+@media (max-width:720px){
+ .p1 .wrap.in{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 94px);padding-block:20px 26px}
+ .p1 .now{order:-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:none;align-self:flex-start;padding:8px 14px;border-radius:999px;background:rgb(18 24 21/.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ .p1 .now small{font-size:12px}
+ .p1 .now b{display:inline;margin:0;min-height:0;font-size:14.5px;font-weight:650}
+ .p1 .now b br{display:none}
+ .p1 .now .ticks{display:none}
+ .p1 .shade{background:linear-gradient(rgb(18 24 21/.25),rgb(18 24 21/0) 20%,rgb(18 24 21/0) 42%,rgb(18 24 21/.82))}
+}
+
+/* ===== GNB: 숨겨진 시작 버튼이 자리를 차지해 메뉴가 왼쪽으로 쏠리던 것 → 숨길 때는 폭 0 ===== */
+.gnb .gcta{max-width:0;padding:0;margin-left:-28px;overflow:hidden;transform:none;transition:max-width .35s ease,padding .35s ease,margin .35s ease,opacity .25s,background .2s}
+.gnb .gcta.show{max-width:260px;padding:0 18px;margin-left:0}
+/* ===== 발견: 그림 마음 섞기 ===== */
+.f2-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.f2-tx h2{font-size:clamp(27px,3.1vw,38px);margin:12px 0 14px}
+.f2-lead{color:var(--sub);font-size:16.5px;line-height:1.75;max-width:28em}
+.f2-leg{list-style:none;margin:26px 0 16px;padding:0;display:grid;gap:10px}
+.f2-leg li{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);opacity:0;transform:translateX(-12px);transition:opacity .6s,transform .6s;transition-delay:calc(.9s + var(--i)*.25s)}
+.f2-leg b{font-size:13px;font-weight:750;color:var(--c);display:flex;align-items:center;gap:6px}
+.f2-leg b::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.f2-leg span{font-size:15px;font-weight:600;letter-spacing:-.02em}
+.f2-venn{position:relative;aspect-ratio:1/.95;width:100%;max-width:560px;justify-self:center}
+.vc{position:absolute;width:56%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px var(--bg),0 24px 50px -28px rgb(31 42 37/.5);opacity:0;transition:transform 1.3s cubic-bezier(.2,.7,.2,1),opacity .9s}
+.vc img{width:100%;height:100%;object-fit:cover}
+.vc::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,transparent 45%,color-mix(in srgb,var(--c) 35%,transparent))}
+.vc span{position:absolute;z-index:2;left:50%;translate:-50% 0;padding:5px 13px;border-radius:999px;background:var(--c);color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.vc.v0{left:22%;top:0;transform:translateY(-40px)}.vc.v0 span{top:14%}
+.vc.v1{left:0;bottom:0;transform:translate(-40px,30px)}.vc.v1 span{bottom:16%;left:38%}
+.vc.v2{right:0;bottom:0;transform:translate(40px,30px)}.vc.v2 span{bottom:16%;left:62%}
+.vc.v0,.vc.v1,.vc.v2{mix-blend-mode:normal}
+.f2-mid{position:absolute;z-index:3;left:50%;top:57%;transform:translate(-50%,-50%) scale(.85);width:min(250px,48%);padding:16px 16px 18px;border-radius:16px;background:rgb(255 255 255/.94);backdrop-filter:blur(8px);text-align:center;box-shadow:0 20px 44px -20px rgb(31 42 37/.55);opacity:0;transition:opacity .7s 1.4s,transform .7s 1.4s}
+.f2-mid small{display:block;font-size:12px;color:var(--sage2);font-weight:650;margin-bottom:4px}
+.f2-mid b{font-size:clamp(15px,1.6vw,19px);font-weight:780;letter-spacing:-.035em;line-height:1.38}
+.find2.play .vc{opacity:1;transform:none}
+.find2.play .f2-mid{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.find2.play .f2-leg li{opacity:1;transform:none}
+.find2.play .vc.v0{animation:fl 7s ease-in-out 1.4s infinite}
+.find2.play .vc.v1{animation:fl 8s ease-in-out 1.6s infinite reverse}
+.find2.play .vc.v2{animation:fl 7.5s ease-in-out 1.8s infinite}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media (max-width:900px){.f2-grid{grid-template-columns:minmax(0,1fr);gap:24px}.f2-venn{order:-1;max-width:420px}.f2-mid b{font-size:15px}.vc span{font-size:12px;padding:4px 10px}}
+
+/* ===== 하루: 맛보기 ===== */
+.dayT{background:var(--deep);color:#fff}
+.dt-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:center}
+.dt-tx .kick{color:#9fb5a8}.dt-tx h2{font-size:clamp(27px,3.1vw,38px);margin:12px 0 14px;color:#fff}
+.dt-tx p{color:#b9c2bc;font-size:16.5px;line-height:1.75}
+.dt-tx .dt-try{margin-top:18px;color:var(--peach);font-weight:650;font-size:15px}
+.dt-stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px;align-items:end}
+.dt-card{position:relative;margin:0;aspect-ratio:3/4.2;border-radius:18px;overflow:hidden;background:#111}
+.dt-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.32) saturate(.7);transition:filter 1.2s ease}
+.dt-card.lit img{filter:none}
+.dt-card figcaption{position:absolute;inset:auto 0 0 0;padding:80px 22px 22px;background:linear-gradient(rgb(18 24 21/0),rgb(18 24 21/.85))}
+.dt-card .w{font-size:14px;color:#e6dccd}
+.dt-card h3{font-size:clamp(22px,2.2vw,28px);line-height:1.3;letter-spacing:-.035em;margin:4px 0 16px}
+.dt-card h3 em{font-style:normal;color:var(--peach)}
+.dt-card .tapb{animation:pulse 2s ease-in-out infinite}
+.dt-card .tapb.done{animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgb(255 255 255/.35)}50%{box-shadow:0 0 0 8px rgb(255 255 255/0)}}
+.dt-next p{font-size:15px;color:#cfd6d1;line-height:1.6;margin-bottom:14px}
+.dt-next p b{color:#fff}
+.dt-next ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.dt-next li{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:12px;font-size:14px;color:#b9c2bc}
+.lk{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#2b332f}
+.lk img{width:100%;height:100%;object-fit:cover;filter:blur(10px) brightness(.6);transform:scale(1.2)}
+.lk i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;font-weight:800;color:#fff}
+@media (max-width:900px){.dt-grid{grid-template-columns:minmax(0,1fr);gap:24px}.dt-stage{grid-template-columns:minmax(0,1fr)}.dt-card{aspect-ratio:4/4.4}.dt-next ul{grid-template-columns:repeat(3,minmax(0,1fr))}.dt-next li{grid-template-columns:minmax(0,1fr);text-align:center;gap:6px}.dt-next .cta{width:100%}}
+
+/* ===== 마지막: 글을 줄이고 그림 두 장으로 ===== */
+.lastC2{background:var(--paper);overflow:hidden}
+.lc2{text-align:center;display:flex;flex-direction:column;align-items:center}
+.lc2 h2{font-size:clamp(27px,3.2vw,40px);line-height:1.28}
+.lc2-pair{position:relative;display:flex;align-items:center;justify-content:center;gap:0;margin:40px 0 36px;width:100%}
+.lc2-card{position:relative;width:min(260px,40vw);aspect-ratio:3/4;border-radius:20px;overflow:hidden;box-shadow:0 28px 50px -28px rgb(31 42 37/.55);animation:lcf 6s ease-in-out infinite}
+.lc2-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(.9);transform:scale(1.08)}
+.lc2-card::after{content:"";position:absolute;inset:0;background:linear-gradient(rgb(18 24 21/.05),rgb(18 24 21/.55))}
+.lc2-card small{position:absolute;z-index:2;left:16px;top:14px;padding:5px 11px;border-radius:999px;background:rgb(255 255 255/.9);color:var(--ink);font-size:12.5px;font-weight:650}
+.lc2-card b{position:absolute;z-index:2;right:18px;bottom:6px;font-size:clamp(64px,7vw,96px);font-weight:800;line-height:1;color:#fff;text-shadow:0 4px 20px rgb(0 0 0/.25)}
+.lc2-card.me{transform:rotate(-6deg);margin-right:-18px;z-index:1}
+.lc2-card.you{transform:rotate(6deg);margin-left:-18px;animation-delay:-3s}
+.lc2-mid{position:relative;z-index:3;width:92px;height:92px;border-radius:50%;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;line-height:1.35;box-shadow:0 12px 28px -10px rgb(47 93 80/.6)}
+@keyframes lcf{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.lc2 .meta{color:var(--sub)}
+@media (max-width:720px){.lc2-card{width:40vw}.lc2-mid{width:72px;height:72px;font-size:12.5px}.lc2-card small{left:10px;top:10px;font-size:11px}.lc2 .cta{width:100%}}
+@media (prefers-reduced-motion:reduce){.lc2-card{animation:none}}
+
+/* 생활비가 쌓이는 속도를 조금 빠르게 */
+.rb-line{transition-delay:calc(var(--i)*.45s)}
+.rb-sum{transition-delay:1.3s}
+.rb-next{transition-delay:2.1s}
+/* 태블릿: 하루 카드·생활비 카드가 너무 커지지 않게 */
+@media (min-width:600px) and (max-width:900px){.dt-card{aspect-ratio:4/3.2;max-height:62vh}.dt-card img{object-position:50% 70%}.rb-card{max-width:620px}.f2-venn{max-width:460px}}
+
+/* 다양한 모습: 모바일·터치에서는 자동으로 흐르지 않고 손으로 넘겨요 */
+.swipe-hint{display:none}
+@media (max-width:720px),(hover:none){
+ .band{overflow-x:auto;-webkit-mask:none;mask:none;scroll-snap-type:x mandatory;scroll-padding-inline:max(16px,env(safe-area-inset-left,0px));overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .band::-webkit-scrollbar{display:none}
+ .track{animation:none;padding-inline:max(16px,env(safe-area-inset-left,0px));padding-bottom:4px}
+ .track .tile{scroll-snap-align:start}
+ .track .tile[aria-hidden]{display:none}
+ .swipe-hint{display:inline}
+}
+@media (prefers-reduced-motion:reduce){.track .tile[aria-hidden]{display:none}.track{padding-inline:max(16px,env(safe-area-inset-left,0px))}.band{-webkit-mask:none;mask:none}}
+.band:focus-visible{outline:2px solid var(--sage);outline-offset:4px}
+.band:focus-within .track{animation-play-state:paused}
+
+/* 발견: 기다리지 않아도 읽히게 조금 빠르게 */
+.f2-leg li{transition-delay:calc(.45s + var(--i)*.15s)}
+.f2-mid{transition:opacity .6s .7s,transform .6s .7s}
+.f2-tx h2{text-wrap:balance}
+
+/* 하루: 오전 장면 공개 */
+.dt-ex{margin-top:18px;font-size:14px!important;color:#9fb5a8!important}
+.dt-tx .dt-try{margin-top:4px}
+.dt-next{display:flex;flex-direction:column;gap:14px}
+.dt-am{margin:0;border-radius:16px;overflow:hidden;background:#2b332f}
+.am-img{aspect-ratio:4/3;background:#2b332f}
+.am-img img{width:100%;height:100%;object-fit:cover;display:block}
+.dt-am figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.am-t{align-self:flex-start;font-size:12px;font-weight:700;color:var(--deep);background:var(--peach);padding:3px 10px;border-radius:999px}
+.dt-am b{font-size:17px;font-weight:720;letter-spacing:-.03em;color:#fff;margin-top:4px}
+.dt-am small{font-size:13.5px;color:#b9c2bc;line-height:1.55}
+.dt-lock{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dt-lock li{display:flex;flex-direction:column;gap:6px;font-size:13.5px;color:#b9c2bc;text-align:center}
+.dt-lock .lk{aspect-ratio:16/10;width:100%}
+.find2{overflow-x:clip}
+.dt-next p{margin:0}
+.dt-stage{align-items:center}
+.dt-next .dt-lock li{display:flex;grid-template-columns:none}
+@media (min-width:901px){.am-img{aspect-ratio:16/9}}
+@media (max-width:900px){.dt-next .cta{width:100%}.am-img{aspect-ratio:16/10}.dt-next ul.dt-lock{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 준비: 예시 표시, 기다리지 않아도 금방 완성 */
+.rb-k .ex{display:inline-block;font-size:11px;font-weight:750;color:#fff;background:var(--sage2);padding:2px 8px;border-radius:999px;margin-right:4px;vertical-align:1px}
+.rb-line{transition-delay:calc(var(--i)*.3s)}
+.rb-sum{transition-delay:.9s}
+.rb-next{transition-delay:1.4s}
+.rb-q{font-weight:650}
+
+/* 마지막 */
+.lc2-sub{margin:14px 0 0;color:var(--sub);font-size:16.5px;line-height:1.65;max-width:30em}
+
+/* 첫 화면 PC: 오른쪽 아래 결과 문구 뒤를 살짝 어둡게 (밝은 그림에서도 읽히게) */
+@media (min-width:721px){
+ .p1 .shade{background:radial-gradient(ellipse 38% 34% at 88% 86%,rgb(18 24 21/.5),rgb(18 24 21/0)),linear-gradient(90deg,rgb(18 24 21/.72) 0%,rgb(18 24 21/.35) 48%,rgb(18 24 21/0) 75%),linear-gradient(rgb(18 24 21/.35),rgb(18 24 21/0) 25%,rgb(18 24 21/0) 60%,rgb(18 24 21/.5))}
+ .p1 .now{text-shadow:0 1px 14px rgb(0 0 0/.35)}
+}
+/* 첫 화면 모바일: 주요 인물이 잘리지 않게 그림마다 위치 조정, 글 아래 어둡게 깔기를 조금 높게 */
+@media (max-width:720px){
+ .p1 .bg img:nth-child(1){object-position:72% 50%}
+ .p1 .bg img:nth-child(3){object-position:42% 50%}
+ .p1 .bg img:nth-child(4){object-position:40% 50%}
+ .p1 .shade{background:linear-gradient(rgb(18 24 21/.28),rgb(18 24 21/0) 18%,rgb(18 24 21/0) 36%,rgb(18 24 21/.55) 58%,rgb(18 24 21/.86))}
+}
+/* 움직임 줄이기: 모든 효과 없이 바로 완성된 화면 */
+@media (prefers-reduced-motion:reduce){
+ .p1 .bg img,.p1 .bg img.on{animation:none;transform:none;transition:none}
+ .vc,.f2-mid,.f2-leg li,.rb-line,.rb-sum,.rb-next{transition:none!important;opacity:1!important;transform:none!important;animation:none!important}
+ .f2-mid{transform:translate(-50%,-50%)!important}
+ .dt-card img{transition:none}.dt-card .tapb{animation:none}
+ .p1 .now b{transition:none}.p1 .ticks i.on::after{animation:none;transform:none}
+}
+</style>
+<style>body{margin:0}</style>
 </head>
 <body>
-<div class="flex min-h-screen flex-col">
-  <header class="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
-    <div class="mx-auto flex h-14 max-w-[1200px] items-center gap-8 px-5">
-      <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
-      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/" data-status="active" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/" aria-current="page"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
-      <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/">블로그</a><!--/DNAV-->
-      </nav>
-      <button class="ml-auto sm:hidden" aria-label="메뉴" id="menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
-    </div>
-    <nav id="mobile-nav" class="border-t border-border px-5 py-2 sm:hidden" hidden>
-      <!--MNAV--><button type="button" class="rc-m1" data-acc aria-expanded="true" aria-controls="mnav-calc">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="rc-m2" id="mnav-calc"><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/netpay/">연봉 실수령액</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/" aria-current="page">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
-      <a class="rc-m1" href="/blog/">블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><!--/MNAV-->
-    </nav>
-  </header>
+<header class="gnb" id="gnb">
+ <div class="wrap">
+  <a class="logo" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20"></a>
+  <nav class="menu" aria-label="주요 메뉴">
+   <a class="on m-hide" href="/test/index.html" data-ga="nav" data-svc="test">은퇴 테스트</a>
+   <a href="/calculator/retire/" data-ga="nav" data-svc="retire_calc">은퇴 계산기</a>
+   <a href="/calculator/peer/" data-ga="nav" data-svc="peer">또래 비교</a>
+   <a href="/blog/" data-ga="nav" data-svc="blog">블로그</a>
+  </nav>
+  <a class="gcta" id="gcta" href="/test/index.html?start=1" data-ga="test_cta" data-pos="gnb">나의 은퇴 모습 알아보기</a>
+ </div>
+</header>
 
-  <main class="flex-1">
-    <div class="rc-page mx-auto max-w-[1200px] px-5">
-      <div id="shared"></div>
-      <div class="pt-8 sm:pt-12">
-        <h1 class="text-2xl font-bold sm:text-3xl">은퇴 계산기</h1>
-        <div class="rc-howwrap mt-3"><p class="text-sm text-muted-foreground">은퇴 후 기대 수명까지, 모은 돈으로 살 수 있는지 계산해요<button type="button" class="rc-q" data-how aria-expanded="false" aria-controls="howpop" aria-label="이 계산기는 이렇게 계산해요"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></p>
-          <div class="rc-pop" id="howpop" role="dialog" aria-label="이 계산기는 이렇게 계산해요" hidden><button type="button" class="rc-pop-x" data-how-close aria-label="닫기">×</button><p class="rc-pop-h">이 계산기는 이렇게 계산해요</p><p>금액은 모두 만원 단위예요. 생활비는 오늘 물가 기준으로 넣어 주세요.</p><p>지금 자산과 매달 저축이 은퇴할 때까지 수익률만큼 불어난다고 보고(매달 복리), 은퇴 시 예상 자산을 구해요. 은퇴 후 생활비는 해마다 물가만큼 오르고, 남은 돈은 계속 수익률만큼 불어난다고 보고 기대 수명까지 필요한 돈을 구해요.</p><p>부족하면 생활비, 은퇴 나이, 저축, 수익률 중 하나만 바꿨을 때 얼마로 바꾸면 되는지 보여줘요. 국민연금은 넣지 않았어요. 받을 예정이라면 월 생활비에서 예상 연금을 빼고 넣어 보세요.</p><p class="rc-src">자료: 리메이트 계산 (복리·물가 계산식). 넣는 숫자를 정할 때는 아래 "먼저 읽어보세요" 글의 통계를 참고하세요.</p><p class="rc-src">계산은 참고용이에요. 실제와 다를 수 있고, 특정 상품이나 선택을 추천하지 않아요.</p></div></div>
+<main>
+<div class="p1"><section class="hero" id="hero"><div class="bg" id="bg"><img src="test/img/need-freedom.webp" alt="" class=on fetchpriority=high><img src="test/img/need-rest.webp" alt="" loading=lazy><img src="test/img/need-relationship.webp" alt="" loading=lazy><img src="test/img/need-exploration.webp" alt="" loading=lazy></div><div class="shade"></div>
+<div class="wrap in"><div class="h-tx"><h1>은퇴하고 싶다.<br><em>그런데 은퇴하면 뭐 하지?</em></h1>
+<p class="lead">10개의 질문으로 내가 진짜 원하는 삶을 발견하고, 나의 은퇴 후 하루를 미리 만나보세요.</p>
+<a class="cta hero-cta" href="/test/index.html?start=1" data-ga="test_cta" data-pos="hero">나의 은퇴 모습 알아보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="meta">약 3분 · 무료 테스트</p></div>
+<div class="now" aria-live="polite"><small>누군가의 은퇴는</small><b id="now">내 삶의 주인으로, <br>다시 도전하는 삶</b><div class="ticks" id="ticks"><i></i><i></i><i></i><i></i></div></div></div></section></div>
+<!-- 2. 저마다 다른 은퇴 (흐르는 모자이크) -->
+<section class="flowsec">
+ <div class="wrap"><div class="sh up"><h2>나는 어떤 삶을<br>꿈꾸고 있을까요?</h2>
+ <p>답에 따라 여러 마음이 섞여, 사람마다 다른 은퇴가 그려져요.</p></div></div>
+ <div class="band" id="band" aria-label="테스트 결과 예시" tabindex="0"><div class="track"><figure class="tile"><img src="test/img/need-self-care.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>나를 돌보는 시간이 일상이 되는 삶</b></figcaption></figure><figure class="tile"><img src="test/img/need-achievement.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>새로운 도전으로 계속 성장하는 삶</b></figcaption></figure><figure class="tile"><img src="test/img/need-stability.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>마음 놓고 일상을 이어 가는 삶</b></figcaption></figure><figure class="tile"><img src="test/img/need-contribution.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>내가 가진 것을 나누는 삶</b></figcaption></figure><figure class="tile"><img src="test/img/need-recognition.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>내가 가진 것을 나누고, 그 의미를 느끼는 삶</b></figcaption></figure><figure class="tile" aria-hidden="true"><img src="test/img/need-self-care.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>나를 돌보는 시간이 일상이 되는 삶</b></figcaption></figure><figure class="tile" aria-hidden="true"><img src="test/img/need-achievement.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>새로운 도전으로 계속 성장하는 삶</b></figcaption></figure><figure class="tile" aria-hidden="true"><img src="test/img/need-stability.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>마음 놓고 일상을 이어 가는 삶</b></figcaption></figure><figure class="tile" aria-hidden="true"><img src="test/img/need-contribution.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>내가 가진 것을 나누는 삶</b></figcaption></figure><figure class="tile" aria-hidden="true"><img src="test/img/need-recognition.webp" alt="" loading="lazy"><figcaption><small>누군가의 은퇴는</small><b>내가 가진 것을 나누고, 그 의미를 느끼는 삶</b></figcaption></figure></div></div>
+ <div class="wrap"><p class="note up">테스트 예시 답으로 나온 실제 결과 제목이에요.<span class="swipe-hint" aria-hidden="true"> 옆으로 넘겨 보세요.</span></p></div>
+</section>
 
-      </div>
+<!-- 3. 발견 -->
+<section class="sec find2" data-play>
+ <div class="wrap f2-grid">
+  <div class="f2-tx">
+   <p class="kick">마음 발견</p>
+   <h2>나도 몰랐던,<br>내가 진짜 원하는 삶을 발견해요.</h2>
+   <p class="f2-lead">답을 고르다 보면 내 안의 마음이 하나씩 드러나요. 그 마음들이 겹치는 곳이 나의 은퇴 모습이에요.</p>
+   <ul class="f2-leg"><li style="--c:#b8653d;--i:0"><b>관계</b><span>소중한 사람과 충분히 함께하고 싶은 마음</span></li><li style="--c:#2f5d50;--i:1"><b>자유</b><span>내 삶을 스스로 선택하고 싶은 마음</span></li><li style="--c:#8a7a2e;--i:2"><b>성취</b><span>무언가를 이루어 내고 싶은 마음</span></li></ul>
+   <p class="note">예시 답으로 나온 실제 결과예요. 심리 진단이나 정해진 성격 유형은 아니에요.</p>
+  </div>
+  <div class="f2-venn" aria-label="관계, 자유, 성취 세 마음이 겹쳐 하나의 은퇴가 돼요"><div class="vc v0" style="--c:#b8653d"><img src="test/img/need-relationship.webp" alt="" loading="lazy"><span>관계</span></div><div class="vc v1" style="--c:#2f5d50"><img src="test/img/need-freedom.webp" alt="" loading="lazy"><span>자유</span></div><div class="vc v2" style="--c:#8a7a2e"><img src="test/img/need-achievement.webp" alt="" loading="lazy"><span>성취</span></div>
+   <div class="f2-mid"><small>세 마음이 겹치는 곳</small><b>좋아하는 일도,<br>소중한 사람도<br>놓치지 않는 삶</b></div>
+  </div>
+ </div>
+</section>
+<!-- 4. 하루 -->
+<section class="sec dayT">
+ <div class="wrap dt-grid">
+  <div class="dt-tx">
+   <p class="kick">나만의 은퇴 후 하루</p>
+   <h2>그 삶을 사는 하루를<br>미리 걸어 봐요.</h2>
+   <p>내 답으로 그린 하루가 아침부터 밤까지 이어져요. 테스트에서는 장면마다 직접 눌러 보며 하루를 지나가요.</p>
+   <p class="dt-ex">예시 답으로 그린 하루를 오전까지만 열어 둘게요.</p>
+   <p class="dt-try">첫 장면을 눌러 불을 켜 보세요.</p>
+  </div>
+  <div class="dt-stage">
+   <figure class="dt-card" id="dtCard"><img src="test/img/r-open-city.webp" alt="창밖으로 도시가 보이는 방" loading="lazy">
+    <figcaption><p class="w">도시,</p><h3>내가 좋아하는 일에<br><em>몰입할 공간</em></h3><button type="button" class="tapb" id="dtTap" data-done="하루가 시작돼요.">눌러서 불을 켜 보세요</button></figcaption></figure>
+   <div class="dt-next">
+    <figure class="dt-am"><div class="am-img"><img src="test/img/r-day-a1.webp" alt="작업 공간에서 일에 몰입하는 모습" loading="lazy"></div>
+     <figcaption><span class="am-t">오전</span><b>내가 선택한 일에 몰입해요.</b><small>작은 것부터 하나씩 만들어 가는 과정이 즐거워요.</small></figcaption></figure>
+    <ul class="dt-lock"><li><div class="lk"><img src="test/img/r-who-kids.webp" alt="" loading="lazy"><i>?</i></div><span>오후</span></li><li><div class="lk"><img src="test/img/r-act-meet.webp" alt="" loading="lazy"><i>?</i></div><span>저녁</span></li></ul>
+    <p>오후와 저녁은, <b>당신의 답에 따라 달라져요.</b></p>
+    <a class="cta light" href="/test/index.html?start=1" data-ga="test_cta" data-pos="dayT">내 하루 만나기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+ </div>
+</section>
+<!-- 5. 준비 -->
+<section class="sec readyB" data-play>
+ <div class="wrap rb-grid">
+  <div class="sh"><p class="kick">현실로 만드는 준비</p><h2>그 삶을 살려면,<br>한 달에 얼마가 필요할까요?</h2><p>테스트를 마치면 내가 고른 일상에 맞춰 한 달 생활비 범위를 가늠해 드려요. 그 금액을 은퇴 계산기에 그대로 이어서 볼 수 있어요.</p></div>
+  <div class="rb-card" aria-label="생활비 예시">
+   <p class="rb-k"><span class="ex">예시</span> 예시 답의 월 생활비 · 부부 2인 기준</p>
+   <div class="rb-line" style="--i:0"><span>기본 생활비 <i class="tag s">조사 자료</i></span><b>298.1만 원</b></div>
+   <div class="rb-line" style="--i:1"><span>+ 배움·작업 추가 예산 <i class="tag a">리메이트 가정</i></span><b>10~30만 원</b></div>
+   <div class="rb-line" style="--i:2"><span>+ 모임·외식 추가 예산 <i class="tag a">리메이트 가정</i></span><b>10~20만 원</b></div>
+   <div class="rb-sum"><span>약</span><b class="num" data-from="298" data-to="320">320</b><span>~</span><b class="num" data-from="298" data-to="350">350</b><span>만 원</span></div>
+   <div class="rb-next"><span>결과에서는 범위의 중간값(이 예시는 <b>월 333만 원</b>)을 은퇴 계산기에 미리 넣어 드려요.</span><span class="rb-q">나는 언제 이 삶을 시작할 수 있을지 이어서 계산해 볼 수 있어요.</span></div>
+   <p class="note">기본 생활비는 조사 자료(2024년 조사), 추가 예산은 리메이트가 가정한 금액이에요. 내 결과나 실제 지출을 예측한 금액은 아니에요.</p>
+  </div>
+ </div></section>
+<!-- 6. 참여 --><section class="sec lastC2" id="last">
+ <div class="wrap lc2">
+  <h2>나와 가까운 사람도,<br>같은 은퇴를 꿈꾸고 있을까요?</h2>
+  <p class="lc2-sub">테스트를 마친 뒤 링크를 보내, 각자의 은퇴 모습을 알아보세요.</p>
+  <div class="lc2-pair" aria-hidden="true">
+   <div class="lc2-card me"><img src="test/img/need-open.webp" alt="" loading="lazy"><small>나의 은퇴</small><b>?</b></div>
+   <span class="lc2-mid">같을까,<br>다를까?</span>
+   <div class="lc2-card you"><img src="test/img/door-front.webp" alt="" loading="lazy"><small>배우자·친구의 은퇴</small><b>?</b></div>
+  </div>
+  <a class="cta" href="/test/index.html?start=1" data-ga="test_cta" data-pos="lastC">나의 은퇴 모습 알아보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <p class="meta">약 3분 · 무료 테스트</p>
+ </div>
+</section>
+</main>
 
-      <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
-        <form id="calc" class="space-y-7" novalidate>
-          <section class="border-t-2 border-foreground pt-3">
-            <h2 class="mb-3 text-sm font-bold">기본 정보</h2><button type="button" id="reset" class="rc-reset" aria-label="입력값을 처음 값으로" title="처음 값으로"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>처음 값으로</button>
-            <div class="grid grid-cols-3 gap-2">
-              <div class="min-w-0">
-                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">현재 나이</label>
-                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="40"><span class="shrink-0 text-sm">세</span></div>
-              </div>
-              <div class="min-w-0">
-                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">은퇴 나이<button type="button" class="rc-q" data-tip="retireAge" aria-expanded="false" aria-controls="tip-retireAge" aria-label="은퇴 나이 안내"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></label>
-                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="60"><span class="shrink-0 text-sm">세</span></div>
-              </div>
-              <div class="min-w-0">
-                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">기대 수명<button type="button" class="rc-q" data-tip="lifeExpectancy" aria-expanded="false" aria-controls="tip-lifeExpectancy" aria-label="기대 수명 안내"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></label>
-                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="90"><span class="shrink-0 text-sm">세</span></div>
-              </div>
-            </div>
-            <div class="rc-tip" id="tip-retireAge" hidden><b>은퇴 나이, 몇 살로 넣을까?</b><p>법정 정년은 60세예요. 하지만 55~79세가 가장 오래 다닌 직장을 그만둔 나이는 평균 53.0세였어요. 바라는 나이와 53세를 각각 넣어 비교해 보세요.</p><p class="rc-src">출처: 국가데이터처 경제활동인구조사 고령층 부가조사 (2026.5) · <a class="rc-link" href="/blog/retirement-age-53/">블로그에서 자세히 보기</a></p></div><div class="rc-tip" id="tip-lifeExpectancy" hidden><b>기대 수명, 몇 살로 넣을까?</b><p>지금 40세라면 평균적으로 남성은 약 81.9세, 여성은 약 87.4세까지 살아요. 평균보다 오래 살 수도 있어서 90세 이상으로 넉넉히 잡는 경우가 많아요.</p><p class="rc-src">출처: 국가데이터처 2024년 생명표 (40세 기대여명) · <a class="rc-link" href="/blog/how-long-to-plan-for/">블로그에서 자세히 보기</a></p></div>
-          </section>
+<footer id="foot">
+ <div class="wrap">
+  <div>
+   <a class="logo" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="100" height="19"></a>
+   <p class="slogan">은퇴, 같이 이야기해요.</p>
+   <nav class="fnav" aria-label="서비스"><a href="/test/index.html">은퇴 테스트</a><a href="/calculator/retire/">은퇴 계산기</a><a href="/calculator/peer/">또래 자산 비교</a><a href="/blog/">블로그</a></nav>
+   <p>문의 choibg0417@gmail.com</p>
+   <p>© 2026 ReMate · retire-mates.com</p>
+  </div>
+  <div class="sns">
+   <a href="https://www.instagram.com/uxunboxing/" target="_blank" rel="noreferrer">인스타그램</a>
+   <a href="https://www.threads.com/@uxunboxing" target="_blank" rel="noreferrer">쓰레드</a>
+   <a href="https://blog.naver.com/uxunboxing" target="_blank" rel="noreferrer">네이버 블로그</a>
+  </div>
+ </div>
+</footer>
 
-          <section class="border-t-2 border-foreground pt-3">
-            <h2 class="mb-3 text-sm font-bold">재무 계획</h2>
-            <div class="space-y-5">
-              <div class="min-w-0">
-                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">월 저축 금액</label>
-                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="150"><span class="shrink-0 text-sm">만원</span></div>
-                <div class="mt-2 grid grid-cols-4 gap-1.5">
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+10만</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+100만</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1000만</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1억</button>
-                </div>
-              </div>
-              <div class="min-w-0">
-                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">현재 자산</label>
-                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="20000"><span class="shrink-0 text-sm">만원</span></div>
-                <div class="mt-2 grid grid-cols-4 gap-1.5">
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+100만</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1000만</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1억</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+10억</button>
-                </div>
-              </div>
-              <div class="min-w-0">
-                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">월 소비 금액<button type="button" class="rc-q" data-tip="monthlySpend" aria-expanded="false" aria-controls="tip-monthlySpend" aria-label="월 소비 금액 안내"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></label>
-                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="300"><span class="shrink-0 text-sm">만원</span></div>
-                <div class="mt-2 grid grid-cols-4 gap-1.5">
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+10만</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+100만</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+500만</button>
-                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1000만</button>
-                </div>
-              </div>
-              <div class="rc-tip" id="tip-monthlySpend" hidden><b>월 소비 금액, 얼마로 넣을까?</b><p>50세 이상이 말한 노후 적정 생활비는 부부 월 298만 1천 원, 혼자 월 197만 6천 원이에요. 은퇴 후 한 달 생활비를 오늘 물가 기준으로 넣어요. 국민연금을 받는다면 예상 연금을 빼고 넣어 보세요.</p><p class="rc-src">출처: 국민연금연구원 제10차 국민노후보장패널 부가조사 (2024) · <a class="rc-link" href="/blog/retirement-living-cost/">블로그에서 자세히 보기</a></p></div>
-            </div>
-          </section>
+<div class="dock" id="dock" aria-hidden="true"><a class="cta" href="/test/index.html?start=1" data-ga="test_cta" data-pos="dock" tabindex="-1">나의 은퇴 모습 알아보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
 
-          <section class="border-t-2 border-foreground pt-3">
-            <h2 class="mb-3 text-sm font-bold">경제 변수</h2>
-            <div class="grid grid-cols-2 gap-2">
-              <div class="min-w-0">
-                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">수익률</label>
-                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="4"><span class="shrink-0 text-sm">%</span></div>
-              </div>
-              <div class="min-w-0">
-                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">인플레이션율<button type="button" class="rc-q" data-tip="inflation" aria-expanded="false" aria-controls="tip-inflation" aria-label="인플레이션율 안내"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></label>
-                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="2.5"><span class="shrink-0 text-sm">%</span></div>
-              </div>
-            </div>
-            <div class="rc-tip" id="tip-inflation" hidden><b>인플레이션율, 몇 %로 넣을까?</b><p>소비자물가 상승률은 2022년 5.1%까지 올랐다가 2025년 2.1%로 낮아졌어요. 보통 2~3% 사이로 넣어요.</p><p class="rc-src">출처: 국가데이터처 소비자물가동향 (2022~2025) · <a class="rc-link" href="/blog/inflation-retirement/">블로그에서 자세히 보기</a></p></div>
-          </section>
-
-          <p id="invalid" class="text-sm text-short" hidden>나이와 금액은 0 이상, 나이는 현재 &lt; 은퇴 &lt; 기대 수명 순서로, 빈칸 없이 넣어주세요.</p>
-          <div class="flex gap-2">
-            <button type="submit" id="submit" class="h-12 flex-1 rounded-lg bg-primary font-semibold text-primary-foreground disabled:opacity-40">계산하기</button>
-          </div>
-        </form>
-
-        <div id="result">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xl font-bold">조금 부족해요 🙂</h2>
-            <button class="flex items-center gap-1.5 text-sm text-muted-foreground"><span class="grid h-4 w-4 place-items-center rounded-full border border-input"></span>현재 가치로 환산</button>
-          </div>
-          <div class="mt-4 space-y-3">
-            <div class="flex items-center justify-between rounded-xl bg-secondary p-5">
-              <p class="text-sm">은퇴 시<br>예상 내 자산</p>
-              <div class="text-right"><p class="num text-2xl font-extrabold sm:text-3xl">98,399 만원</p><p class="num text-sm font-semibold">약 9.8 억</p></div>
-            </div>
-            <div class="flex items-center justify-between rounded-xl bg-enough-soft p-4 text-enough">
-              <p class="text-sm">은퇴 시<br>필요한 자산</p>
-              <div class="text-right text-foreground"><p class="num text-lg font-bold">143,534 만원</p><p class="num text-sm">약 14.4 억</p></div>
-            </div>
-            <div class="flex items-center justify-between rounded-xl p-4 bg-short-soft text-short">
-              <p class="text-sm">은퇴 시<br>부족 금액</p>
-              <div class="text-right text-foreground"><p class="num text-lg font-bold">45,135 만원</p><p class="num text-sm">약 4.5 억</p></div>
-            </div>
-          </div>
-
-          <p class="mt-7 font-semibold">지금 계획에서 하나만 바꿔도 달라져요.</p>
-          <ul class="mt-3">
-            <li class="border-b border-border py-4">
-              <div class="flex justify-between gap-4">
-                <div class="min-w-0"><p class="font-semibold">💸 은퇴 후 월 생활비</p><p class="text-xs text-muted-foreground">예상 월 소비 금액</p></div>
-                <div class="shrink-0 text-right"><p class="num font-bold">206만원</p><p class="num text-xs text-muted-foreground">300만원</p></div>
-              </div>
-              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-short">94만원</b>만큼 적게 써야 해요</p>
-            </li>
-            <li class="border-b border-border py-4">
-              <div class="flex justify-between gap-4">
-                <div class="min-w-0"><p class="font-semibold">⏳ 은퇴 가능 나이</p><p class="text-xs text-muted-foreground">예상 은퇴 나이</p></div>
-                <div class="shrink-0 text-right"><p class="num font-bold">67세</p><p class="num text-xs text-muted-foreground">60세</p></div>
-              </div>
-              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-info">7년</b> 더 늦게 은퇴해야 해요</p>
-            </li>
-            <li class="border-b border-border py-4">
-              <div class="flex justify-between gap-4">
-                <div class="min-w-0"><p class="font-semibold">🕯️ 자산이 모두 소진되는 나이</p><p class="text-xs text-muted-foreground">예상 기대 수명</p></div>
-                <div class="shrink-0 text-right"><p class="num font-bold">79세</p><p class="num text-xs text-muted-foreground">90세</p></div>
-              </div>
-              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-short">11년</b> 동안은 삶에 여유가 없어요</p>
-            </li>
-            <li class="border-b border-border py-4">
-              <div class="flex justify-between gap-4">
-                <div class="min-w-0"><p class="font-semibold">🎯 월 저축금액</p><p class="text-xs text-muted-foreground">예상 월 저축금액</p></div>
-                <div class="shrink-0 text-right"><p class="num font-bold">274만원</p><p class="num text-xs text-muted-foreground">150만원</p></div>
-              </div>
-              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-info">124만원</b>의 저축을 더 늘려야 해요</p>
-            </li>
-            <li class="border-b border-border py-4">
-              <div class="flex justify-between gap-4">
-                <div class="min-w-0"><p class="font-semibold">🌱 수익률</p><p class="text-xs text-muted-foreground">예상 수익률</p></div>
-                <div class="shrink-0 text-right"><p class="num font-bold">5.4%</p><p class="num text-xs text-muted-foreground">4%</p></div>
-              </div>
-              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-info">1.4%</b> 수익률을 더 올려야 해요</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <section class="mt-20">
-        <h2 class="text-xl font-bold sm:text-2xl">입력이 막막하다면, 먼저 읽어보세요</h2>
-        <p class="mt-1 text-sm text-muted-foreground">숫자를 넣기 전에 참고할 글이에요</p>
-        <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4" id="guide-posts"></div>
-      </section>
-
-      <section class="mt-14 border-t border-border pt-10">
-        <h2 class="text-xl font-bold sm:text-2xl">이 결과, 같이 읽어볼까요?</h2>
-        <p id="related-caption" class="mt-1 text-sm text-muted-foreground">돈이 부족하다면, 생활비와 물가 이야기부터 읽어보세요</p>
-        <div id="related" class="rc-rows mt-4 grid gap-x-8"></div>
-        <div class="mt-8 flex justify-center">
-          <a class="inline-flex w-full max-w-xs items-center justify-center gap-1 rounded-lg border border-border bg-card py-3 text-sm" href="/blog/">블로그 글 더 보기 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-        </div>
-      </section>
-      <!--OTHERS--><section class="mt-14 border-t border-border pt-10"><h2 class="text-xl font-bold sm:text-2xl">다른 계산기도 써보세요</h2>
-      <div class="rc-others mt-5"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></section><!--/OTHERS-->
-    </div>
-  </main>
-
-  <footer class="mt-20 bg-surface">
-    <div class="mx-auto grid max-w-[1200px] gap-5 px-5 py-10 sm:grid-cols-[1fr_auto]">
-      <div class="space-y-2 text-sm text-muted-foreground">
-        <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
-        <p>은퇴, 같이 이야기해요.</p>
-        <p><b class="text-foreground">문의</b> choibg0417@gmail.com</p>
-        <p class="text-xs">© 2026 ReMate · retire-mates.com</p>
-      </div>
-      <div class="flex gap-2 self-start">
-        <a href="https://www.instagram.com/uxunboxing/" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">인스타그램<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-        <a href="https://www.threads.com/@uxunboxing" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">쓰레드<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-        <a href="https://blog.naver.com/uxunboxing" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">네이버 블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
-      </div>
-    </div>
-  </footer>
-</div>
-
-<script src="/posts.js?v=202612200313"></script>
-<script src="/site.js?v=202612200313"></script>
-<script src="/calcs.js?v=202612200313"></script>
 <script>
-/* ===== 계산 로직 (원본 앱 src/routes/index.tsx 와 동일) ===== */
-const DEFAULTS = { currentAge: 40, retireAge: 60, lifeExpectancy: 90, monthlySaving: 150, currentAssets: 20000, monthlySpend: 300, returnRate: 4, inflation: 2.5 };
-const FIELDS = ['currentAge', 'retireAge', 'lifeExpectancy', 'monthlySaving', 'currentAssets', 'monthlySpend', 'returnRate', 'inflation'];
+(()=>{
+ const VARIANT='v9';
+ 
+ /* GA4: 사이트의 gtag가 있을 때만 보내요 (시안에는 없음) */
+ const track=(n,p)=>{try{if(window.gtag)gtag('event',n,p)}catch(_){}};
+ document.addEventListener('click',e=>{const a=e.target.closest('[data-ga]');if(!a)return;
+  if(a.dataset.ga==='test_cta')track('home_test_cta_click',{position:a.dataset.pos,variant:VARIANT});
+  else if(a.dataset.ga==='nav')track('home_nav_click',{service:a.dataset.svc});});
 
-// 연 % → 월 복리 이율
-const monthlyRate = (pct) => (1 + pct / 100) ** (1 / 12) - 1;
+ const L=["내 삶의 주인으로, <br>다시 도전하는 삶", "더 이상 <br>서두르지 않아도 되는 삶", "소중한 사람과 <br>충분히 함께하는 삶", "새로운 세상을 <br>만나는 삶"];const ims=[...document.querySelectorAll('#bg img')],now=document.getElementById('now'),tk=[...document.querySelectorAll('#ticks i')];let hi=0,ht;
+ const hshow=n=>{ims.forEach((m,k)=>m.classList.toggle('on',k===n));tk.forEach((t,k)=>{t.classList.remove('on');if(k===n){void t.offsetWidth;t.classList.add('on')}});
+  now.classList.add('out');setTimeout(()=>{now.innerHTML=L[n];now.classList.remove('out')},700);};
+ tk[0].classList.add('on');
+ const hloop=()=>{clearTimeout(ht);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;ht=setTimeout(()=>{hi=(hi+1)%L.length;hshow(hi);hloop()},5500)};
+ new IntersectionObserver(([e])=>{if(e.isIntersecting)hloop();else clearTimeout(ht)}).observe(document.getElementById('hero'));
+ const els=document.querySelectorAll('.up'),gnb=document.getElementById('gnb'),gcta=document.getElementById('gcta'),dock=document.getElementById('dock');
+ if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));gcta.classList.add('show');return}
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+ els.forEach(e=>io.observe(e));
+ /* 시작 버튼이 화면에 없을 때만 GNB 버튼(PC)·하단 버튼(모바일). 마지막 영역·푸터에서는 숨겨요 */
+ const vis={};const upd=()=>{const on=!vis.hero&&!vis.last&&!vis.foot&&!vis.dt;gcta.classList.toggle('show',!vis.hero);dock.classList.toggle('show',on);dock.setAttribute('aria-hidden',!on);dock.querySelector('a').tabIndex=on?0:-1;gnb.classList.toggle('lined',!vis.hero)};
+ const watch=(el,k,m)=>new IntersectionObserver(([e])=>{vis[k]=e.isIntersecting;upd()},{rootMargin:m||'0px'}).observe(el);
+ watch(document.querySelector('.hero-cta'),'hero','-56px 0px 0px 0px');
+ watch(document.getElementById('last'),'last');
+ {const t=document.querySelector('.dt-next .cta');if(t)watch(t,'dt');}
+ watch(document.getElementById('foot'),'foot');
 
-// 은퇴 시점 예상 자산
-function assetsAtRetire(p) {
-  const n = Math.max(0, (p.retireAge - p.currentAge) * 12), r = monthlyRate(p.returnRate);
-  return p.currentAssets * (1 + r) ** n + (r === 0 ? p.monthlySaving * n : p.monthlySaving * (((1 + r) ** n - 1) / r));
-}
-// 은퇴 시점에 필요한 자산 (물가 오르는 생활비의 현재가치 합)
-function neededAtRetire(p) {
-  const years = Math.max(0, p.retireAge - p.currentAge), n = Math.max(0, (p.lifeExpectancy - p.retireAge) * 12);
-  const r = monthlyRate(p.returnRate), i = monthlyRate(p.inflation);
-  const spend = p.monthlySpend * (1 + p.inflation / 100) ** years;
-  if (Math.abs(r - i) < 1e-12) return spend * n;
-  const q = (1 + i) / (1 + r);
-  return spend * (1 - q ** n) / (1 - q);
-}
-// 자산이 모두 소진되는 나이
-function depletionAge(p) {
-  let a = assetsAtRetire(p);
-  const r = monthlyRate(p.returnRate), i = monthlyRate(p.inflation);
-  let spend = p.monthlySpend * (1 + p.inflation / 100) ** Math.max(0, p.retireAge - p.currentAge);
-  const months = (p.lifeExpectancy - p.retireAge) * 12;
-  for (let m = 0; m < months; m++) {
-    a -= spend;
-    if (a < 0) return p.retireAge + Math.floor(m / 12);
-    a *= 1 + r; spend *= 1 + i;
-  }
-  return p.lifeExpectancy;
-}
-const gapOf = (p) => assetsAtRetire(p) - neededAtRetire(p);
-function affordableSpend(p) { const unit = neededAtRetire({ ...p, monthlySpend: 1 }); return unit > 0 ? assetsAtRetire(p) / unit : 0; }
-function requiredSaving(p) {
-  const short = -gapOf(p);
-  if (short <= 0) return p.monthlySaving;
-  const unit = assetsAtRetire({ ...p, currentAssets: 0, monthlySaving: 1 });
-  return unit > 0 ? p.monthlySaving + short / unit : Infinity;
-}
-function feasibleRetireAge(p) {
-  for (let age = Math.max(p.currentAge, 1); age < p.lifeExpectancy; age++) if (gapOf({ ...p, retireAge: age }) >= 0) return age;
-  return null;
-}
-function requiredReturn(p) {
-  if (gapOf(p) >= 0) return p.returnRate;
-  let lo = p.returnRate, hi = 20;
-  if (gapOf({ ...p, returnRate: hi }) < 0) return null;
-  for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; gapOf({ ...p, returnRate: mid }) >= 0 ? hi = mid : lo = mid; }
-  return hi;
-}
-function calculate(p) {
-  const assets = assetsAtRetire(p), needed = neededAtRetire(p);
-  return {
-    assets, needed, gap: assets - needed, enough: assets >= needed,
-    discount: (1 + p.inflation / 100) ** Math.max(0, p.retireAge - p.currentAge),
-    affordableSpend: affordableSpend(p), feasibleRetireAge: feasibleRetireAge(p), depletionAge: depletionAge(p),
-    requiredSaving: requiredSaving(p), requiredReturn: requiredReturn(p),
-  };
-}
-const won = (v) => Math.round(v).toLocaleString('ko-KR');
-const eok = (v) => (v / 1e4).toFixed(1);
-
-/* ===== 화면 연결 ===== */
-const form = document.getElementById('calc');
-const inputs = [...form.querySelectorAll('input[type=number]')];
-const QUICK = { '+10만': 10, '+100만': 100, '+500만': 500, '+1000만': 1000, '+1억': 10000, '+10억': 100000 };
-
-const DEFAULTS_FROM_URL = {};
-let form_ = { ...DEFAULTS };   // 입력 중인 값
-let applied = { ...DEFAULTS }; // 계산하기를 눌러 반영된 값
-let presentValue = false;      // 현재 가치로 환산
-
-const readNum = (el) => el.value === '' ? NaN : Number(el.value);
-const CLEAR_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/></svg>';
-// 입력칸마다 지우기(x) 버튼: 값이 있을 때만 보여요
-const clearBtns = inputs.map((el, i) => {
-  const b = document.createElement('button');
-  b.type = 'button'; b.className = 'clear-btn'; b.setAttribute('aria-label', '입력한 값 지우기'); b.innerHTML = CLEAR_ICON;
-  b.addEventListener('click', () => { form_[FIELDS[i]] = NaN; el.value = ''; syncClear(); validate(); el.focus(); });
-  el.after(b);
-  return b;
-});
-// 만원 단위 칸 아래 "= 1억 원" 읽기 (다른 계산기와 같게)
-const readouts = inputs.map((el) => {
-  if (el.parentElement.querySelector('span.shrink-0')?.textContent !== '만원') return null;
-  const r = document.createElement('p'); r.className = 'rc-read'; el.parentElement.after(r); return r;
-});
-function syncRead() { inputs.forEach((el, i) => { if (readouts[i]) { const v = Number(el.value); readouts[i].textContent = el.value !== '' && v > 0 ? '= ' + RemateCalc.won(v) : ''; } }); }
-function syncClear() { inputs.forEach((el, i) => { clearBtns[i].hidden = el.value === ''; }); syncRead(); }
-function writeInputs() { inputs.forEach((el, i) => { const v = form_[FIELDS[i]]; el.value = Number.isNaN(v) ? '' : v; }); syncClear(); validate(); }
-const NON_NEGATIVE = ['currentAge', 'retireAge', 'lifeExpectancy', 'monthlySaving', 'currentAssets', 'monthlySpend'];
-function isValid(p) { return FIELDS.every((f) => Number.isFinite(p[f])) && NON_NEGATIVE.every((f) => p[f] >= 0) && p.currentAge < p.retireAge && p.retireAge < p.lifeExpectancy; }
-function validate() {
-  const ok = isValid(form_);
-  document.getElementById('invalid').hidden = ok;
-  document.getElementById('submit').disabled = !ok;
-}
-
-inputs.forEach((el, i) => {
-  el.addEventListener('input', () => { form_[FIELDS[i]] = readNum(el); syncClear(); validate(); });
-  const quick = el.closest('div.min-w-0').querySelector('.grid-cols-4');
-  if (quick) quick.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
-    const cur = form_[FIELDS[i]];
-    form_[FIELDS[i]] = (Number.isNaN(cur) ? 0 : cur) + QUICK[b.textContent.trim()];
-    writeInputs();
-  }));
-});
-document.getElementById('reset').addEventListener('click', () => { form_ = { ...DEFAULTS }; writeInputs(); });
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  if (!isValid(form_)) return;
-  applied = { ...form_ };
-  render();
-  track('calculate', { calc: 'retire', from: params.get('from') || (params.has('share') ? 'shared' : location.search ? 'post_link' : 'direct'), result: calculate(applied).enough ? 'enough' : 'short' });
-});
-
-const CHECK = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
-
-function render() {
-  const p = applied, R = calculate(p), k = presentValue ? R.discount : 1;
-  const tip = (cls, strong, rest) => `<b class="${cls}">${strong}</b>${rest}`;
-  const rows = [
-    { icon: '💸', title: '은퇴 후 월 생활비', sub: '예상 월 소비 금액',
-      value: `${won(p.monthlySpend > 0 ? Math.min(R.affordableSpend, p.monthlySpend * 10) : R.affordableSpend)}만원`, base: `${won(p.monthlySpend)}만원`,
-      tip: R.enough ? '월 ' + tip('text-enough', `${won(R.affordableSpend - p.monthlySpend)}만원`, '을 더 써도 괜찮아요')
-                    : tip('text-short', `${won(p.monthlySpend - R.affordableSpend)}만원`, '만큼 적게 써야 해요') },
-    { icon: '⏳', title: '은퇴 가능 나이', sub: '예상 은퇴 나이',
-      value: R.feasibleRetireAge ? `${R.feasibleRetireAge}세` : '-', base: `${p.retireAge}세`,
-      tip: R.feasibleRetireAge == null ? '기대 수명 안에서는 어려워요'
-         : R.feasibleRetireAge > p.retireAge ? tip('text-info', `${R.feasibleRetireAge - p.retireAge}년`, ' 더 늦게 은퇴해야 해요')
-         : R.feasibleRetireAge === p.retireAge ? '지금 은퇴 나이가 딱 맞아요'
-         : tip('text-enough', `${p.retireAge - R.feasibleRetireAge}년`, ' 일찍 은퇴할 수도 있어요') },
-    { icon: '🕯️', title: '자산이 모두 소진되는 나이', sub: '예상 기대 수명',
-      value: R.enough ? `${p.lifeExpectancy}세+` : `${R.depletionAge}세`, base: `${p.lifeExpectancy}세`,
-      tip: R.enough ? '기대 수명까지 자산이 남아요' : tip('text-short', `${p.lifeExpectancy - R.depletionAge}년`, ' 동안은 삶에 여유가 없어요') },
-    { icon: '🎯', title: '월 저축금액', sub: '예상 월 저축금액',
-      value: `${won(R.requiredSaving)}만원`, base: `${won(p.monthlySaving)}만원`,
-      tip: R.enough ? '지금 저축으로 충분해요' : tip('text-info', `${won(R.requiredSaving - p.monthlySaving)}만원`, '의 저축을 더 늘려야 해요') },
-    { icon: '🌱', title: '수익률', sub: '예상 수익률',
-      value: R.requiredReturn ? `${R.requiredReturn.toFixed(1)}%` : '-', base: `${p.returnRate}%`,
-      tip: R.enough ? '지금 수익률로 충분해요'
-         : R.requiredReturn ? tip('text-info', `${(R.requiredReturn - p.returnRate).toFixed(1)}%`, ' 수익률을 더 올려야 해요')
-         : '수익률만으로는 채우기 어려워요' },
-  ];
-
-  document.getElementById('result').innerHTML = `
-    <div class="flex items-center justify-between">
-      <h2 class="text-xl font-bold">${R.enough ? '충분해요 😊' : '조금 부족해요 🙂'}</h2>
-      <button type="button" id="pv" class="flex items-center gap-1.5 text-sm text-muted-foreground"><span class="grid h-4 w-4 place-items-center rounded-full border ${presentValue ? 'border-enough bg-enough text-primary-foreground' : 'border-input'}">${presentValue ? CHECK : ''}</span>현재 가치로 환산</button>
-    </div>
-    <div class="mt-4 space-y-3">
-      <div class="flex items-center justify-between rounded-xl bg-secondary p-5">
-        <p class="text-sm">은퇴 시<br>예상 내 자산</p>
-        <div class="text-right"><p class="num text-2xl font-extrabold sm:text-3xl">${won(R.assets / k)} 만원</p><p class="num text-sm font-semibold">약 ${eok(R.assets / k)} 억</p></div>
-      </div>
-      <div class="flex items-center justify-between rounded-xl bg-enough-soft p-4 text-enough">
-        <p class="text-sm">은퇴 시<br>필요한 자산</p>
-        <div class="text-right text-foreground"><p class="num text-lg font-bold">${won(R.needed / k)} 만원</p><p class="num text-sm">약 ${eok(R.needed / k)} 억</p></div>
-      </div>
-      <div class="flex items-center justify-between rounded-xl p-4 ${R.enough ? 'bg-enough-soft text-enough' : 'bg-short-soft text-short'}">
-        <p class="text-sm">은퇴 시<br>${R.enough ? '여유 금액' : '부족 금액'}</p>
-        <div class="text-right text-foreground"><p class="num text-lg font-bold">${won(Math.abs(R.gap) / k)} 만원</p><p class="num text-sm">약 ${eok(Math.abs(R.gap) / k)} 억</p></div>
-      </div>
-    </div>
-    <p class="mt-7 font-semibold">${R.enough ? '지금 계획이라면 기대 수명까지 생활할 수 있어요.' : '지금 계획에서 하나만 바꿔도 달라져요.'}</p>
-    <ul class="mt-3">${rows.map((r) => `
-      <li class="border-b border-border py-4">
-        <div class="flex justify-between gap-4">
-          <div class="min-w-0"><p class="font-semibold">${r.icon} ${r.title}</p><p class="text-xs text-muted-foreground">${r.sub}</p></div>
-          <div class="shrink-0 text-right"><p class="num font-bold">${r.value}</p><p class="num text-xs text-muted-foreground">${r.base}</p></div>
-        </div>
-        <p class="mt-1 text-right text-sm text-muted-foreground">${r.tip}</p>
-      </li>`).join('')}
-    </ul>
-    ${R.enough ? '<a class="rc-next" href="/calculator/peer/?from=calculator">또래와 비교해 볼까 →</a>' : '<a class="rc-next" href="/calculator/monthly/?from=calculator">매달 들어오는 돈 만들기 →</a>'}
-    <div class="rc-share"><button type="button" data-retire-img>이미지로 저장</button><button type="button" data-retire-link>링크 복사</button></div>`;
-  document.getElementById('pv').addEventListener('click', () => { presentValue = !presentValue; render(); });
-
-  // 결과에 따라 추천 글 바꾸기
-  document.getElementById('related-caption').textContent = R.enough ? '충분하다면, 은퇴 후 삶과 자산 이야기를 읽어보세요' : '돈이 부족하다면, 생활비와 물가 이야기부터 읽어보세요';
-  const slugs = R.enough ? ['retirement-wish-vs-reality', 'net-worth-by-age'] : ['retirement-living-cost', 'inflation-retirement'];
-  document.getElementById('related').innerHTML = slugs.map((s) => PostCard(getPost(s), { size: 'row' })).join('');
-}
-
-document.getElementById('guide-posts').innerHTML = ['retireAge', 'monthlySpend', 'lifeExpectancy', 'inflation']
-  .map((f) => { const p = postByField(f); return PostCard(p, { hint: p.fieldLabel }); }).join('');
-
-// 블로그 글의 "계산해보기" 링크로 들어오면 주소의 값(예: ?retireAge=53)을 바로 반영
-const params = new URLSearchParams(location.search);
-FIELDS.forEach((f) => { const v = Number(params.get(f)); if (params.has(f) && Number.isFinite(v)) DEFAULTS_FROM_URL[f] = v; });
-form_ = { ...DEFAULTS, ...DEFAULTS_FROM_URL };
-applied = { ...form_ };
-
-writeInputs();
-render();
-
-// 결과 공유: 금액 없이 은퇴 나이·결과·가능한 나이만 (?share=은퇴나이-충분(1/0)-가능나이(없으면 0))
-function shareInfo() {
-  const p = applied, R = calculate(p), f = R.feasibleRetireAge || 0;
-  const sub = R.enough ? (f && f < p.retireAge ? `${f}세에 은퇴해도 돼요` : '기대 수명까지 충분해요') : f ? `${f}세면 가능해요` : '기대 수명 안에서는 어려워요';
-  const k = presentValue ? R.discount : 1, amt = (x) => `${won(x / k)} 만원`;
-  // 이미지: 결과 화면과 같은 모양(제목 → 예상 자산 → 필요한 자산 → 여유·부족 금액)
-  return { q: `share=${p.retireAge}-${R.enough ? 1 : 0}-${f}`, spec: { kind: 'result', tag: '은퇴 계산기', title: R.enough ? '충분해요' : '조금 부족해요',
-    main: { label: ['은퇴 시', '예상 내 자산'], value: amt(R.assets), sub: `약 ${eok(R.assets / k)} 억` },
-    softs: [{ label: ['은퇴 시', '필요한 자산'], value: amt(R.needed) }, { tone: R.enough ? 'enough' : 'short', label: ['은퇴 시', R.enough ? '여유 금액' : '부족 금액'], value: amt(Math.abs(R.gap)) }],
-    lines: [`${p.retireAge}세 은퇴 · ${p.lifeExpectancy}세까지 · 월 ${won(p.monthlySpend)}만원 생활비`, sub + (presentValue ? ' · 현재 가치로 환산' : '')],
-    cta: '나는 몇 살에 은퇴할 수 있을까?', file: `remate-${p.retireAge}세-은퇴` } };
-}
-document.getElementById('result').addEventListener('click', async (ev) => {
-  const img = ev.target.closest('[data-retire-img]'), lk = ev.target.closest('[data-retire-link]');
-  if (!img && !lk) return;
-  const b = img || lk, label = b.textContent, { q, spec } = shareInfo();
-  try {
-    if (img) {
-      b.textContent = '만드는 중…';
-      const { blob, name } = await RemateCalc.cardImage(spec), file = new File([blob], name, { type: 'image/png' });
-      track('share', { calc: 'retire', method: 'image' });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] });
-      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
-      b.textContent = '저장했어요';
-    } else {
-      track('share', { calc: 'retire', method: 'copy' });
-      // 지금 계산한 입력값을 담은 링크: 받은 사람은 같은 결과 화면을 봐요
-      const qs = new URLSearchParams(FIELDS.map((f) => [f, applied[f]]));
-      if (presentValue) qs.set('pv', '1');
-      qs.set('s', '1');
-      await navigator.clipboard.writeText(`${location.origin}/?${qs}`);
-      b.textContent = '복사했어요';
-    }
-  } catch (_) { b.textContent = label; return; }
-  setTimeout(() => { b.textContent = label; }, 1600);
-});
-// 공유받은 링크(?…&s=1): 헤더 메뉴·푸터 없이 보낸 사람의 결과 화면 그대로 한 장
-(() => {
-  if (params.get('s') !== '1') return;
-  if (params.get('pv') === '1') { presentValue = true; render(); }
-  const box = document.getElementById('shared'), page = box.closest('.rc-page');
-  box.innerHTML = `<div class="rc-shared-view"><p class="rc-k mb-3">리메이트 은퇴 계산기 결과</p><div>${document.getElementById('result').innerHTML}</div>
-    <button type="button" class="rc-next w-full" data-try>은퇴 계산기 써보기 →</button><a class="rc-other" href="/calculator/peer/">다른 계산기 보기</a></div>`;
-  box.querySelectorAll('.rc-share, #pv, .rc-shared-view > div a.rc-next').forEach((x) => x.remove());
-  page.classList.add('rc-is-shared'); document.body.classList.add('rc-share-mode');
-  track('open_shared', { calc: 'retire' });
-  // 누르면 공유 화면 없이 처음 값으로 된 은퇴 계산기로
-  box.querySelector('[data-try]').addEventListener('click', () => { track('shared_try', { calc: 'retire' }); location.assign('/?from=shared'); });
+ /* 화면에 들어오면 한 번 재생 */
+ var playIO=null;if('IntersectionObserver' in window){playIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('play');playIO.unobserve(e.target);if(e.target.classList.contains('readyB'))countUp(e.target);}}),{threshold:.2,rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('[data-play]').forEach(p=>playIO.observe(p));}
+ function countUp(s){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;s.querySelectorAll('.num').forEach(n=>{const a=+n.dataset.from,b=+n.dataset.to;n.textContent=a;setTimeout(()=>{const t0=performance.now(),d=700;const f=t=>{const k=Math.min(1,(t-t0)/d);n.textContent=Math.round(a+(b-a)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},900)});}
+ /* 하루 맛보기: 불 켜기 */
+ const dtTap=document.getElementById('dtTap');
+ if(dtTap)dtTap.addEventListener('click',()=>{if(dtTap.classList.contains('done'))return;dtTap.classList.add('done');dtTap.textContent=dtTap.dataset.done;document.getElementById('dtCard').classList.add('lit');});
 })();
-
-// 글의 "계산해보기" 버튼에서 넘어온 입력칸 강조 (예: ?focus=monthlySpend,currentAssets)
-const focusFields = (params.get('focus') || '').split(',').filter((f) => FIELDS.includes(f));
-if (focusFields.length) {
-  focusFields.forEach((f) => inputs[FIELDS.indexOf(f)].parentElement.classList.add('is-highlight'));
-  const first = inputs[FIELDS.indexOf(focusFields[0])];
-  first.scrollIntoView({ block: 'center' });
-  first.focus({ preventScroll: true });
-  // 한 번 고치면 강조를 걷어냅니다
-  inputs.forEach((el) => el.addEventListener('input', () => el.parentElement.classList.remove('is-highlight'), { once: true }));
-}
 </script>
 </body>
 </html>

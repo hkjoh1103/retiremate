@@ -21,7 +21,7 @@
       seoTitle: '목표 금액 모으기 계산기 — 1억 모으기, 목돈 모으기 몇 년 걸릴까? | 리메이트',
       seoDesc: '목표 금액, 지금 모은 돈, 매달 저축, 수익률을 넣으면 언제 모이는지 계산해요. 정해진 기간 안에 모으려면 매달 얼마씩 모아야 하는지도 보여줘요.',
       image: '/assets/thumbs/monthly-saving-retire-age.jpg' },
-    { key: 'retire', path: '/', try: '은퇴 계산기 써보기', tab: '은퇴 계산기', desc: '모은 돈으로 몇 살까지 살 수 있을까' },
+    { key: 'retire', path: '/calculator/retire/', try: '은퇴 계산기 써보기', tab: '은퇴 계산기', desc: '모은 돈으로 몇 살까지 살 수 있을까' },
     { key: 'monthly', path: '/calculator/monthly/', try: '월 얼마 만들기 계산기 써보기', tab: '월 얼마 만들기', desc: '매달 받으려면 원금이 얼마 필요할까',
       h1: '매달 이만큼 들어오려면, 얼마가 필요할까?', lead: '이자·배당으로 매달 받고 싶은 돈에 필요한 원금을 계산해요',
       seoTitle: '월 100만 원 만들기 계산기 — 이자·배당으로 받으려면 원금 얼마? | 리메이트',
@@ -61,7 +61,7 @@
   const isCalc = (a) => CALC_LIST.some((c) => c.key === a);
   const cur = (on) => (on ? ' data-status="active" aria-current="page"' : '');
   function HeaderNav(active) {
-    return `<div class="rc-dd"><a class="${NAV_LINK} gap-1" href="/"${isCalc(active) ? ' data-status="active"' : ''} aria-haspopup="true">계산기${CHEV_DOWN}</a>
+    return `<div class="rc-dd"><a class="${NAV_LINK} gap-1" href="/calculator/retire/"${isCalc(active) ? ' data-status="active"' : ''} aria-haspopup="true">계산기${CHEV_DOWN}</a>
       <div class="rc-dd-panel" aria-label="계산기 목록">${CALC_LIST.map((c) =>
         `<a href="${c.path}"${c.key === active ? ' aria-current="page"' : ''}><b>${e(c.tab)}</b><span>${e(c.desc)}</span></a>`).join('')}</div></div>
       <a class="${NAV_LINK}" href="/blog/"${cur(active === 'blog')}>블로그</a>`;
@@ -896,7 +896,7 @@
     if (isShared) {
       const page = $('shared').closest('.rc-page');
       $('shared').innerHTML = `<div class="rc-shared-view"><p class="rc-k mb-3">리메이트 ${e(byKey(key).tab)} 결과</p>${sharedHtml || last.html}
-        <button type="button" class="rc-next w-full" data-try>${e(byKey(key).try)} →</button><a class="rc-other" href="/">다른 계산기 보기</a></div>`;
+        <button type="button" class="rc-next w-full" data-try>${e(byKey(key).try)} →</button><a class="rc-other" href="/calculator/retire/">다른 계산기 보기</a></div>`;
       $('shared').querySelectorAll('.rc-share, #result .rc-next, .rc-leadrow .rc-chips, .rc-shared-view > .rc-next:not([data-try])').forEach((x) => x.remove());
       $('shared').querySelectorAll('.rc-shared-view a.rc-next').forEach((x) => x.remove());
       page.classList.add('rc-is-shared'); document.body.classList.add('rc-share-mode');

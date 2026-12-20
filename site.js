@@ -52,7 +52,7 @@ function calcHref(cta) {
   const q = new URLSearchParams(cta?.search || {});
   if (cta?.fields?.length) q.set('focus', cta.fields.join(','));
   const qs = q.toString();
-  return '/' + (qs ? '?' + qs : '');
+  return '/calculator/retire/' + (qs ? '?' + qs : '');
 }
 
 /* ---------- 글 본문 ----------
@@ -64,7 +64,7 @@ function CtaBox(p) {
       <p class="font-bold">내 숫자로 그려볼까요?</p>
       <p class="mt-1 text-sm opacity-70">글에서 본 숫자를 계산기에 바로 넣어봐요.</p>
       <a href="${calcHref(c)}" class="mt-4 block rounded-lg bg-background py-3 text-center text-sm font-semibold text-foreground">${esc(c.label ?? '내 은퇴 계산해보기')} →</a>
-      ${c.secondary ? `<a href="/" class="mt-2 block py-2 text-center text-sm opacity-70">${esc(c.secondary)}</a>` : ''}
+      ${c.secondary ? `<a href="/calculator/retire/" class="mt-2 block py-2 text-center text-sm opacity-70">${esc(c.secondary)}</a>` : ''}
     </div>`;
 }
 
@@ -139,8 +139,8 @@ function initTracking() {
     const a = e.target.closest('main a[href]');
     if (!a) return;
     const href = a.getAttribute('href'), here = location.pathname;
-    const from = here === '/' || here.startsWith('/calculator/') ? 'calculator' : slugOf(here) ? 'post' : 'blog_list';
-    if (slugOf(here) && (href === '/' || href.startsWith('/?'))) track('post_to_calculator', { post_slug: slugOf(here) });
+    const from = here.startsWith('/calculator/') ? 'calculator' : slugOf(here) ? 'post' : 'blog_list';
+    if (slugOf(here) && (href.startsWith('/calculator/retire/'))) track('post_to_calculator', { post_slug: slugOf(here) });
     else if (slugOf(href)) track('open_post', { post_slug: slugOf(href), from });
   });
 }

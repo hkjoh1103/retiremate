@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>은퇴 계산기 — 내 노후 자금, 충분할까? | 리메이트 ReMate</title>
+<meta name="description" content="현재 나이, 자산, 저축, 생활비를 넣으면 기대 수명까지 돈이 충분한지 계산해요. 부족하면 은퇴 나이, 저축, 수익률을 얼마나 바꾸면 되는지도 보여줘요.">
+<link rel="canonical" href="https://retire-mates.com/calculator/retire/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="리메이트 ReMate">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="은퇴 계산기 — 내 노후 자금, 충분할까? | 리메이트">
+<meta property="og:description" content="현재 나이, 자산, 저축, 생활비를 넣으면 기대 수명까지 돈이 충분한지 계산해요. 부족하면 은퇴 나이, 저축, 수익률을 얼마나 바꾸면 되는지도 보여줘요.">
+<meta property="og:url" content="https://retire-mates.com/calculator/retire/">
+<meta property="og:image" content="https://retire-mates.com/assets/thumbs/retirement-age-53.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="naver-site-verification" content="92881503abcc0aa9f0c49045f5faf127df069038">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="리메이트 블로그" href="https://retire-mates.com/rss.xml">
+<!-- 구글 애널리틱스 (기존 사이트와 같은 측정 ID) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ELJY2YTP03"></script>
+<script>/* 내 방문 빼기: ?notrack=1 로 한 번 열면 이 기기·브라우저는 집계 안 함, ?notrack=0 으로 해제 */(function(){var k='remate_notrack',q=location.search;try{if(/[?&]notrack=1/.test(q)){localStorage.setItem(k,'1');alert('이 기기에서는 이제 리메이트 방문이 애널리틱스에 집계되지 않아요.');}if(/[?&]notrack=0/.test(q)){localStorage.removeItem(k);alert('이 기기의 방문도 다시 집계돼요.');}if(localStorage.getItem(k))window['ga-disable-G-ELJY2YTP03']=true;}catch(e){}})();</script>
+<script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-ELJY2YTP03');</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "리메이트 은퇴 계산기", "url": "https://retire-mates.com/calculator/retire/", "applicationCategory": "FinanceApplication", "operatingSystem": "Web", "inLanguage": "ko-KR", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "현재 나이, 자산, 저축, 생활비를 넣으면 기대 수명까지 돈이 충분한지 계산해요. 부족하면 은퇴 나이, 저축, 수익률을 얼마나 바꾸면 되는지도 보여줘요."}</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/style.css?v=202612200515">
+</head>
+<body>
+<div class="flex min-h-screen flex-col">
+  <header class="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+    <div class="mx-auto flex h-14 max-w-[1200px] items-center gap-8 px-5">
+      <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
+      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/calculator/retire/" data-status="active" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/calculator/retire/" aria-current="page"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
+      <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/">블로그</a><!--/DNAV-->
+      </nav>
+      <button class="ml-auto sm:hidden" aria-label="메뉴" id="menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
+    </div>
+    <nav id="mobile-nav" class="border-t border-border px-5 py-2 sm:hidden" hidden>
+      <!--MNAV--><button type="button" class="rc-m1" data-acc aria-expanded="true" aria-controls="mnav-calc">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="rc-m2" id="mnav-calc"><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/netpay/">연봉 실수령액</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/calculator/retire/" aria-current="page">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
+      <a class="rc-m1" href="/blog/">블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><!--/MNAV-->
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <div class="rc-page mx-auto max-w-[1200px] px-5">
+      <div id="shared"></div>
+      <div class="pt-8 sm:pt-12">
+        <h1 class="text-2xl font-bold sm:text-3xl">은퇴 계산기</h1>
+        <div class="rc-howwrap mt-3"><p class="text-sm text-muted-foreground">은퇴 후 기대 수명까지, 모은 돈으로 살 수 있는지 계산해요<button type="button" class="rc-q" data-how aria-expanded="false" aria-controls="howpop" aria-label="이 계산기는 이렇게 계산해요"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></p>
+          <div class="rc-pop" id="howpop" role="dialog" aria-label="이 계산기는 이렇게 계산해요" hidden><button type="button" class="rc-pop-x" data-how-close aria-label="닫기">×</button><p class="rc-pop-h">이 계산기는 이렇게 계산해요</p><p>금액은 모두 만원 단위예요. 생활비는 오늘 물가 기준으로 넣어 주세요.</p><p>지금 자산과 매달 저축이 은퇴할 때까지 수익률만큼 불어난다고 보고(매달 복리), 은퇴 시 예상 자산을 구해요. 은퇴 후 생활비는 해마다 물가만큼 오르고, 남은 돈은 계속 수익률만큼 불어난다고 보고 기대 수명까지 필요한 돈을 구해요.</p><p>부족하면 생활비, 은퇴 나이, 저축, 수익률 중 하나만 바꿨을 때 얼마로 바꾸면 되는지 보여줘요. 국민연금은 넣지 않았어요. 받을 예정이라면 월 생활비에서 예상 연금을 빼고 넣어 보세요.</p><p class="rc-src">자료: 리메이트 계산 (복리·물가 계산식). 넣는 숫자를 정할 때는 아래 "먼저 읽어보세요" 글의 통계를 참고하세요.</p><p class="rc-src">계산은 참고용이에요. 실제와 다를 수 있고, 특정 상품이나 선택을 추천하지 않아요.</p></div></div>
+
+      </div>
+
+      <div class="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <form id="calc" class="space-y-7" novalidate>
+          <section class="border-t-2 border-foreground pt-3">
+            <h2 class="mb-3 text-sm font-bold">기본 정보</h2><button type="button" id="reset" class="rc-reset" aria-label="입력값을 처음 값으로" title="처음 값으로"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>처음 값으로</button>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="min-w-0">
+                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">현재 나이</label>
+                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="40"><span class="shrink-0 text-sm">세</span></div>
+              </div>
+              <div class="min-w-0">
+                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">은퇴 나이<button type="button" class="rc-q" data-tip="retireAge" aria-expanded="false" aria-controls="tip-retireAge" aria-label="은퇴 나이 안내"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></label>
+                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="60"><span class="shrink-0 text-sm">세</span></div>
+              </div>
+              <div class="min-w-0">
+                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">기대 수명<button type="button" class="rc-q" data-tip="lifeExpectancy" aria-expanded="false" aria-controls="tip-lifeExpectancy" aria-label="기대 수명 안내"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></label>
+                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="90"><span class="shrink-0 text-sm">세</span></div>
+              </div>
+            </div>
+            <div class="rc-tip" id="tip-retireAge" hidden><b>은퇴 나이, 몇 살로 넣을까?</b><p>법정 정년은 60세예요. 하지만 55~79세가 가장 오래 다닌 직장을 그만둔 나이는 평균 53.0세였어요. 바라는 나이와 53세를 각각 넣어 비교해 보세요.</p><p class="rc-src">출처: 국가데이터처 경제활동인구조사 고령층 부가조사 (2026.5) · <a class="rc-link" href="/blog/retirement-age-53/">블로그에서 자세히 보기</a></p></div><div class="rc-tip" id="tip-lifeExpectancy" hidden><b>기대 수명, 몇 살로 넣을까?</b><p>지금 40세라면 평균적으로 남성은 약 81.9세, 여성은 약 87.4세까지 살아요. 평균보다 오래 살 수도 있어서 90세 이상으로 넉넉히 잡는 경우가 많아요.</p><p class="rc-src">출처: 국가데이터처 2024년 생명표 (40세 기대여명) · <a class="rc-link" href="/blog/how-long-to-plan-for/">블로그에서 자세히 보기</a></p></div>
+          </section>
+
+          <section class="border-t-2 border-foreground pt-3">
+            <h2 class="mb-3 text-sm font-bold">재무 계획</h2>
+            <div class="space-y-5">
+              <div class="min-w-0">
+                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">월 저축 금액</label>
+                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="150"><span class="shrink-0 text-sm">만원</span></div>
+                <div class="mt-2 grid grid-cols-4 gap-1.5">
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+10만</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+100만</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1000만</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1억</button>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">현재 자산</label>
+                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="20000"><span class="shrink-0 text-sm">만원</span></div>
+                <div class="mt-2 grid grid-cols-4 gap-1.5">
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+100만</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1000만</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1억</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+10억</button>
+                </div>
+              </div>
+              <div class="min-w-0">
+                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">월 소비 금액<button type="button" class="rc-q" data-tip="monthlySpend" aria-expanded="false" aria-controls="tip-monthlySpend" aria-label="월 소비 금액 안내"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></label>
+                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="300"><span class="shrink-0 text-sm">만원</span></div>
+                <div class="mt-2 grid grid-cols-4 gap-1.5">
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+10만</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+100만</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+500만</button>
+                  <button type="button" class="rounded-md border border-border bg-card py-1.5 text-xs hover:bg-secondary">+1000만</button>
+                </div>
+              </div>
+              <div class="rc-tip" id="tip-monthlySpend" hidden><b>월 소비 금액, 얼마로 넣을까?</b><p>50세 이상이 말한 노후 적정 생활비는 부부 월 298만 1천 원, 혼자 월 197만 6천 원이에요. 은퇴 후 한 달 생활비를 오늘 물가 기준으로 넣어요. 국민연금을 받는다면 예상 연금을 빼고 넣어 보세요.</p><p class="rc-src">출처: 국민연금연구원 제10차 국민노후보장패널 부가조사 (2024) · <a class="rc-link" href="/blog/retirement-living-cost/">블로그에서 자세히 보기</a></p></div>
+            </div>
+          </section>
+
+          <section class="border-t-2 border-foreground pt-3">
+            <h2 class="mb-3 text-sm font-bold">경제 변수</h2>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="min-w-0">
+                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">수익률</label>
+                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="4"><span class="shrink-0 text-sm">%</span></div>
+              </div>
+              <div class="min-w-0">
+                <label class="mb-1.5 flex items-center gap-1 text-xs text-muted-foreground">인플레이션율<button type="button" class="rc-q" data-tip="inflation" aria-expanded="false" aria-controls="tip-inflation" aria-label="인플레이션율 안내"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3.5 w-3.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></label>
+                <div class="flex items-center gap-2 rounded-lg border border-input bg-card px-2 py-1.5 focus-within:border-ring"><input type="number" step="any" inputmode="decimal" class="num min-w-0 flex-1 rounded bg-field px-2 py-1 text-[15px] font-medium outline-none" value="2.5"><span class="shrink-0 text-sm">%</span></div>
+              </div>
+            </div>
+            <div class="rc-tip" id="tip-inflation" hidden><b>인플레이션율, 몇 %로 넣을까?</b><p>소비자물가 상승률은 2022년 5.1%까지 올랐다가 2025년 2.1%로 낮아졌어요. 보통 2~3% 사이로 넣어요.</p><p class="rc-src">출처: 국가데이터처 소비자물가동향 (2022~2025) · <a class="rc-link" href="/blog/inflation-retirement/">블로그에서 자세히 보기</a></p></div>
+          </section>
+
+          <p id="invalid" class="text-sm text-short" hidden>나이와 금액은 0 이상, 나이는 현재 &lt; 은퇴 &lt; 기대 수명 순서로, 빈칸 없이 넣어주세요.</p>
+          <div class="flex gap-2">
+            <button type="submit" id="submit" class="h-12 flex-1 rounded-lg bg-primary font-semibold text-primary-foreground disabled:opacity-40">계산하기</button>
+          </div>
+        </form>
+
+        <div id="result">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-bold">조금 부족해요 🙂</h2>
+            <button class="flex items-center gap-1.5 text-sm text-muted-foreground"><span class="grid h-4 w-4 place-items-center rounded-full border border-input"></span>현재 가치로 환산</button>
+          </div>
+          <div class="mt-4 space-y-3">
+            <div class="flex items-center justify-between rounded-xl bg-secondary p-5">
+              <p class="text-sm">은퇴 시<br>예상 내 자산</p>
+              <div class="text-right"><p class="num text-2xl font-extrabold sm:text-3xl">98,399 만원</p><p class="num text-sm font-semibold">약 9.8 억</p></div>
+            </div>
+            <div class="flex items-center justify-between rounded-xl bg-enough-soft p-4 text-enough">
+              <p class="text-sm">은퇴 시<br>필요한 자산</p>
+              <div class="text-right text-foreground"><p class="num text-lg font-bold">143,534 만원</p><p class="num text-sm">약 14.4 억</p></div>
+            </div>
+            <div class="flex items-center justify-between rounded-xl p-4 bg-short-soft text-short">
+              <p class="text-sm">은퇴 시<br>부족 금액</p>
+              <div class="text-right text-foreground"><p class="num text-lg font-bold">45,135 만원</p><p class="num text-sm">약 4.5 억</p></div>
+            </div>
+          </div>
+
+          <p class="mt-7 font-semibold">지금 계획에서 하나만 바꿔도 달라져요.</p>
+          <ul class="mt-3">
+            <li class="border-b border-border py-4">
+              <div class="flex justify-between gap-4">
+                <div class="min-w-0"><p class="font-semibold">💸 은퇴 후 월 생활비</p><p class="text-xs text-muted-foreground">예상 월 소비 금액</p></div>
+                <div class="shrink-0 text-right"><p class="num font-bold">206만원</p><p class="num text-xs text-muted-foreground">300만원</p></div>
+              </div>
+              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-short">94만원</b>만큼 적게 써야 해요</p>
+            </li>
+            <li class="border-b border-border py-4">
+              <div class="flex justify-between gap-4">
+                <div class="min-w-0"><p class="font-semibold">⏳ 은퇴 가능 나이</p><p class="text-xs text-muted-foreground">예상 은퇴 나이</p></div>
+                <div class="shrink-0 text-right"><p class="num font-bold">67세</p><p class="num text-xs text-muted-foreground">60세</p></div>
+              </div>
+              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-info">7년</b> 더 늦게 은퇴해야 해요</p>
+            </li>
+            <li class="border-b border-border py-4">
+              <div class="flex justify-between gap-4">
+                <div class="min-w-0"><p class="font-semibold">🕯️ 자산이 모두 소진되는 나이</p><p class="text-xs text-muted-foreground">예상 기대 수명</p></div>
+                <div class="shrink-0 text-right"><p class="num font-bold">79세</p><p class="num text-xs text-muted-foreground">90세</p></div>
+              </div>
+              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-short">11년</b> 동안은 삶에 여유가 없어요</p>
+            </li>
+            <li class="border-b border-border py-4">
+              <div class="flex justify-between gap-4">
+                <div class="min-w-0"><p class="font-semibold">🎯 월 저축금액</p><p class="text-xs text-muted-foreground">예상 월 저축금액</p></div>
+                <div class="shrink-0 text-right"><p class="num font-bold">274만원</p><p class="num text-xs text-muted-foreground">150만원</p></div>
+              </div>
+              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-info">124만원</b>의 저축을 더 늘려야 해요</p>
+            </li>
+            <li class="border-b border-border py-4">
+              <div class="flex justify-between gap-4">
+                <div class="min-w-0"><p class="font-semibold">🌱 수익률</p><p class="text-xs text-muted-foreground">예상 수익률</p></div>
+                <div class="shrink-0 text-right"><p class="num font-bold">5.4%</p><p class="num text-xs text-muted-foreground">4%</p></div>
+              </div>
+              <p class="mt-1 text-right text-sm text-muted-foreground"><b class="text-info">1.4%</b> 수익률을 더 올려야 해요</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="mt-20">
+        <h2 class="text-xl font-bold sm:text-2xl">입력이 막막하다면, 먼저 읽어보세요</h2>
+        <p class="mt-1 text-sm text-muted-foreground">숫자를 넣기 전에 참고할 글이에요</p>
+        <div class="mt-5 grid grid-cols-2 gap-x-4 gap-y-6 lg:grid-cols-4" id="guide-posts"></div>
+      </section>
+
+      <section class="mt-14 border-t border-border pt-10">
+        <h2 class="text-xl font-bold sm:text-2xl">이 결과, 같이 읽어볼까요?</h2>
+        <p id="related-caption" class="mt-1 text-sm text-muted-foreground">돈이 부족하다면, 생활비와 물가 이야기부터 읽어보세요</p>
+        <div id="related" class="rc-rows mt-4 grid gap-x-8"></div>
+        <div class="mt-8 flex justify-center">
+          <a class="inline-flex w-full max-w-xs items-center justify-center gap-1 rounded-lg border border-border bg-card py-3 text-sm" href="/blog/">블로그 글 더 보기 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+      </section>
+      <!--OTHERS--><section class="mt-14 border-t border-border pt-10"><h2 class="text-xl font-bold sm:text-2xl">다른 계산기도 써보세요</h2>
+      <div class="rc-others mt-5"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></section><!--/OTHERS-->
+    </div>
+  </main>
+
+  <footer class="mt-20 bg-surface">
+    <div class="mx-auto grid max-w-[1200px] gap-5 px-5 py-10 sm:grid-cols-[1fr_auto]">
+      <div class="space-y-2 text-sm text-muted-foreground">
+        <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
+        <p>은퇴, 같이 이야기해요.</p>
+        <p><b class="text-foreground">문의</b> choibg0417@gmail.com</p>
+        <p class="text-xs">© 2026 ReMate · retire-mates.com</p>
+      </div>
+      <div class="flex gap-2 self-start">
+        <a href="https://www.instagram.com/uxunboxing/" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">인스타그램<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="https://www.threads.com/@uxunboxing" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">쓰레드<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <a href="https://blog.naver.com/uxunboxing" target="_blank" rel="noreferrer" class="inline-flex items-center gap-1 rounded-full border border-border bg-card px-4 py-2 text-xs">네이버 블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="/posts.js?v=202612200515"></script>
+<script src="/site.js?v=202612200515"></script>
+<script src="/calcs.js?v=202612200515"></script>
+<script>
+/* ===== 계산 로직 (원본 앱 src/routes/index.tsx 와 동일) ===== */
+const DEFAULTS = { currentAge: 40, retireAge: 60, lifeExpectancy: 90, monthlySaving: 150, currentAssets: 20000, monthlySpend: 300, returnRate: 4, inflation: 2.5 };
+const FIELDS = ['currentAge', 'retireAge', 'lifeExpectancy', 'monthlySaving', 'currentAssets', 'monthlySpend', 'returnRate', 'inflation'];
+
+// 연 % → 월 복리 이율
+const monthlyRate = (pct) => (1 + pct / 100) ** (1 / 12) - 1;
+
+// 은퇴 시점 예상 자산
+function assetsAtRetire(p) {
+  const n = Math.max(0, (p.retireAge - p.currentAge) * 12), r = monthlyRate(p.returnRate);
+  return p.currentAssets * (1 + r) ** n + (r === 0 ? p.monthlySaving * n : p.monthlySaving * (((1 + r) ** n - 1) / r));
+}
+// 은퇴 시점에 필요한 자산 (물가 오르는 생활비의 현재가치 합)
+function neededAtRetire(p) {
+  const years = Math.max(0, p.retireAge - p.currentAge), n = Math.max(0, (p.lifeExpectancy - p.retireAge) * 12);
+  const r = monthlyRate(p.returnRate), i = monthlyRate(p.inflation);
+  const spend = p.monthlySpend * (1 + p.inflation / 100) ** years;
+  if (Math.abs(r - i) < 1e-12) return spend * n;
+  const q = (1 + i) / (1 + r);
+  return spend * (1 - q ** n) / (1 - q);
+}
+// 자산이 모두 소진되는 나이
+function depletionAge(p) {
+  let a = assetsAtRetire(p);
+  const r = monthlyRate(p.returnRate), i = monthlyRate(p.inflation);
+  let spend = p.monthlySpend * (1 + p.inflation / 100) ** Math.max(0, p.retireAge - p.currentAge);
+  const months = (p.lifeExpectancy - p.retireAge) * 12;
+  for (let m = 0; m < months; m++) {
+    a -= spend;
+    if (a < 0) return p.retireAge + Math.floor(m / 12);
+    a *= 1 + r; spend *= 1 + i;
+  }
+  return p.lifeExpectancy;
+}
+const gapOf = (p) => assetsAtRetire(p) - neededAtRetire(p);
+function affordableSpend(p) { const unit = neededAtRetire({ ...p, monthlySpend: 1 }); return unit > 0 ? assetsAtRetire(p) / unit : 0; }
+function requiredSaving(p) {
+  const short = -gapOf(p);
+  if (short <= 0) return p.monthlySaving;
+  const unit = assetsAtRetire({ ...p, currentAssets: 0, monthlySaving: 1 });
+  return unit > 0 ? p.monthlySaving + short / unit : Infinity;
+}
+function feasibleRetireAge(p) {
+  for (let age = Math.max(p.currentAge, 1); age < p.lifeExpectancy; age++) if (gapOf({ ...p, retireAge: age }) >= 0) return age;
+  return null;
+}
+function requiredReturn(p) {
+  if (gapOf(p) >= 0) return p.returnRate;
+  let lo = p.returnRate, hi = 20;
+  if (gapOf({ ...p, returnRate: hi }) < 0) return null;
+  for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; gapOf({ ...p, returnRate: mid }) >= 0 ? hi = mid : lo = mid; }
+  return hi;
+}
+function calculate(p) {
+  const assets = assetsAtRetire(p), needed = neededAtRetire(p);
+  return {
+    assets, needed, gap: assets - needed, enough: assets >= needed,
+    discount: (1 + p.inflation / 100) ** Math.max(0, p.retireAge - p.currentAge),
+    affordableSpend: affordableSpend(p), feasibleRetireAge: feasibleRetireAge(p), depletionAge: depletionAge(p),
+    requiredSaving: requiredSaving(p), requiredReturn: requiredReturn(p),
+  };
+}
+const won = (v) => Math.round(v).toLocaleString('ko-KR');
+const eok = (v) => (v / 1e4).toFixed(1);
+
+/* ===== 화면 연결 ===== */
+const form = document.getElementById('calc');
+const inputs = [...form.querySelectorAll('input[type=number]')];
+const QUICK = { '+10만': 10, '+100만': 100, '+500만': 500, '+1000만': 1000, '+1억': 10000, '+10억': 100000 };
+
+const DEFAULTS_FROM_URL = {};
+let form_ = { ...DEFAULTS };   // 입력 중인 값
+let applied = { ...DEFAULTS }; // 계산하기를 눌러 반영된 값
+let presentValue = false;      // 현재 가치로 환산
+
+const readNum = (el) => el.value === '' ? NaN : Number(el.value);
+const CLEAR_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="h-4 w-4"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/></svg>';
+// 입력칸마다 지우기(x) 버튼: 값이 있을 때만 보여요
+const clearBtns = inputs.map((el, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'clear-btn'; b.setAttribute('aria-label', '입력한 값 지우기'); b.innerHTML = CLEAR_ICON;
+  b.addEventListener('click', () => { form_[FIELDS[i]] = NaN; el.value = ''; syncClear(); validate(); el.focus(); });
+  el.after(b);
+  return b;
+});
+// 만원 단위 칸 아래 "= 1억 원" 읽기 (다른 계산기와 같게)
+const readouts = inputs.map((el) => {
+  if (el.parentElement.querySelector('span.shrink-0')?.textContent !== '만원') return null;
+  const r = document.createElement('p'); r.className = 'rc-read'; el.parentElement.after(r); return r;
+});
+function syncRead() { inputs.forEach((el, i) => { if (readouts[i]) { const v = Number(el.value); readouts[i].textContent = el.value !== '' && v > 0 ? '= ' + RemateCalc.won(v) : ''; } }); }
+function syncClear() { inputs.forEach((el, i) => { clearBtns[i].hidden = el.value === ''; }); syncRead(); }
+function writeInputs() { inputs.forEach((el, i) => { const v = form_[FIELDS[i]]; el.value = Number.isNaN(v) ? '' : v; }); syncClear(); validate(); }
+const NON_NEGATIVE = ['currentAge', 'retireAge', 'lifeExpectancy', 'monthlySaving', 'currentAssets', 'monthlySpend'];
+function isValid(p) { return FIELDS.every((f) => Number.isFinite(p[f])) && NON_NEGATIVE.every((f) => p[f] >= 0) && p.currentAge < p.retireAge && p.retireAge < p.lifeExpectancy; }
+function validate() {
+  const ok = isValid(form_);
+  document.getElementById('invalid').hidden = ok;
+  document.getElementById('submit').disabled = !ok;
+}
+
+inputs.forEach((el, i) => {
+  el.addEventListener('input', () => { form_[FIELDS[i]] = readNum(el); syncClear(); validate(); });
+  const quick = el.closest('div.min-w-0').querySelector('.grid-cols-4');
+  if (quick) quick.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    const cur = form_[FIELDS[i]];
+    form_[FIELDS[i]] = (Number.isNaN(cur) ? 0 : cur) + QUICK[b.textContent.trim()];
+    writeInputs();
+  }));
+});
+document.getElementById('reset').addEventListener('click', () => { form_ = { ...DEFAULTS }; writeInputs(); });
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!isValid(form_)) return;
+  applied = { ...form_ };
+  render();
+  track('calculate', { calc: 'retire', from: params.get('from') || (params.has('share') ? 'shared' : location.search ? 'post_link' : 'direct'), result: calculate(applied).enough ? 'enough' : 'short' });
+});
+
+const CHECK = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-3 w-3" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+
+function render() {
+  const p = applied, R = calculate(p), k = presentValue ? R.discount : 1;
+  const tip = (cls, strong, rest) => `<b class="${cls}">${strong}</b>${rest}`;
+  const rows = [
+    { icon: '💸', title: '은퇴 후 월 생활비', sub: '예상 월 소비 금액',
+      value: `${won(p.monthlySpend > 0 ? Math.min(R.affordableSpend, p.monthlySpend * 10) : R.affordableSpend)}만원`, base: `${won(p.monthlySpend)}만원`,
+      tip: R.enough ? '월 ' + tip('text-enough', `${won(R.affordableSpend - p.monthlySpend)}만원`, '을 더 써도 괜찮아요')
+                    : tip('text-short', `${won(p.monthlySpend - R.affordableSpend)}만원`, '만큼 적게 써야 해요') },
+    { icon: '⏳', title: '은퇴 가능 나이', sub: '예상 은퇴 나이',
+      value: R.feasibleRetireAge ? `${R.feasibleRetireAge}세` : '-', base: `${p.retireAge}세`,
+      tip: R.feasibleRetireAge == null ? '기대 수명 안에서는 어려워요'
+         : R.feasibleRetireAge > p.retireAge ? tip('text-info', `${R.feasibleRetireAge - p.retireAge}년`, ' 더 늦게 은퇴해야 해요')
+         : R.feasibleRetireAge === p.retireAge ? '지금 은퇴 나이가 딱 맞아요'
+         : tip('text-enough', `${p.retireAge - R.feasibleRetireAge}년`, ' 일찍 은퇴할 수도 있어요') },
+    { icon: '🕯️', title: '자산이 모두 소진되는 나이', sub: '예상 기대 수명',
+      value: R.enough ? `${p.lifeExpectancy}세+` : `${R.depletionAge}세`, base: `${p.lifeExpectancy}세`,
+      tip: R.enough ? '기대 수명까지 자산이 남아요' : tip('text-short', `${p.lifeExpectancy - R.depletionAge}년`, ' 동안은 삶에 여유가 없어요') },
+    { icon: '🎯', title: '월 저축금액', sub: '예상 월 저축금액',
+      value: `${won(R.requiredSaving)}만원`, base: `${won(p.monthlySaving)}만원`,
+      tip: R.enough ? '지금 저축으로 충분해요' : tip('text-info', `${won(R.requiredSaving - p.monthlySaving)}만원`, '의 저축을 더 늘려야 해요') },
+    { icon: '🌱', title: '수익률', sub: '예상 수익률',
+      value: R.requiredReturn ? `${R.requiredReturn.toFixed(1)}%` : '-', base: `${p.returnRate}%`,
+      tip: R.enough ? '지금 수익률로 충분해요'
+         : R.requiredReturn ? tip('text-info', `${(R.requiredReturn - p.returnRate).toFixed(1)}%`, ' 수익률을 더 올려야 해요')
+         : '수익률만으로는 채우기 어려워요' },
+  ];
+
+  document.getElementById('result').innerHTML = `
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-bold">${R.enough ? '충분해요 😊' : '조금 부족해요 🙂'}</h2>
+      <button type="button" id="pv" class="flex items-center gap-1.5 text-sm text-muted-foreground"><span class="grid h-4 w-4 place-items-center rounded-full border ${presentValue ? 'border-enough bg-enough text-primary-foreground' : 'border-input'}">${presentValue ? CHECK : ''}</span>현재 가치로 환산</button>
+    </div>
+    <div class="mt-4 space-y-3">
+      <div class="flex items-center justify-between rounded-xl bg-secondary p-5">
+        <p class="text-sm">은퇴 시<br>예상 내 자산</p>
+        <div class="text-right"><p class="num text-2xl font-extrabold sm:text-3xl">${won(R.assets / k)} 만원</p><p class="num text-sm font-semibold">약 ${eok(R.assets / k)} 억</p></div>
+      </div>
+      <div class="flex items-center justify-between rounded-xl bg-enough-soft p-4 text-enough">
+        <p class="text-sm">은퇴 시<br>필요한 자산</p>
+        <div class="text-right text-foreground"><p class="num text-lg font-bold">${won(R.needed / k)} 만원</p><p class="num text-sm">약 ${eok(R.needed / k)} 억</p></div>
+      </div>
+      <div class="flex items-center justify-between rounded-xl p-4 ${R.enough ? 'bg-enough-soft text-enough' : 'bg-short-soft text-short'}">
+        <p class="text-sm">은퇴 시<br>${R.enough ? '여유 금액' : '부족 금액'}</p>
+        <div class="text-right text-foreground"><p class="num text-lg font-bold">${won(Math.abs(R.gap) / k)} 만원</p><p class="num text-sm">약 ${eok(Math.abs(R.gap) / k)} 억</p></div>
+      </div>
+    </div>
+    <p class="mt-7 font-semibold">${R.enough ? '지금 계획이라면 기대 수명까지 생활할 수 있어요.' : '지금 계획에서 하나만 바꿔도 달라져요.'}</p>
+    <ul class="mt-3">${rows.map((r) => `
+      <li class="border-b border-border py-4">
+        <div class="flex justify-between gap-4">
+          <div class="min-w-0"><p class="font-semibold">${r.icon} ${r.title}</p><p class="text-xs text-muted-foreground">${r.sub}</p></div>
+          <div class="shrink-0 text-right"><p class="num font-bold">${r.value}</p><p class="num text-xs text-muted-foreground">${r.base}</p></div>
+        </div>
+        <p class="mt-1 text-right text-sm text-muted-foreground">${r.tip}</p>
+      </li>`).join('')}
+    </ul>
+    ${R.enough ? '<a class="rc-next" href="/calculator/peer/?from=calculator">또래와 비교해 볼까 →</a>' : '<a class="rc-next" href="/calculator/monthly/?from=calculator">매달 들어오는 돈 만들기 →</a>'}
+    <div class="rc-share"><button type="button" data-retire-img>이미지로 저장</button><button type="button" data-retire-link>링크 복사</button></div>`;
+  document.getElementById('pv').addEventListener('click', () => { presentValue = !presentValue; render(); });
+
+  // 결과에 따라 추천 글 바꾸기
+  document.getElementById('related-caption').textContent = R.enough ? '충분하다면, 은퇴 후 삶과 자산 이야기를 읽어보세요' : '돈이 부족하다면, 생활비와 물가 이야기부터 읽어보세요';
+  const slugs = R.enough ? ['retirement-wish-vs-reality', 'net-worth-by-age'] : ['retirement-living-cost', 'inflation-retirement'];
+  document.getElementById('related').innerHTML = slugs.map((s) => PostCard(getPost(s), { size: 'row' })).join('');
+}
+
+document.getElementById('guide-posts').innerHTML = ['retireAge', 'monthlySpend', 'lifeExpectancy', 'inflation']
+  .map((f) => { const p = postByField(f); return PostCard(p, { hint: p.fieldLabel }); }).join('');
+
+// 블로그 글의 "계산해보기" 링크로 들어오면 주소의 값(예: ?retireAge=53)을 바로 반영
+const params = new URLSearchParams(location.search);
+FIELDS.forEach((f) => { const v = Number(params.get(f)); if (params.has(f) && Number.isFinite(v)) DEFAULTS_FROM_URL[f] = v; });
+form_ = { ...DEFAULTS, ...DEFAULTS_FROM_URL };
+applied = { ...form_ };
+
+writeInputs();
+render();
+
+// 결과 공유: 금액 없이 은퇴 나이·결과·가능한 나이만 (?share=은퇴나이-충분(1/0)-가능나이(없으면 0))
+function shareInfo() {
+  const p = applied, R = calculate(p), f = R.feasibleRetireAge || 0;
+  const sub = R.enough ? (f && f < p.retireAge ? `${f}세에 은퇴해도 돼요` : '기대 수명까지 충분해요') : f ? `${f}세면 가능해요` : '기대 수명 안에서는 어려워요';
+  const k = presentValue ? R.discount : 1, amt = (x) => `${won(x / k)} 만원`;
+  // 이미지: 결과 화면과 같은 모양(제목 → 예상 자산 → 필요한 자산 → 여유·부족 금액)
+  return { q: `share=${p.retireAge}-${R.enough ? 1 : 0}-${f}`, spec: { kind: 'result', tag: '은퇴 계산기', title: R.enough ? '충분해요' : '조금 부족해요',
+    main: { label: ['은퇴 시', '예상 내 자산'], value: amt(R.assets), sub: `약 ${eok(R.assets / k)} 억` },
+    softs: [{ label: ['은퇴 시', '필요한 자산'], value: amt(R.needed) }, { tone: R.enough ? 'enough' : 'short', label: ['은퇴 시', R.enough ? '여유 금액' : '부족 금액'], value: amt(Math.abs(R.gap)) }],
+    lines: [`${p.retireAge}세 은퇴 · ${p.lifeExpectancy}세까지 · 월 ${won(p.monthlySpend)}만원 생활비`, sub + (presentValue ? ' · 현재 가치로 환산' : '')],
+    cta: '나는 몇 살에 은퇴할 수 있을까?', file: `remate-${p.retireAge}세-은퇴` } };
+}
+document.getElementById('result').addEventListener('click', async (ev) => {
+  const img = ev.target.closest('[data-retire-img]'), lk = ev.target.closest('[data-retire-link]');
+  if (!img && !lk) return;
+  const b = img || lk, label = b.textContent, { q, spec } = shareInfo();
+  try {
+    if (img) {
+      b.textContent = '만드는 중…';
+      const { blob, name } = await RemateCalc.cardImage(spec), file = new File([blob], name, { type: 'image/png' });
+      track('share', { calc: 'retire', method: 'image' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file] });
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+      b.textContent = '저장했어요';
+    } else {
+      track('share', { calc: 'retire', method: 'copy' });
+      // 지금 계산한 입력값을 담은 링크: 받은 사람은 같은 결과 화면을 봐요
+      const qs = new URLSearchParams(FIELDS.map((f) => [f, applied[f]]));
+      if (presentValue) qs.set('pv', '1');
+      qs.set('s', '1');
+      await navigator.clipboard.writeText(`${location.origin}/calculator/retire/?${qs}`);
+      b.textContent = '복사했어요';
+    }
+  } catch (_) { b.textContent = label; return; }
+  setTimeout(() => { b.textContent = label; }, 1600);
+});
+// 공유받은 링크(?…&s=1): 헤더 메뉴·푸터 없이 보낸 사람의 결과 화면 그대로 한 장
+(() => {
+  if (params.get('s') !== '1') return;
+  if (params.get('pv') === '1') { presentValue = true; render(); }
+  const box = document.getElementById('shared'), page = box.closest('.rc-page');
+  box.innerHTML = `<div class="rc-shared-view"><p class="rc-k mb-3">리메이트 은퇴 계산기 결과</p><div>${document.getElementById('result').innerHTML}</div>
+    <button type="button" class="rc-next w-full" data-try>은퇴 계산기 써보기 →</button><a class="rc-other" href="/calculator/peer/">다른 계산기 보기</a></div>`;
+  box.querySelectorAll('.rc-share, #pv, .rc-shared-view > div a.rc-next').forEach((x) => x.remove());
+  page.classList.add('rc-is-shared'); document.body.classList.add('rc-share-mode');
+  track('open_shared', { calc: 'retire' });
+  // 누르면 공유 화면 없이 처음 값으로 된 은퇴 계산기로
+  box.querySelector('[data-try]').addEventListener('click', () => { track('shared_try', { calc: 'retire' }); location.assign('/?from=shared'); });
+})();
+
+// 글의 "계산해보기" 버튼에서 넘어온 입력칸 강조 (예: ?focus=monthlySpend,currentAssets)
+const focusFields = (params.get('focus') || '').split(',').filter((f) => FIELDS.includes(f));
+if (focusFields.length) {
+  focusFields.forEach((f) => inputs[FIELDS.indexOf(f)].parentElement.classList.add('is-highlight'));
+  const first = inputs[FIELDS.indexOf(focusFields[0])];
+  first.scrollIntoView({ block: 'center' });
+  first.focus({ preventScroll: true });
+  // 한 번 고치면 강조를 걷어냅니다
+  inputs.forEach((el) => el.addEventListener('input', () => el.parentElement.classList.remove('is-highlight'), { once: true }));
+}
+</script>
+</body>
+</html>

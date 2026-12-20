@@ -27,22 +27,22 @@
 <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-ELJY2YTP03');</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/style.css?v=202612200313">
+<link rel="stylesheet" href="/style.css?v=202612200515">
 </head>
 <body>
 <div class="flex min-h-screen flex-col">
   <header class="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
     <div class="mx-auto flex h-14 max-w-[1200px] items-center gap-8 px-5">
       <a class="flex items-center" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20" style="height:20px;width:auto"></a>
-      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
+      <nav class="hidden h-full items-center gap-6 sm:flex"><!--DNAV--><div class="rc-dd"><a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground gap-1" href="/calculator/retire/" aria-haspopup="true">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+      <div class="rc-dd-panel" aria-label="계산기 목록"><a href="/calculator/peer/"><b>또래 자산 비교</b><span>우리 집 자산, 또래와 비교하면 어디쯤일까</span></a><a href="/calculator/netpay/"><b>연봉 실수령액</b><span>올해 월급, 통장에 얼마 들어올까</span></a><a href="/calculator/goal/"><b>목표 금액 모으기</b><span>목표 금액, 언제 모을 수 있을까</span></a><a href="/calculator/retire/"><b>은퇴 계산기</b><span>모은 돈으로 몇 살까지 살 수 있을까</span></a><a href="/calculator/monthly/"><b>월 얼마 만들기</b><span>매달 받으려면 원금이 얼마 필요할까</span></a><a href="/calculator/severance/"><b>퇴직금 받는 방법</b><span>연금으로 받으면 세금이 얼마나 줄까</span></a><a href="/calculator/nhis/"><b>건보료 피부양자</b><span>퇴직 후 가족 건강보험에 올라갈 수 있을까</span></a></div></div>
       <a class="flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground" href="/blog/" data-status="active" aria-current="page">블로그</a><!--/DNAV-->
       </nav>
       <button class="ml-auto sm:hidden" aria-label="메뉴" id="menu-btn"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></button>
     </div>
     <nav id="mobile-nav" class="border-t border-border px-5 py-2 sm:hidden" hidden>
       <!--MNAV--><button type="button" class="rc-m1" data-acc aria-expanded="false" aria-controls="mnav-calc">계산기<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      <div class="rc-m2" id="mnav-calc" hidden><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/netpay/">연봉 실수령액</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
+      <div class="rc-m2" id="mnav-calc" hidden><a href="/calculator/peer/">또래 자산 비교</a><a href="/calculator/netpay/">연봉 실수령액</a><a href="/calculator/goal/">목표 금액 모으기</a><a href="/calculator/retire/">은퇴 계산기</a><a href="/calculator/monthly/">월 얼마 만들기</a><a href="/calculator/severance/">퇴직금 받는 방법</a><a href="/calculator/nhis/">건보료 피부양자</a></div>
       <a class="rc-m1" href="/blog/" aria-current="page">블로그<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="rc-chev" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><!--/MNAV-->
     </nav>
   </header>
@@ -62,7 +62,7 @@
         <tbody><tr class="border-b border-border"><td class="py-2 ">집 (4등급, 한 달 한도를 다 쓸 때)</td><td class="py-2 num text-right">한도 140만 9,700원</td><td class="py-2 num text-right">약 21만 1천 원</td></tr><tr class="border-b border-border"><td class="py-2 ">요양원 (3~5등급, 30일)</td><td class="py-2 num text-right">하루 8만 1,540원</td><td class="py-2 num text-right">약 48만 9천 원 + 식재료비 등</td></tr><tr class="border-b border-border"><td class="py-2 ">요양원 (1등급, 30일)</td><td class="py-2 num text-right">하루 9만 3,070원</td><td class="py-2 num text-right">약 55만 8천 원 + 식재료비 등</td></tr></tbody></table></div><p>실제로는 얼마를 낼까요? 국민건강보험공단 건강보험연구원이 2025년 5월 요양원 입소자 640명을 조사했더니, 한 달에 평균 71만 6,600원을 냈어요. 그중 53.8%(38만 5,491원)가 식재료비 같은 비급여였어요.</p><p>형편에 따라 본인부담이 줄어요. 의료급여 수급권자나 소득·재산이 일정 기준 아래면 40~60%까지 줄고, 국민기초생활보장 수급자는 내지 않아요.</p><h2 class="pt-4 text-lg font-bold">요양원 보호자는 대부분 자녀예요</h2><p>같은 연구에서 요양원 입소자 가족 보호자 1,061명에게 물었더니, 주 보호자는 아들이 51.5%, 딸이 29.6%, 며느리가 13.2%였어요. 비용은 56%가 한 사람이 혼자 다 냈고, 44%는 평균 3.2명이 나눠 냈어요.</p><p>한 달 평균 71만 6,600원을 형제 셋이 똑같이 나누면 한 사람에 약 23만 9천 원이에요. 부모님 연금으로 먼저 내고, 모자란 만큼만 나누는 방법도 있어요.</p><h2 class="pt-4 text-lg font-bold">집에서 모신다면 알아둘 것</h2><p>집에서는 방문요양 같은 서비스가 하루 몇 시간이라 나머지는 가족 몫이에요. 2025년 장기요양실태조사에서 수급자 가족의 51.6%가 돌봄이 부담된다고 답했어요.</p><ul class="list-disc pl-5 space-y-1.5"><li><b>가족이 요양보호사가 되는 방법</b>: 가족이 자격을 따서 돌보면 하루 60분, 한 달 20일까지 급여로 인정돼요. 65세 이상 배우자가 돌보거나 치매로 행동 변화가 있으면 하루 90분, 20일을 넘겨서도 돼요.</li><li><b>가족요양비</b>: 기관 서비스 대신 현금으로 받는 급여예요. 2026년 한 달 24만 450원이에요. 정해진 경우에만 받을 수 있어서 공단에 먼저 확인해요.</li></ul><h2 class="pt-4 text-lg font-bold">지금 해볼 수 있는 세 가지</h2><p>장기요양은 필요해진 뒤 한 달 안에 결정할 일이 많아요. 미리 알아두면 덜 급해요.</p><ol class="list-decimal pl-5 space-y-1.5"><li><b>부모님 동네 공단 지사 알아두기.</b> 장기요양센터 위치와 전화번호를 저장해둬요.</li><li><b>집과 요양원 비용 적어보기.</b> 위 표를 보고 부모님 등급에 맞춰 한 달 비용을 적어봐요.</li><li><b>형제끼리 분담 방식 정하기.</b> 부모님 연금으로 얼마를 내고, 나머지를 어떻게 나눌지 이야기해요.</li></ol><div class="rounded-xl bg-short-soft p-4 text-sm"><p class="font-semibold">메이트 팁</p><p class="mt-1">부모님 장기요양에 보탤 돈을 계산기의 &quot;월 소비 금액&quot;에 더해서 한 번 넣어보세요. 요양원 평균 비용을 셋이 나누면 한 사람에 한 달 약 24만 원이에요.</p></div><div class="rounded-2xl bg-primary p-5 text-primary-foreground">
       <p class="font-bold">내 숫자로 그려볼까요?</p>
       <p class="mt-1 text-sm opacity-70">글에서 본 숫자를 계산기에 바로 넣어봐요.</p>
-      <a href="/?focus=monthlySpend" class="mt-4 block rounded-lg bg-background py-3 text-center text-sm font-semibold text-foreground">부모님 요양 비용까지 넣어 계산해보기 →</a>
+      <a href="/calculator/retire/?focus=monthlySpend" class="mt-4 block rounded-lg bg-background py-3 text-center text-sm font-semibold text-foreground">부모님 요양 비용까지 넣어 계산해보기 →</a>
       
     </div></div>
     
@@ -91,7 +91,7 @@
   </footer>
 </div>
 
-<script src="/site.js?v=202612200313"></script>
+<script src="/site.js?v=202612200515"></script>
 <script>
 document.getElementById('share').addEventListener('click', async () => {
   const url = location.href, title = document.querySelector('h1').textContent;
