@@ -24,6 +24,10 @@
   // v11: 테스트 주소에서는 기기에만 쌓아요. 주소에 ?ga_debug=1을 붙이면 GA4 DebugView로만 보내요 (env=test, debug_mode)
   let GA_DEBUG = false;
   try { if (/[?&]ga_debug=1/.test(location.search)) sessionStorage.setItem('remate-ga-debug', '1'); GA_DEBUG = !LIVE && sessionStorage.getItem('remate-ga-debug') === '1'; } catch (_) {}
+  // v20: 사이트의 '내 방문 빼기'(?notrack=1, 같은 저장소 remate_notrack)를 은퇴 테스트도 따라요
+  let NOTRACK = false;
+  try { const q = location.search; if (/[?&]notrack=1/.test(q)) localStorage.setItem('remate_notrack', '1'); if (/[?&]notrack=0/.test(q)) localStorage.removeItem('remate_notrack'); NOTRACK = !!localStorage.getItem('remate_notrack'); } catch (_) {}
+  if (NOTRACK) window['ga-disable-' + CFG.GA] = true;
   if ((LIVE || GA_DEBUG) && !window.gtag) {
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + CFG.GA; document.head.appendChild(s);
     window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
@@ -31,8 +35,8 @@
   }
   const ref = () => { try { return sessionStorage.getItem('remate-ref') || 'direct'; } catch (_) { return 'direct'; } };
   function track(name, p = {}) {
-    const q = { ...p, from: ref(), env: LIVE ? 'preview' : 'test', test_version: 'v19' };
-    if ((LIVE || GA_DEBUG) && window.gtag) gtag('event', name, GA_DEBUG ? { ...q, debug_mode: true } : q);
+    const q = { ...p, from: ref(), env: LIVE ? 'preview' : 'test', test_version: 'v20' };
+    if ((LIVE || GA_DEBUG) && !NOTRACK && window.gtag) gtag('event', name, GA_DEBUG ? { ...q, debug_mode: true } : q);
     (window.__remateEvents = window.__remateEvents || []).push([name, q]);
   }
   // 공유 링크로 들어온 방문 (?ref=share&m=image|link|native)
@@ -1094,6 +1098,30 @@
      - 이 그림은 결과지 최상단(#f-img)에서만 써요. 하루 장면·모아 보기 등 다른 곳에는 쓰지 않아요 */
   const NEED_IMG = { F: 'need-freedom', R: 'need-rest', A: 'need-achievement', N: 'need-recognition', L: 'need-relationship',
     H: 'need-self-care', X: 'need-exploration', G: 'need-contribution', S: 'need-stability', U: 'need-open' };
+  // v20: 장면 그림에서 사람·물건이 있는 곳(가로%, 세로%). 다가가기·빛이 이곳을 향해요
+  const FOCUS20 = { 'r-day-a1': ['45%', '42%'], 'r-day-a2': ['62%', '38%'], 'r-act-learn': ['40%', '68%'], 'r-act-walk': ['50%', '42%'], 'r-act-help': ['55%', '36%'],
+    'r-act-travel': ['55%', '62%'], 'r-act-meet': ['50%', '50%'], 'r-day-a3': ['50%', '42%'], 'r-act-enjoy': ['50%', '38%'], 'r-day-b2': ['55%', '52%'], 'r-day-b3': ['38%', '48%'],
+    'r-who-family': ['50%', '42%'], 'r-who-kids': ['50%', '42%'], 'r-who-parents': ['50%', '36%'], 'r-who-grand': ['62%', '28%'], 'r-who-friends': ['50%', '36%'],
+    'r-who-pet': ['50%', '55%'], 'r-who-alone': ['62%', '50%'], 'r-act-cook': ['50%', '60%'] };
+  const PEOPLE20 = new Set(['배우자나 연인', '부모님', '자녀', '손주', '가족', '친구', '이웃이나 새로 만나는 사람들', '반려동물', '가족과 시간 보내기', '사람을 만나고 이야기하기', '돌보기·가르치기·돕기']);
+  // v20 배경음악: 상단 그림(핵심 욕구)마다 다른 곡. 파일은 audio/bgm-<이름>.mp3 (예: bgm-freedom.mp3)
+  // 파일이 없으면 아래 화음으로 페이지가 피아노를 만들어 틀어요. bar는 한 마디 길이(초): 길수록 느려요
+  const NOTE20 = n => { const m = n.match(/^([A-G])(b|#)?(\d)$/); const k = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === 'b' ? -1 : m[2] === '#' ? 1 : 0); return +(440 * Math.pow(2, (k + 12 * (+m[3] + 1) - 69) / 12)).toFixed(2); };
+  const CH20 = list => list.map(c => c.split(' ').map(NOTE20));
+  // v20: 받은 곡 4개를 분위기로 묶어 써요 (audio/bgm-<묶음>.m4a). 출처: 시제품/audio/출처목록.md
+  const NEED_BGM = { F: 'bright', X: 'bright', A: 'bright', L: 'warm', N: 'warm', G: 'warm', R: 'calm', H: 'calm', S: 'calm', U: 'open' };
+  const NEED_MUSIC = {
+    F: { bar: 3.4, ch: CH20(['C4 E4 G4', 'G3 B3 D4', 'A3 C4 E4', 'F3 A3 C4']) },      // 자유: 밝고 가볍게 나아가는
+    R: { bar: 5.6, ch: CH20(['F3 A3 C4', 'A3 C4 E4', 'D4 F4 A4', 'C4 E4 G4']) },      // 쉼: 아주 느리고 포근한
+    A: { bar: 3.6, ch: CH20(['D4 F#4 A4', 'G3 B3 D4', 'A3 C#4 E4', 'B3 D4 F#4']) },   // 성취: 또렷하고 힘 있는
+    N: { bar: 4.2, ch: CH20(['Eb4 G4 Bb4', 'Bb3 D4 F4', 'C4 Eb4 G4', 'Ab3 C4 Eb4']) }, // 인정: 따뜻하고 당당한
+    L: { bar: 4.0, ch: CH20(['G3 B3 D4', 'E4 G4 B4', 'C4 E4 G4', 'D4 F#4 A4']) },     // 관계: 다정하고 둥근
+    H: { bar: 5.0, ch: CH20(['A3 C4 E4', 'F3 A3 C4', 'C4 E4 G4', 'G3 B3 D4']) },      // 나를 돌보기: 잔잔하고 차분한
+    X: { bar: 3.6, ch: CH20(['C4 E4 G4', 'D4 F#4 A4', 'G3 B3 D4', 'A3 C4 E4']) },     // 탐색: 호기심 있게 떠오르는
+    G: { bar: 4.4, ch: CH20(['F3 A3 C4', 'C4 E4 G4', 'D4 F4 A4', 'Bb3 D4 F4']) },     // 기여: 희망차고 너그러운
+    S: { bar: 4.6, ch: CH20(['C4 E4 G4', 'F3 A3 C4', 'C4 E4 G4', 'G3 B3 D4']) },      // 안정: 반듯하고 편안한
+    U: { bar: 5.0, ch: CH20(['C4 D4 G4', 'F3 G3 C4', 'A3 C4 E4', 'G3 C4 D4']) },      // 아직 정하지 않음: 열려 있는
+  };
   function build3(S) {
     const A = analyze3(S), So0 = alias(S), key = A.core, top = A.top;
     // 알 수 없는 값(예전 저장값·잘못된 값)은 장면 함수에 넘기지 않아요 (v17은 여기서 멈췄어요)
@@ -1160,7 +1188,17 @@
     day.forEach(x => { if (x.lb === '반려동물') x.sub = '오후 늦게,'; });
     //  - 장소를 고르지 않았으면 특정 지역·집 모양 그림 대신 사람 없는 부엌 창가 그림
     if (!PLACE3[wh]) { d.img = img('r-act-cook'); d.imgName = 'r-act-cook'; }
+    /* v20 인터랙션: 하루 장면 중 행동은 1개만. 누르면 화면이 실제로 바뀌어요(그 자리로 다가가며 빛이 번짐).
+       나머지 장면은 보기만 하고, 끝 문장은 저절로 나타나요.
+       고르는 순서: 해 질 녘(해 내리기) → 쉬기·혼자(가만히 있기) → 마지막 장면. '아직 정하지 않은 하루'만 있으면 행동 없음 */
+    day.forEach(x => { const f = FOCUS20[String(x.img).split('/').pop().replace('.webp', '')]; if (f) { x.fxx = f[0]; x.fxy = f[1]; } x.act = false; x.view = true; });
+    { const pick = day.find(x => x.fx === 'dusk') || day.find(x => x.kind === 'still' && x.lb !== '아직') || (day[day.length - 1].lb !== '아직' ? day[day.length - 1] : null);
+      if (pick) { pick.act = true; pick.view = false;
+        if (pick.fx === 'dusk') pick.snd = 'low';
+        else if (pick.kind === 'still') pick.snd = 'chime';
+        else { pick.kind = 'tap'; pick.snd = 'bell'; pick.hint = PEOPLE20.has(pick.lb) ? '눌러서 곁으로 다가가 보세요' : '눌러서 가까이 다가가 보세요'; } } }
     { const nk = A.mode === 'unsure' || !NEED_IMG[A.core] ? 'U' : A.core;
+      { const mu = NEED_MUSIC[nk]; d.chords = mu.ch; d.bar = d.wave ? +(mu.bar * 1.15).toFixed(2) : mu.bar; d.bgm = CFG.IMG.replace(/img\/$/, 'audio/') + 'bgm-' + NEED_BGM[nk] + '.m4a'; }
       d.needKey = nk; d.needImgName = NEED_IMG[nk]; d.needImg = img(NEED_IMG[nk]); d.needAlt = nk === 'U' ? '아직 정하지 않은 마음' : NAME2[nk]; }
     d.day = day;
     // 마무리: 실제 장면의 의미 2개까지 + 앞으로의 바람

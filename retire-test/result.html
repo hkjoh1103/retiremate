@@ -56,7 +56,7 @@ em{font-style:normal;color:#ffd2b0}
 .seen .rv{opacity:1;transform:none}
 .seen .rv:nth-child(2){transition-delay:.6s}.seen .rv:nth-child(3){transition-delay:1.2s}.seen .rv:nth-child(4){transition-delay:1.9s}.seen .rv:nth-child(5){transition-delay:2.6s}
 
-.snd{position:fixed;top:14px;right:calc(var(--side) + 14px);z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#ffffff26;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;color:#fff}
+.snd{position:fixed;top:14px;right:calc(var(--side) + 14px);z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff55;background:#0000004d;backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;color:#fff} /* v20: 밝은 종이 장면에서도 보이게 어둡게 */
 .snd.show{display:flex}.snd svg{width:20px;height:20px}
 
 /* 검토 화면에만 있는 예시 바꾸기 */
@@ -67,8 +67,13 @@ em{font-style:normal;color:#ffd2b0}
 .end{position:relative;z-index:2;min-height:60svh;scroll-snap-align:start;background:var(--bg);color:var(--sub);display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;padding:40px 28px}
 
 /* 하루 장면: 장면마다 그림 한 장이 화면 가득 */
-.day{background:var(--ink)}
-.day .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:filter 1.6s}
+.day{background:var(--ink);overflow:hidden} /* v20: 다가가기로 커진 그림이 칸 밖·옆 장면으로 넘치지 않게 */
+.day .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:filter 1.6s,transform 2.8s cubic-bezier(.2,.8,.2,1);transform-origin:var(--fx,50%) var(--fy,50%)}
+/* v20: 행동 장면은 누르면 그 자리로 다가가요. 보기만 하는 장면은 잠시 뒤 빛이 번지고 아주 천천히 다가가요 */
+.day.act.done .bgimg{transform:scale(1.14)}
+.day.view.seen .bgimg{transform:scale(1.05);transition:filter 1.6s,transform 9s ease-out 1s}
+.day.view.seen .fx{opacity:.75;transition-delay:1.8s}
+.day .after{display:block;margin-top:16px;font-size:15px;color:#ffffffd0}
 .day::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#0000 35%,#000b 88%);pointer-events:none}
 .day .fx{position:absolute;inset:0;z-index:1;opacity:0;transition:opacity 1.6s;pointer-events:none}
 .fx-glow{background:radial-gradient(50% 35% at var(--fx,50%) var(--fy,50%),#ffcf8f99,#ffcf8f00 70%);mix-blend-mode:screen}
@@ -105,6 +110,8 @@ em{font-style:normal;color:#ffd2b0}
 .chip{pointer-events:auto;font-size:17px;font-weight:700;padding:12px 18px;border-radius:12px;border:1px solid #ffffff88;background:#ffffff2a;color:#fff;backdrop-filter:blur(6px);transition:transform 1s cubic-bezier(.5,0,.8,.4),opacity 1s}
 .chip.drop{transform:translateY(60vh) rotate(14deg);opacity:0}
 #chipbox .hint{margin-top:0}
+/* v20: 낮은 휴대폰 화면에서 다 내려놓으면 빈 칩 자리를 접어, 되찾은 것이 한 화면에 들어오게 */
+@media (max-height:740px){#chipbox.cleared .chip{display:none}#chipbox.cleared{margin-bottom:8px}}
 .gather .tint{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(255,196,120,calc(.18*(1 - var(--t,0)/3))),rgba(40,30,80,calc(.12*var(--t,0)))),rgba(10,14,30,calc(max(0,var(--t,0) - 1.8)*.32));transition:background .2s}
 .gather .strip img{filter:brightness(calc(1.05 - .14*var(--t,0))) saturate(calc(1 - .12*var(--t,0)))}
 .dial{margin-top:24px;pointer-events:auto}.dial label{display:block;font-size:14px;font-weight:600;color:#ffffffd0;margin-bottom:8px}.dial label b{color:#ffd2b0}
@@ -497,7 +504,7 @@ if(o==='s'||o==='c'){const tx=$('#s1 .txt'),btns=`<span class="hint op">${d.intr
   if(d.nowLine){const n=tx.querySelector('.now');setTimeout(()=>{n.classList.remove('on');setTimeout(()=>n.style.display='none',900);},RM?0:2700);}};
  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)intro();}),{threshold:.5}).observe($('#s1'));}
 $('#when').textContent=d.when;$('#where').textContent=d.where;if(!d.where)$('#where').style.display='none';$('#home').innerHTML=d.home;
-$('#morning').innerHTML=d.morning;$('#hint').textContent=d.hint;$('#tap').setAttribute('aria-label',d.tap);
+$('#morning').innerHTML=d.morning;/* v20: 아침은 행동 없이 바라보기만 해요 */$('#hint').remove();$('#tap').remove();
 
 /* 내려놓기: 고른 것을 눌러 내려놓으면, 되찾은 순간이 보여요. 안 눌러도 내려가면 이어져요 */
 /* v17: 긴 문장으로 다시 인용하지 않고, 내려놓고 싶은 것 ↔ 되찾고 싶은 것을 짧게 나란히. 둘 다 고르지 않았으면 이 장면은 없어요 */
@@ -507,7 +514,7 @@ else{const T=d.turn,cb=$('#chipbox'),sec=$('#turn');$('#t-sub').textContent=T.su
  const open=()=>sec.classList.add('open');
  if(T.chips.length){cb.innerHTML=`<p class="t-lab">${T.leaveLab}</p>`+T.chips.map((c,i)=>`<button type="button" class="chip" data-i="${i}">${c}</button>`).join('')+`<span class="hint" id="chip-h">${T.chipHint}</span>`;
   cb.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.classList.contains('drop'))return;c.classList.add('drop');fx('low');
-   if(!cb.querySelector('.chip:not(.drop)')){$('#chip-h').style.opacity=0;setTimeout(open,700);}});
+   if(!cb.querySelector('.chip:not(.drop)')){$('#chip-h').style.opacity=0;setTimeout(()=>{cb.classList.add('cleared');open();},700);}});
   new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting&&e.boundingClientRect.top<0)open();}),{threshold:0}).observe(sec);}
  else new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setTimeout(open,900);}),{threshold:.5}).observe(sec);}
 
@@ -536,11 +543,11 @@ addEventListener('scroll',blur,{passive:true});blur();
 const IMG=n=>/[\/:]/.test(n)?n:IMGP(n);
 const box=$('#days');
 d.day.forEach((c,i)=>{
- const s=document.createElement('section');s.className='scene day'+(c.kind==='still'?' still-wait':'');s.dataset.i=i;
+ const s=document.createElement('section');s.className='scene day'+(c.view?' view':' act')+(c.act&&c.kind==='still'?' still-wait':'');s.dataset.i=i;s.style.setProperty('--fx',c.fxx||'50%');s.style.setProperty('--fy',c.fxy||'50%');
  s.innerHTML=`<img class="bgimg" src="${IMG(c.img)}" onerror="this.onerror=null;this.src='${IMG(c.tmp)}'" alt=""><div class="fx fx-${c.fx}" style="--fx:${c.fxx||'50%'};--fy:${c.fxy||'50%'}"></div>`
-  +(c.kind==='tap'?`<button class="tap" aria-label="${c.hint}"></button>`:'')
+  +(c.act&&c.kind==='tap'?`<button class="tap" aria-label="${c.hint}"></button>`:'')
   +`<div class="txt"><p class="sub rv">${c.sub}</p><h2 class="big rv">${c.big}</h2>`+(c.prose?`<p class="prose rv">${c.prose}</p>`:'')
-  +(c.kind==='hold'?`<div class="hold rv"><button aria-label="꾹 누르기"></button><span class="hl">${c.hint}</span></div>`:`<span class="hint rv">${c.hint}</span>`)
+  +(c.view?(c.done?`<span class="after rv">${c.done}</span>`:''):`<span class="hint rv">${c.hint}</span>`)
   +`</div>`;
  box.appendChild(s);
 });
@@ -605,7 +612,11 @@ function start(){
   ch.forEach(f=>tone(f/2,t,d.bar,.045,1.2));
   [0,1,2,1].forEach((i,j)=>tone(ch[i],t+j*d.bar/4,d.bar*.6,.045,.03));
   n++;setTimeout(play,d.bar*1000);};
- play();
+ /* v20: 상단 그림(핵심 욕구)별 배경음악 파일이 있으면 그 곡을, 없으면 그 욕구의 화음으로 만든 피아노를 틀어요 */
+ let fell=false;const fb=()=>{if(fell)return;fell=true;play();};
+ if(d.bgm){const el=new Audio();el.loop=true;el.preload='auto';el.addEventListener('error',fb);el.src=d.bgm;
+  try{const ms=C.createMediaElementSource(el),mg=C.createGain();mg.gain.value=.6;ms.connect(mg);mg.connect(master);A.bgm=el;}catch(e){}
+  el.play().catch(fb);}else fb();
  if(d.wave){/* 파도: 걸러 낸 잡음이 천천히 밀려왔다 빠져요 */
   const buf=C.createBuffer(1,C.sampleRate*2,C.sampleRate),x=buf.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;
   const src=C.createBufferSource();src.buffer=buf;src.loop=true;const f=C.createBiquadFilter();f.type='lowpass';f.frequency.value=500;
@@ -620,9 +631,11 @@ function sound(v){on=v;snd.classList.add('show');snd.innerHTML=v?ON:OFF;snd.setA
 snd.onclick=()=>sound(!on);
 $('#go-snd').onclick=()=>{sound(true);intro();$('#s1').scrollIntoView();};
 $('#go-quiet').onclick=()=>{sound(false);intro();$('#s1').scrollIntoView();};
+/* v20: 두 버튼을 누르지 않고 내려가도, 다음 장면부터 오른쪽 위에 소리 버튼이 보여요(꺼진 상태). 언제든 눌러 켤 수 있어요 */
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!snd.classList.contains('show')){sound(false);intro();}}),{threshold:.3}).observe($('#s1'));
 
 /* 눌러서 해 보기: a는 불 켜기, b는 창 열기(파도 소리가 커져요) */
-$('#tap').onclick=()=>{
+if($('#tap'))$('#tap').onclick=()=>{
  if(st.classList.contains('lit'))return;st.classList.add('lit');
  const h=$('#hint');h.style.opacity=0;setTimeout(()=>{h.textContent=d.done;h.style.opacity=1;},600);
  if(A&&on){const t=A.C.currentTime;tone(1046.5,t,1.6,.04,.01);tone(1318.5,t+.14,1.6,.03,.01);
@@ -638,7 +651,7 @@ function fx(name){if(!A||!on)return;const t=A.C.currentTime;
  if(name==='low'){tone(130.81,t,4,.05,1);tone(196,t+.4,4,.035,1);}}
 function finish(s,c){if(s.classList.contains('done'))return;s.classList.add('done');fx(c.snd);
  const h=s.querySelector('.hint,.hl');h.style.opacity=0;setTimeout(()=>{h.textContent=c.done;h.style.opacity=1;},600);}
-document.querySelectorAll('.day').forEach(s=>{const c=d.day[s.dataset.i];
+document.querySelectorAll('.day.act').forEach(s=>{const c=d.day[s.dataset.i];
  if(c.kind==='tap')s.querySelector('.tap').onclick=()=>finish(s,c);
  if(c.kind==='hold'){const b=s.querySelector('.hold button');let p=0,iv=null;
   const stop=()=>{clearInterval(iv);iv=null;if(p<1){p=0;b.style.setProperty('--p',0);}};
