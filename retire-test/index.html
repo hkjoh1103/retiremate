@@ -1,0 +1,156 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>나는 어떤 은퇴를 꿈꿀까? · 리메이트 은퇴 테스트</title>
+<meta name="description" content="막연한 은퇴를, 기대하는 미래로. 10개 질문으로 내가 원하는 은퇴 후의 삶을 그려 봐요.">
+<meta property="og:title" content="나는 어떤 은퇴를 꿈꿀까?"><meta property="og:description" content="10개 질문으로 그려 보는 나의 은퇴 후 삶 · 리메이트">
+<!-- v16: 친구 공유 링크 미리보기 그림. 배포 주소가 바뀌면 아래 두 주소도 같이 바꿔요 -->
+<meta property="og:type" content="website"><meta property="og:url" content="https://retire-mates.com/retire-test/">
+<meta property="og:image" content="https://retire-mates.com/retire-test/img/og-share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="초록 문 옆에 적힌 나는 어떤 은퇴를 꿈꿀까?">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* v8 (12.16): 디자인만 '새 방향 v2 질문지'(2026-12-13) 스타일로. 질문·보기·흐름·로직은 그대로 */
+@font-face{font-family:P;src:url('fonts/PretendardVariable.woff') format('woff');font-weight:45 920;font-display:swap}
+:root{--bg:#FAF8F4;--card:#fff;--fg:#222;--muted:#777;--line:#E4E0D8;--on:#2F5D50;--on-soft:#EAF2EE;--warm:#B0653D}
+*{box-sizing:border-box}html{background:#EDEAE4}
+body{margin:0;color:var(--fg);font:16px/1.5 P,-apple-system,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:root{--w:100%}@media(min-width:600px){:root{--w:568px}}@media(min-width:1152px){:root{--w:681px}} /* 폭 기준: ~599 꽉 채움(글은 좌우 20px 안쪽) · 600~1151 568px · 1152~ 681px, 바깥 여백은 회색 */
+.app{max-width:var(--w);min-height:100vh;min-height:100svh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;height:52px;padding:0 14px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .back{width:36px;height:36px;font-size:24px;line-height:1;color:var(--muted);padding:0}
+.top .back[hidden]{display:block;visibility:hidden}
+.bar{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--on);transition:width .3s}
+.cnt{min-width:44px;text-align:right;font-size:13px;color:var(--muted)}
+.main{padding:28px 20px 120px;flex:1}
+.title{margin:0;font-size:23px;font-weight:700;line-height:1.4;letter-spacing:-.02em;white-space:pre-line}
+.sub{margin:8px 0 22px;font-size:14.5px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:8px}
+.left{margin-top:14px;font-size:14px;color:var(--muted)}.left.warn{color:var(--warm);font-weight:700}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:5;width:min(var(--w),100%);display:flex;justify-content:center;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgb(250 248 244/0),var(--bg) 30%)}
+.next{width:min(calc(var(--w) - 40px),100%);height:52px;border-radius:12px;background:var(--fg);color:#fff;font-size:16px;font-weight:600;transition:opacity .3s}
+.next:disabled{opacity:.25;cursor:default}
+button:focus-visible{outline:3px solid #b9cfc4;outline-offset:2px}
+/* 보기 (Q1·Q4~Q7) */
+.opt{display:flex;align-items:center;gap:10px;min-height:52px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:left;font-size:16px;line-height:1.45}
+.opt[aria-pressed=true]{border-color:var(--on);background:var(--on-soft);font-weight:600}
+.unk{display:block;margin:16px auto 0;padding:8px 4px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.unk[aria-pressed=true]{color:var(--on);font-weight:700}
+/* Q2 내려놓기: 고르면 줄이 그어져요 */
+.drop{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:left;font-size:16px;line-height:1.45}
+.drop small{flex:none;font-size:12px;color:var(--muted);opacity:0}
+.drop[aria-pressed=true]{background:#F2EEE6;color:#999}
+.drop[aria-pressed=true] span{text-decoration:line-through;text-decoration-color:var(--warm);text-decoration-thickness:2px}
+.drop[aria-pressed=true] small{opacity:1;color:var(--warm);font-weight:700}
+/* Q3 되찾기 */
+.take{display:flex;align-items:center;gap:12px;min-height:52px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-align:left;font-size:16px;line-height:1.45}
+.take i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);font-style:normal;display:grid;place-items:center;font-size:12px;color:#fff}
+.take[aria-pressed=true]{border-color:var(--on);background:var(--on-soft);font-weight:600}
+.take[aria-pressed=true] i{background:var(--on);border-color:var(--on)}
+/* Q8: 고른 답을 뜻별로 */
+.bsec{font-size:13px;font-weight:600;color:var(--on);margin:24px 0 8px}.bsec:first-of-type{margin-top:0}
+/* 첫 화면: 그림이 화면을 채우고, 글은 그림 아래쪽에 얹어요 */
+body.oncover .top{display:none}
+body.oncover .main{padding:0}
+.cover{position:relative;height:100vh;height:100svh;overflow:hidden;background:#EDE6D8}
+/* v9 (12.16): 첫 화면을 12.13 질문지의 '문'으로. 문이 가끔 들썩이고, 누르면 열리며 첫 질문으로 들어가요 */
+.cover .door{position:absolute;inset:0;overflow:hidden;background:#F3E6D2;animation:picin .8s ease-out both}
+.cover .door::before{content:"";position:absolute;inset:-60px;background:url("img/door-photo.webp") center/cover;filter:blur(36px) saturate(1.1)}
+.dw{position:absolute;left:50%;top:-8svh;width:max(100%,calc(104svh * .8));aspect-ratio:960/1200;translate:-50% 0;transform-origin:50% 52%;cursor:pointer}
+.dw .front{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dw .way{position:absolute;left:32.08%;top:22.08%;width:36.25%;height:61.58%;perspective:900px}
+.dw .glow{position:absolute;inset:0;overflow:hidden;border-radius:50% 50% 0 0/23.5% 23.5% 0 0;background:radial-gradient(circle at 50% 45%,#FFFBEA,#FBE3AE 60%,#F2CF8E)}
+.dw .leaf{position:absolute;inset:0;transform-origin:0 50%;transition:transform .9s cubic-bezier(.3,.9,.3,1),filter .9s}
+.dw .leaf img{width:100%;height:100%;display:block}
+.dw:not(.open) .leaf{animation:ajar 3.6s ease-in-out infinite}
+@keyframes ajar{0%,70%,100%{transform:rotateY(0)}82%{transform:rotateY(16deg)}}
+.dw.open .leaf{transform:rotateY(98deg);filter:brightness(.7)}
+.dw .lampglow{position:absolute;left:15.8%;top:35.8%;width:16%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(rgb(255 214 130/.6),transparent 65%);animation:glow 3s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+.cover .in,.nav .next{transition:opacity .3s}
+.flash{position:fixed;inset:0;z-index:9;pointer-events:none;background:#FFF7E6;opacity:0}
+@keyframes picin{from{opacity:0;transform:scale(1.03)}}
+.cover .in{position:absolute;left:0;right:0;bottom:0;padding:120px 24px calc(96px + env(safe-area-inset-bottom));background:linear-gradient(rgb(250 248 244/0),rgb(250 248 244/.78) 40%,rgb(250 248 244/.92))}
+.cover .tag{font-size:13px;font-weight:600;color:var(--on)}
+.cover h1{margin:6px 0 10px;font-size:27px;font-weight:700;line-height:1.4;letter-spacing:-.02em;white-space:pre-line}
+.cover p{margin:0;font-size:14.5px;color:#555;line-height:1.7}.cover .meta{font-size:13px;color:var(--muted);margin-top:10px}
+body.oncover .nav{background:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main class="app"><header class="top" id="top"><button class="back" id="back" type="button" aria-label="이전">‹</button><div class="bar"><i id="progress"></i></div><span class="cnt" id="cnt"></span></header>
+<section class="main" id="screen"></section>
+<footer class="nav"><button class="next" id="next" type="button">다음</button></footer></main>
+<script>window.REMATE_USER=true;/* 사용자 검증용: 검토용 예시·샘플을 끄고 실제 서비스처럼 열어요 */</script><script src="engine.js"></script>
+<script>
+(function(){
+const {Q,UNK,HARD,keepOpts,track,img}=RM;/* v11: 질문 10개는 V2 참고본 그대로 (engine.js) */
+/* 질문마다 화면 모양이 달라요 */
+const LAY={leave:'drop',recover:'take'};/* 나머지는 글 보기(opt) */
+const state={};let index=-1,over='';const seen=new Set();
+const screen=document.getElementById('screen'),next=document.getElementById('next'),back=document.getElementById('back'),progress=document.getElementById('progress');
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e;};
+const SOLO=RM.SOLO;/* '아직 잘 모르겠어요'·'딱히 …' 는 혼자만 고를 수 있어요 */
+track('retirement_test_view');
+function opts(q){return q.dynamic?keepOpts(state):q.opts.map(o=>o[0]);}
+/* 앞 답을 담은 질문 문장 (Q3·Q5·Q6·Q7). 모르겠다고 했으면 원래 문장 그대로 */
+const first=id=>(state[id]||[]).find(x=>!SOLO.includes(x));
+const PLACE={'바닷가':'바닷가','강이나 호수 가까이':'물가','산과 숲, 한적한 시골':'숲과 시골','생활이 편리한 도시':'도시','지금 사는 익숙한 동네':'지금 동네','소중한 사람 가까이':'소중한 사람 가까이'};
+const LV={'늘 쫓기는 일정':'쫓기는 일정','누군가의 지시를 받는 일':'지시받는 일','매일 똑같이 반복되는 하루':'반복되는 하루','남에게 보여 주기 위한 삶':'남의 눈','쉬어도 마음이 놓이지 않는 느낌':'놓이지 않는 마음','소중한 사람과 보낼 시간이 없는 것':'모자란 시간','돈이나 생계에 대한 걱정':'돈 걱정','남을 챙기느라 나를 뒤로 미루는 것':'나를 미루는 것','애써도 인정받지 못하는 느낌':'인정받지 못한 마음'};
+const HOMES={'마당이나 자연이 가까운 집':'마당 있는 집','작고 아늑한 집':'작고 아늑한 집','일이나 작업을 할 공간이 있는 집':'작업 공간이 있는 집','관리가 쉽고 편리한 집':'편한 집','이웃과 가까이 어울리는 곳':'이웃이 가까운 집','짐이 적은 가벼운 공간':'가벼운 집','지금 살던 집 그대로':'살던 집'};
+function titleOf(q){return q.title;}/* v11: V2 질문 문장 그대로 */
+function choose(q,o){let s=state[q.id];
+ if(q.max===1||SOLO.includes(o))s=s.includes(o)&&q.max!==1?[]:[o];
+ else{s=s.filter(x=>!SOLO.includes(x));if(s.includes(o))s=s.filter(x=>x!==o);else if(s.length<q.max)s.push(o);else{over=q.id;render(true);return;}}
+ over='';state[q.id]=s;render(true);}
+function btn(q,o,cls){const b=el('button',null,cls);b.type='button';b.setAttribute('aria-pressed',String(state[q.id].includes(o)));b.onclick=()=>choose(q,o);return b;}
+function render(keep){
+ const y=scrollY;screen.replaceChildren();document.body.classList.toggle('oncover',index<0);document.getElementById('cnt').textContent=index<0?'':`${index+1}/${Q.length}`;back.hidden=index<0;progress.style.width=(index<0?0:(index/Q.length)*100)+'%';next.disabled=false;
+ if(index<0){const c=el('div',null,'cover');const im=el('div',null,'door');im.innerHTML=`<div class="dw" role="button" tabindex="0" aria-label="문 열고 시작하기"><img class="front" src="${img('door-photo')}" alt=""><i class="lampglow"></i><div class="way"><div class="glow"></div><div class="leaf"><img src="${img('door-photo-leaf')}" alt=""></div></div></div>`;const inn=el('div',null,'in');
+  const fromShare=(()=>{try{return sessionStorage.getItem('remate-ref')==='share';}catch(_){return false;}})();/* v14: 공유 링크로 온 사람에게 한 줄 */
+  inn.append(el('div',fromShare?'친구가 보낸 은퇴 테스트예요':'막연한 은퇴를, 기대하는 미래로','tag'),el('h1','나는 어떤 은퇴를\n꿈꾸고 있을까?'),el('p','지금까지 나를 행복하게 했던 순간과 앞으로의 바람을 돌아보고, 내가 원하는 은퇴 후의 삶을 그려 보세요.'),el('p','10개 질문 · 약 3분 · 소리와 함께 보면 더 좋아요','meta'));
+  c.append(im,inn);screen.append(c);next.textContent='내 은퇴 그려 보기';return;}
+ const q=Q[index];const a=state[q.id]||(state[q.id]=[]);
+ if(q.dynamic){const ok=opts(q);state[q.id]=a.filter(x=>ok.includes(x));}
+ if(!seen.has(index)){seen.add(index);track('retirement_question_view',{q:index+1,qid:q.id});}
+ screen.append(el('h1',titleOf(q),'title'),el('p',q.sub,'sub'));
+ const all=opts(q),main=all.filter(o=>!SOLO.includes(o)),solo=all.filter(o=>SOLO.includes(o)),lay=LAY[q.id]||'opt';
+ const picked=state[q.id].filter(x=>!SOLO.includes(x)).length;
+ if(lay==='opt'){const l=el('div',null,'list');main.forEach(o=>{const b=btn(q,o,'opt');b.textContent=RM.label(q.id,o);l.append(b);});screen.append(l);}
+ else if(lay==='drop'){const l=el('div',null,'list');main.forEach(o=>{const b=btn(q,o,'drop');b.append(el('span',RM.label(q.id,o)),el('small','덜어낼게요'));l.append(b);});screen.append(l);}
+ else if(lay==='take'){const l=el('div',null,'list');main.forEach(o=>{const b=btn(q,o,'take');b.append(el('i','✓'),el('span',RM.label(q.id,o)));l.append(b);});screen.append(l);}
+ else if(lay==='board'){/* 고른 답을 뜻별로 묶어 글로만 보여 줘요. 미래의 모습은 결과지에서 처음 보여요 */
+  const grp=[['되찾고 싶은 것',['recover']],['마음이 가는 장면',['scene']],['살고 싶은 곳',['where','home']],['함께하고 싶은 사람',['who']],['하고 싶은 일',['activity']]];
+  const used=new Set();
+  grp.forEach(([t,ids])=>{const os=main.filter(o=>!used.has(o)&&ids.some(id=>(state[id]||[]).includes(o)));if(!os.length)return;os.forEach(o=>used.add(o));
+   screen.append(el('p',t,'bsec'));const l=el('div',null,'list');os.forEach(o=>{const b=btn(q,o,'opt');b.textContent=RM.label(q.id,o);l.append(b);});screen.append(l);});
+  const rest=main.filter(o=>!used.has(o));if(rest.length){const l=el('div',null,'list');rest.forEach(o=>{const b=btn(q,o,'opt');b.textContent=RM.label(q.id,o);l.append(b);});screen.append(l);}}
+ solo.forEach(o=>{const b=btn(q,o,'unk');b.textContent=RM.label(q.id,o);screen.append(b);});
+ if(q.max>1&&q.max<9){const m=el('p',over===q.id?`${q.max}개까지 고를 수 있어요. 바꾸려면 고른 것을 하나 눌러서 빼 주세요.`:picked?`${picked}개 골랐어요 · ${q.max}개까지`:`${q.max}개까지 고를 수 있어요`,'left'+(over===q.id?' warn':''));screen.append(m);if(over===q.id)setTimeout(()=>m.scrollIntoView({block:'nearest',behavior:'smooth'}),0);}
+ next.disabled=!state[q.id].length;next.textContent=index===Q.length-1?'내가 꿈꾸는 은퇴 보기':'다음';
+ if(keep)scrollTo(0,y);
+}
+next.onclick=()=>{
+ if(index<0){openDoor(()=>{track('retirement_test_start');index=0;render();scrollTo(0,0);});return;}
+ track('retirement_question_complete',{q:index+1,qid:Q[index].id});
+ if(index===Q.length-1){track('retirement_test_complete');
+  try{localStorage.setItem('remate-v11-answers',JSON.stringify(state));}catch(_){}
+  try{sessionStorage.setItem('remate-v11-answers',JSON.stringify(state));}catch(_){}
+  try{window.name='remate-v11:'+JSON.stringify(state);}catch(_){}
+  location.href='result.html';return;}
+ index++;render();scrollTo(0,0);};
+/* 문 열기 (12.13 질문지와 같은 움직임): 문짝이 열리고, 문 안으로 들어가며 밝아진 뒤 첫 질문 */
+let opening=false;
+function openDoor(done){const dw=screen.querySelector('.dw'),inn=screen.querySelector('.cover .in');
+ if(!dw||opening)return done();opening=true;next.disabled=true;dw.classList.add('open');
+ const end=()=>{opening=false;next.style.opacity='';done();};
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches||!dw.animate)return setTimeout(end,200);
+ inn.style.opacity='0';next.style.opacity='0';
+ setTimeout(()=>{const fl=document.createElement('div');fl.className='flash';document.body.append(fl);
+  fl.animate([{opacity:0},{opacity:0,offset:.5},{opacity:1}],{duration:800,easing:'ease-in',fill:'forwards'});
+  dw.animate([{transform:'scale(1)'},{transform:'scale(3.6)'}],{duration:800,easing:'cubic-bezier(.6,0,.85,.45)',fill:'forwards'});
+  /* 끝나기를 기다리지 않고 시간으로 넘어가요 (움직임이 멈춘 화면에서도 꼭 넘어가게) */
+  setTimeout(()=>{end();fl.animate([{opacity:1},{opacity:0}],{duration:550,easing:'ease-out',fill:'forwards'});setTimeout(()=>fl.remove(),600);},820);},650);}
+screen.addEventListener('click',e=>{if(index<0&&e.target.closest('.dw'))next.click();});
+screen.addEventListener('keydown',e=>{if(index<0&&e.target.closest('.dw')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next.click();}});
+back.onclick=()=>{index=Math.max(-1,index-1);render();scrollTo(0,0);};
+render();
+})();
+</script></body></html>
