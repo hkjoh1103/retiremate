@@ -117,6 +117,7 @@ em{font-style:normal;color:#ffd2b0}
 .dial{margin-top:24px;pointer-events:auto}.dial label{display:block;font-size:14px;font-weight:600;color:#ffffffd0;margin-bottom:8px}.dial label b{color:#ffd2b0}
 .dial input{width:100%;accent-color:#ffd2b0}
 .nightline{opacity:0;transition:opacity 1.2s}.night .nightline{opacity:1}
+#go-day{pointer-events:auto;cursor:pointer;font-family:inherit} /* v20: 누르면 하루 첫 장면으로 내려가요 */
 .found .why{font-size:15px;color:#ffffffc0;margin:0 0 8px}.found .big{margin:0 0 26px}
 .hearing .say{font-size:36px;color:#ffd2b0;margin-top:14px}.hearing .bgimg{filter:brightness(.8)}
 .paper-scene{background:#f6f1e7;color:var(--ink)}.paper-scene .txt{text-shadow:none;margin:0 auto;padding-top:72px}
@@ -486,7 +487,7 @@ $('#bg').src=d.img;$('#bg').alt=d.alt;st0.style.setProperty('--gx',d.gx);st0.sty
 
 /* 첫 화면 여는 법 */
 let intro=()=>{};
-if(o==='s'||o==='c'){const tx=$('#s1 .txt'),btns=`<span class="hint op">${d.intro.hint}</span>`;let T,imgT;
+if(o==='s'||o==='c'){const tx=$('#s1 .txt'),btns=`<button type="button" id="go-day" class="hint op">${d.intro.hint} ↓</button>`;let T,imgT;
  if(o==='s'){/* 장면으로 들어가기: 까만 화면에 글 두 줄, 그다음 그림이 밝아지며 그 안으로 */
   imgT=2600;T=4600;
   const z=d.nowLine?3200:0;imgT+=z;T+=z;
@@ -560,7 +561,6 @@ const g=document.createElement('section');g.className='scene gather g-'+gm;
   g.innerHTML=`<div class="strips" aria-hidden="true">${d.day.map(c=>`<div class="strip"><img ${I(c)} alt=""></div>`).join('')}</div><div class="tint" aria-hidden="true"></div>
 <div class="txt live"><p class="sub rv"${dl(1.2)}>${d.end.sub}</p><h2 class="big rv"${dl(1.8)}>${d.end.big}</h2>
 ${d.between.text?`<p class="prose rv"${dl(2.6)}>${d.between.text}</p>`:''}
-<div class="dial rv"${dl(3.2)}><label for="dial">하루 돌려 보기 · <b id="dlab">아침</b></label><input type="range" id="dial" min="0" max="3" step="0.01" value="0"></div>
 <p class="prose nightline">오늘 하루도, 여기까지.</p></div>`;}
  else if(gm==='k'){/* 내가 짜는 한 주: 장면을 골라 요일에 채워 넣어요 */
   g.innerHTML=`<img class="bgh" src="${d.img}" alt="" aria-hidden="true"><div class="txt live">
@@ -631,6 +631,7 @@ function sound(v){on=v;snd.classList.add('show');snd.innerHTML=v?ON:OFF;snd.setA
 snd.onclick=()=>sound(!on);
 $('#go-snd').onclick=()=>{sound(true);intro();$('#s1').scrollIntoView();};
 $('#go-quiet').onclick=()=>{sound(false);intro();$('#s1').scrollIntoView();};
+if($('#go-day'))$('#go-day').onclick=()=>$('#s2').scrollIntoView();
 /* v20: 두 버튼을 누르지 않고 내려가도, 다음 장면부터 오른쪽 위에 소리 버튼이 보여요(꺼진 상태). 언제든 눌러 켤 수 있어요 */
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!snd.classList.contains('show')){sound(false);intro();}}),{threshold:.3}).observe($('#s1'));
 
@@ -728,10 +729,14 @@ $('#sh').onclick=e=>busy(e.target,async()=>{
   track('retirement_purchase_intent',{service:svc,intent:b.dataset.id});
   msg.hidden=false;msg.textContent='응답을 기록했어요. 실제 결제나 신청은 진행되지 않아요.';});}
 /* 하루 돌리기: 같은 그림 위의 빛이 아침 → 한낮 → 해 질 녘 → 밤으로 */
-{const g=document.querySelector('.gather'),r=g&&g.querySelector('#dial'),lab=g&&g.querySelector('#dlab');
- if(r){const L=['아침','한낮','해 질 녘','밤'];
-  const set=()=>{const v=+r.value;g.style.setProperty('--t',v);lab.textContent=L[Math.round(v)];g.classList.toggle('night',v>2.6);};
-  r.oninput=set;r.onchange=()=>fx(+r.value>2.6?'low':'bell');set();}}
+/* v20: 손으로 돌리지 않고, 장면에 들어오면 글이 다 나온 뒤 6초 동안 저절로 저물어요 */
+{const g=document.querySelector('.gather.g-s');
+ if(g){g.style.setProperty('--t',0);let ran=false;
+  new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||ran)return;ran=true;
+   setTimeout(()=>{const t0=performance.now(),D=6000;
+    const step=now=>{const k=Math.min(1,(now-t0)/D),v=3*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);g.style.setProperty('--t',v.toFixed(3));
+     if(v>2.6&&!g.classList.contains('night')){g.classList.add('night');fx('low');}
+     if(k<1)requestAnimationFrame(step);};requestAnimationFrame(step);},3200);}),{threshold:.6}).observe(g);}}
 }
 </script>
 </body>

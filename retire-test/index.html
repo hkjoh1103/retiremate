@@ -105,7 +105,8 @@ function render(keep){
  const y=scrollY;screen.replaceChildren();document.body.classList.toggle('oncover',index<0);document.getElementById('cnt').textContent=index<0?'':`${index+1}/${Q.length}`;back.hidden=index<0;progress.style.width=(index<0?0:(index/Q.length)*100)+'%';next.disabled=false;
  if(index<0){const c=el('div',null,'cover');const im=el('div',null,'door');im.innerHTML=`<div class="dw" role="button" tabindex="0" aria-label="문 열고 시작하기"><img class="front" src="${img('door-photo')}" alt=""><i class="lampglow"></i><div class="way"><div class="glow"></div><div class="leaf"><img src="${img('door-photo-leaf')}" alt=""></div></div></div>`;const inn=el('div',null,'in');
   const fromShare=(()=>{try{return sessionStorage.getItem('remate-ref')==='share';}catch(_){return false;}})();/* v14: 공유 링크로 온 사람에게 한 줄 */
-  inn.append(el('div',fromShare?'친구가 보낸 은퇴 테스트예요':'막연한 은퇴를, 기대하는 미래로','tag'),el('h1','나는 어떤 은퇴를\n꿈꾸고 있을까?'),el('p','지금까지 나를 행복하게 했던 순간과 앞으로의 바람을 돌아보고, 내가 원하는 은퇴 후의 삶을 그려 보세요.'),el('p','10개 질문 · 약 3분 · 소리와 함께 보면 더 좋아요','meta'));
+  /* v20: 처음 오는 사람에게는 작은 문구 없이. 친구 공유로 온 사람에게만 표시 */if(fromShare)inn.append(el('div','친구가 보낸 은퇴 테스트예요','tag'));
+  inn.append(el('h1','나는 어떤 은퇴를\n꿈꾸고 있을까?'),el('p','내가 바라는 은퇴 후의 하루를 그려 보세요.'),el('p','10개 질문 · 약 3분 · 소리와 함께 보면 더 좋아요','meta'));
   c.append(im,inn);screen.append(c);next.textContent='내 은퇴 그려 보기';return;}
  const q=Q[index];const a=state[q.id]||(state[q.id]=[]);
  if(q.dynamic){const ok=opts(q);state[q.id]=a.filter(x=>ok.includes(x));}
