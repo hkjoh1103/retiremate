@@ -13,17 +13,14 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, 'posts.js'), 'utf8') + '\n' + fs
   + '\nthis.POSTS = POSTS; this.PostPage = PostPage; this.PostCard = PostCard; this.getPost = getPost; this.esc = esc;', ctx);
 const { POSTS, PostPage, PostCard, getPost, esc, RemateCalc } = ctx;
 
-// 헤더 메뉴: <!--DNAV-->(PC)와 <!--MNAV-->(모바일 ☰) 자리를 calcs.js 목록으로 채워요
+// 헤더: <!--HEADER--> 자리를 calcs.js의 SiteHeader(홈과 같은 헤더)로 채워요
 // 배포마다 CSS·JS 주소 끝에 버전(?v=빌드 시각)을 붙여서, 방문자 브라우저가 옛 파일을 쓰지 않게 해요
 const STAMP = new Date().toISOString().replace(/\D/g, '').slice(0, 12);
 const bust = (html) => html.replace(/(\/(?:style\.css|site\.js|calcs\.js|posts\.js))(?:\?v=\d+)?"/g, `$1?v=${STAMP}"`);
 const fillNav = (html, active, file) => {
-  for (const [mark, fn] of [['DNAV', 'HeaderNav'], ['MNAV', 'MobileNav']]) {
-    const re = new RegExp(`<!--${mark}-->[\\s\\S]*?<!--/${mark}-->`);
-    if (!re.test(html)) throw new Error(`${file}에 <!--${mark}--> 자리가 없어요`);
-    html = html.replace(re, () => `<!--${mark}-->${ctx.RemateCalc[fn](active)}<!--/${mark}-->`);
-  }
-  return bust(html);
+  const re = /<!--HEADER-->[\s\S]*?<!--\/HEADER-->/;
+  if (!re.test(html)) throw new Error(`${file}에 <!--HEADER--> 자리가 없어요`);
+  return bust(html.replace(re, () => `<!--HEADER-->${ctx.RemateCalc.SiteHeader(active)}<!--/HEADER-->`));
 };
 const tpl = fillNav(fs.readFileSync(path.join(__dirname, 'post_template.html'), 'utf8').replace(/^<!--.*?-->\n/, ''), 'blog', 'post_template.html');
 const iso = (d) => d.replace(/\./g, '-');
@@ -106,7 +103,10 @@ for (const c of calcPages) {
   fs.writeFileSync(path.join(dir, 'index.html'), page);
 }
 // 손으로 쓴 페이지들의 헤더 메뉴도 같은 목록으로 맞춰요
-// 홈(/index.html)은 자기 메뉴를 쓰는 손으로 쓴 페이지라 여기서 건드리지 않아요
+// 홈(/index.html)은 자기 헤더를 쓰는 손으로 쓴 페이지라, 휴대폰 전체 메뉴(<!--SHM-->)만 같은 것으로 채워요
+{ const f = path.join(ROOT, 'index.html'), re = /<!--SHM-->[\s\S]*?<!--\/SHM-->/, h = fs.readFileSync(f, 'utf8');
+  if (!re.test(h)) throw new Error('index.html에 <!--SHM--> 자리가 없어요');
+  fs.writeFileSync(f, h.replace(re, () => `<!--SHM-->${RemateCalc.MobileMenu('test')}<!--/SHM-->`)); }
 const RETIRE = 'calculator/retire/index.html';
 fs.writeFileSync(path.join(ROOT, RETIRE), fillNav(fs.readFileSync(path.join(ROOT, RETIRE), 'utf8'), 'retire', RETIRE)
   .replace(/<!--OTHERS-->[\s\S]*?<!--\/OTHERS-->/, () => `<!--OTHERS-->${RemateCalc.OtherCalcs('retire')}<!--/OTHERS-->`));

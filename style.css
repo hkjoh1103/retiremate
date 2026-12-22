@@ -448,10 +448,36 @@ label .rc-q { width: 18px; height: 18px; vertical-align: 0; }
 .rc-shared-plain { padding: 8px 0; }
 .rc-is-shared #shared { max-width: 560px; }
 /* 공유받은 화면: 헤더 메뉴·푸터 숨기고 결과 한 장 */
-body.rc-share-mode header nav, body.rc-share-mode #menu-btn, body.rc-share-mode footer { display: none !important; }
+body.rc-share-mode header nav, body.rc-share-mode #menu-btn, body.rc-share-mode .sh-mbtn, body.rc-share-mode footer { display: none !important; }
 .rc-shared-view { padding: 24px 0 8px; }
 
 /* 모바일 깨짐 수정: 숫자 입력칸이 기본 폭을 고집해서 폰(약 400px 미만)에서 계산기 페이지가 옆으로 넘치던 문제 */
 #calc { min-width: 0; }
 #calc input[type=number] { width: 0; }
 #result { min-width: 0; }
+
+
+/* ---------- 사이트 공통 헤더 (2026.12.20): 홈(/index.html)의 헤더와 같은 모양 ---------- */
+.sh-gnb { position: sticky; top: 0; z-index: 30; background: rgb(250 247 240 / .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid #e4ded0; }
+.sh-wrap { display: flex; align-items: center; gap: 28px; height: 64px; max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.sh-logo { display: flex; align-items: center; }
+.sh-logo img { height: 19px; width: auto; }
+.sh-menu { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 560; color: #3d4842; letter-spacing: -.01em; }
+.sh-menu a:hover, .sh-menu .on { color: #2f5d50; }
+@media (max-width: 1000px) { .sh-menu { gap: 18px; } }
+.sh-mbtn, .sh-mnav { display: none; }
+@media (max-width: 720px) {
+  .sh-wrap { height: 56px; gap: 14px; position: relative; }
+  .sh-logo img { height: 18px; }
+  .sh-menu { display: none; }
+  .sh-mbtn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-left: auto; margin-right: -8px; color: #1f2a25; background: none; border: 0; cursor: pointer; }
+  .sh-mbtn .i-close, .sh-mbtn.open .i-open { display: none; }
+  .sh-mbtn.open .i-close { display: block; }
+  .sh-mnav:not([hidden]) { display: block; position: absolute; left: 0; right: 0; top: 100%; padding: 6px max(20px, env(safe-area-inset-left, 0px)) 18px; background: #faf7f0; border-bottom: 1px solid #e4ded0; box-shadow: 0 12px 24px rgb(31 42 37 / .08); line-height: 1.5; }
+  .sh-mtop { display: block; padding: 14px 0; font-size: 16px; font-weight: 650; color: #1f2a25; }
+  .sh-mgroup { padding: 12px 0 14px; border-top: 1px solid #ece6d9; border-bottom: 1px solid #ece6d9; }
+  .sh-msub { margin: 0 0 6px; font-size: 16px; font-weight: 650; color: #1f2a25; }
+  .sh-mmore { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .sh-mmore a { padding: 8px 0; font-size: 14.5px; color: #3d4842; }
+  .sh-mnav a.on { color: #2f5d50; font-weight: 650; }
+}

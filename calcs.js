@@ -60,6 +60,32 @@
   const NAV_LINK = 'flex h-full items-center border-b-2 border-transparent text-sm text-muted-foreground data-[status=active]:border-foreground data-[status=active]:font-semibold data-[status=active]:text-foreground';
   const isCalc = (a) => CALC_LIST.some((c) => c.key === a);
   const cur = (on) => (on ? ' data-status="active" aria-current="page"' : '');
+  // 사이트 공통 헤더: 홈(/index.html)의 헤더와 같은 메뉴·모양 (2026.12.20). 모양은 style.css의 .sh-*
+  // 휴대폰에서는 메뉴 대신 ☰ 버튼 → 전체 메뉴(MobileMenu). 홈도 render_pages.js가 같은 MobileMenu를 넣어요
+  const MAIN_MENU = [['test', '/test/index.html', '은퇴 테스트'], ['retire', '/calculator/retire/', '은퇴 계산기'], ['peer', '/calculator/peer/', '또래 비교'], ['blog', '/blog/', '블로그']];
+  const ICON_MENU = '<svg class="i-open" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><svg class="i-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const SVC = { test: 'test', retire: 'retire_calc', peer: 'peer', blog: 'blog' };   // 홈의 home_nav_click 이름
+  // 묶음: 은퇴 테스트 / 계산기 7개(은퇴·또래 먼저) / 블로그
+  function MobileMenu(active) {
+    const cur = (k) => (k === active ? ' class="on" aria-current="page"' : '');
+    const ga = (k) => (SVC[k] ? ` data-ga="nav" data-svc="${SVC[k]}"` : '');
+    const calcs = [byKey('retire'), byKey('peer'), ...CALC_LIST.filter((c) => c.key !== 'retire' && c.key !== 'peer')];
+    return `<button type="button" class="sh-mbtn" aria-label="전체 메뉴" aria-expanded="false" aria-controls="sh-mnav">${ICON_MENU}</button>
+<nav class="sh-mnav" id="sh-mnav" aria-label="전체 메뉴" hidden>
+  <a class="sh-mtop${active === 'test' ? ' on' : ''}" href="/test/index.html"${active === 'test' ? ' aria-current="page"' : ''}${ga('test')}>은퇴 테스트</a>
+  <div class="sh-mgroup"><p class="sh-msub">계산기</p><div class="sh-mmore">${calcs.map((c) => `<a${cur(c.key)} href="${c.path}"${ga(c.key)}>${c.tab}</a>`).join('')}</div></div>
+  <a class="sh-mtop${active === 'blog' ? ' on' : ''}" href="/blog/"${active === 'blog' ? ' aria-current="page"' : ''}${ga('blog')}>블로그</a>
+</nav>
+<script>(function(){var b=document.currentScript.previousElementSibling.previousElementSibling,n=document.getElementById('sh-mnav');b.addEventListener('click',function(){var o=n.hidden;n.hidden=!o;b.setAttribute('aria-expanded',String(o));b.classList.toggle('open',o);});})();</script>`;
+  }
+  function SiteHeader(active) {
+    const on = (k) => (k === active ? ' class="on" aria-current="page"' : '');
+    return `<header class="sh-gnb"><div class="sh-wrap">
+  <a class="sh-logo" href="/" aria-label="ReMate 홈"><img src="/assets/logo.svg" alt="ReMate" width="106" height="20"></a>
+  <nav class="sh-menu" aria-label="주요 메뉴">${MAIN_MENU.map(([k, h, t]) => `<a${on(k)} href="${h}">${t}</a>`).join('')}</nav>
+  <!--SHM-->${MobileMenu(active)}<!--/SHM-->
+</div></header>`;
+  }
   function HeaderNav(active) {
     return `<div class="rc-dd"><a class="${NAV_LINK} gap-1" href="/calculator/retire/"${isCalc(active) ? ' data-status="active"' : ''} aria-haspopup="true">계산기${CHEV_DOWN}</a>
       <div class="rc-dd-panel" aria-label="계산기 목록">${CALC_LIST.map((c) =>
@@ -909,5 +935,5 @@
     }
   }
 
-  G.RemateCalc = { CALC_LIST, HeaderNav, MobileNav, OtherCalcs, CalcMain, headFor: (key) => (DEF[key].head ? DEF[key].head() : ''), init, won, cardImage, severanceTax };
+  G.RemateCalc = { CALC_LIST, SiteHeader, MobileMenu, HeaderNav, MobileNav, OtherCalcs, CalcMain, headFor: (key) => (DEF[key].head ? DEF[key].head() : ''), init, won, cardImage, severanceTax };
 })(typeof window !== 'undefined' ? window : globalThis);
